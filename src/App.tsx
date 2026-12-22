@@ -14,7 +14,7 @@ export function App() {
         <BodyViewport />
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-3 p-3 lg:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <h1 className="wide text-lg leading-none font-bold lg:text-xl max-lg:sr-only">Muscle & Exercise Atlas</h1>
+            <h1 className="wide text-lg leading-none font-bold lg:text-xl max-xl:sr-only">Muscle & Exercise Atlas</h1>
             <ViewControls />
           </div>
           <div className="flex min-w-0 justify-center">

@@ -45,6 +45,7 @@ interface AppState {
   panelOpen: boolean
   camera: { view: CameraView; request: number }
   layerInfo: LayerInfo
+  modelReady: boolean
   /** `fromList` also turns the body and switches layer so the muscle can be seen. */
   select: (id: string | null, fromList?: boolean) => void
   hover: (hovered: AppState['hovered']) => void
@@ -81,6 +82,7 @@ export const useStore = create<AppState>((set) => ({
   panelOpen: true,
   camera: { view: 'front', request: 0 },
   layerInfo: { deepOnly: new Set(), surfaceOnly: new Set() },
+  modelReady: false,
 
   select: (id, fromList = false) => {
     history.replaceState(null, '', id ? `#${id.replaceAll('_', '-')}` : location.pathname + location.search)
@@ -101,7 +103,7 @@ export const useStore = create<AppState>((set) => ({
   look: (view) => set((s) => ({ camera: { view, request: s.camera.request + 1 } })),
   // A muscle opened from a link is revealed once we know which layer it is on.
   setLayerInfo: (layerInfo) =>
-    set((s) => ({ layerInfo, ...(s.selectedId ? reveal(s.selectedId, { ...s, layerInfo }) : {}) })),
+    set((s) => ({ layerInfo, modelReady: true, ...(s.selectedId ? reveal(s.selectedId, { ...s, layerInfo }) : {}) })),
 }))
 
 window.addEventListener('hashchange', () => {

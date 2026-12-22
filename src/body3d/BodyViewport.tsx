@@ -1,5 +1,5 @@
 import { Component, Suspense, useEffect, useRef, type ReactNode } from 'react'
-import { Html, useProgress } from '@react-three/drei'
+import { useProgress } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { muscleById } from '../data'
 import { useStore } from '../state/store'
@@ -8,15 +8,17 @@ import { CameraRig } from './CameraRig'
 
 function Loading() {
   const progress = useProgress((s) => s.progress)
+  const ready = useStore((s) => s.modelReady)
+  if (ready) return null
   return (
-    <Html center>
+    <div className="pointer-events-none absolute inset-0 grid place-items-center">
       <div className="w-48 text-center text-sm text-muted" role="status">
         Loading the 3D body
         <div className="mt-2 h-1 overflow-hidden rounded-full bg-raised">
           <div className="h-full bg-work transition-[width]" style={{ width: `${Math.max(6, progress)}%` }} />
         </div>
       </div>
-    </Html>
+    </div>
   )
 }
 
@@ -88,11 +90,12 @@ export function BodyViewport() {
           <directionalLight position={[2.5, 4, 3.5]} intensity={2.4} />
           <directionalLight position={[-3, 2.5, -3.5]} intensity={2.2} color="#dfe9ff" />
           <directionalLight position={[-3.5, 1, 2]} intensity={0.7} />
-          <Suspense fallback={<Loading />}>
+          <Suspense fallback={null}>
             <BodyModel />
           </Suspense>
           <CameraRig />
         </Canvas>
+        <Loading />
       </ViewerBoundary>
       <HoverLabel box={box} />
     </div>

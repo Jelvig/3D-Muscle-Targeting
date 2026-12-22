@@ -9,7 +9,7 @@ export function EquipmentBar() {
     <div
       role="group"
       aria-label="Equipment you have"
-      className="pointer-events-auto flex min-w-0 items-center gap-1.5 overflow-x-auto rounded-xl bg-surface/90 p-1.5 backdrop-blur xl:flex-wrap xl:justify-center"
+      className="pointer-events-auto flex min-w-0 items-center gap-1.5 scroll-row rounded-xl bg-surface/90 p-1.5 backdrop-blur xl:flex-wrap xl:justify-center"
     >
       <span className="shrink-0 pr-1 pl-2 text-sm text-muted">I have</span>
       {EQUIPMENT_IDS.map((id) => {

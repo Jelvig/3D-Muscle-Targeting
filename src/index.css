@@ -19,6 +19,16 @@ body,
   height: 100%;
 }
 
+html {
+  color-scheme: dark;
+}
+
+/* Rows of buttons that scroll sideways on small screens. */
+.scroll-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
 body {
   margin: 0;
   background: var(--color-ground);

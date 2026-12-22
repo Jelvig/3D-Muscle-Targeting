@@ -18,7 +18,7 @@ const button = 'min-h-9 rounded-md px-3 text-sm font-medium transition-colors ma
 export function ViewControls() {
   const { layer, showTendons, look, setLayer, toggleTendons } = useStore()
   return (
-    <div className="pointer-events-auto flex max-w-full gap-2 overflow-x-auto max-lg:rounded-lg">
+    <div className="pointer-events-auto flex max-w-full gap-2 scroll-row max-lg:rounded-lg">
       <div className={group} role="group" aria-label="Turn the body">
         {views.map(([id, label]) => (
           <button key={id} className={`${button} text-muted hover:bg-raised hover:text-ink`} onClick={() => look(id)}>
