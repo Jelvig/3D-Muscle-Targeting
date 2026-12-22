@@ -1,0 +1,210 @@
+[
+  {
+    "id": "pectoralis_major",
+    "commonName": "Chest",
+    "anatomicalName": "Pectoralis major",
+    "type": "muscle",
+    "group": "Upper body, front",
+    "description": "Pulls the upper arm across the body and helps push things away from you."
+  },
+  {
+    "id": "anterior_deltoid",
+    "commonName": "Front delts",
+    "anatomicalName": "Anterior deltoid",
+    "type": "muscle",
+    "group": "Upper body, front",
+    "description": "Lifts the arm forward and helps with every pressing movement."
+  },
+  {
+    "id": "lateral_deltoid",
+    "commonName": "Side delts",
+    "anatomicalName": "Lateral deltoid",
+    "type": "muscle",
+    "group": "Upper body, front",
+    "description": "Lifts the arm out to the side and gives the shoulder its width."
+  },
+  {
+    "id": "posterior_deltoid",
+    "commonName": "Rear delts",
+    "anatomicalName": "Posterior deltoid",
+    "type": "muscle",
+    "group": "Upper body, back",
+    "description": "Pulls the arm backward and out, and helps balance pressing work."
+  },
+  {
+    "id": "biceps_brachii",
+    "commonName": "Biceps",
+    "anatomicalName": "Biceps brachii",
+    "type": "muscle",
+    "group": "Arms",
+    "description": "Bends the elbow and turns the palm up."
+  },
+  {
+    "id": "triceps_brachii",
+    "commonName": "Triceps",
+    "anatomicalName": "Triceps brachii",
+    "type": "muscle",
+    "group": "Arms",
+    "description": "Straightens the elbow. It is the larger of the two upper-arm muscles."
+  },
+  {
+    "id": "forearms",
+    "commonName": "Forearms",
+    "anatomicalName": "Wrist flexors and extensors",
+    "type": "muscle",
+    "group": "Arms",
+    "description": "Move the wrist and fingers and provide grip strength."
+  },
+  {
+    "id": "trapezius",
+    "commonName": "Traps",
+    "anatomicalName": "Trapezius",
+    "type": "muscle",
+    "group": "Upper body, back",
+    "description": "Raises, squeezes and lowers the shoulder blades and supports the neck."
+  },
+  {
+    "id": "latissimus_dorsi",
+    "commonName": "Lats",
+    "anatomicalName": "Latissimus dorsi",
+    "type": "muscle",
+    "group": "Upper body, back",
+    "description": "Pulls the upper arm down and back, as in a pull-up."
+  },
+  {
+    "id": "rhomboids",
+    "commonName": "Rhomboids",
+    "anatomicalName": "Rhomboid major and minor",
+    "type": "muscle",
+    "group": "Upper body, back",
+    "description": "Sit under the traps and squeeze the shoulder blades together."
+  },
+  {
+    "id": "rotator_cuff",
+    "commonName": "Rotator cuff",
+    "anatomicalName": "Supraspinatus, infraspinatus, teres minor, subscapularis",
+    "type": "muscle",
+    "group": "Upper body, back",
+    "description": "Four small muscles that rotate the arm and keep the shoulder joint centred."
+  },
+  {
+    "id": "rectus_abdominis",
+    "commonName": "Abs",
+    "anatomicalName": "Rectus abdominis",
+    "type": "muscle",
+    "group": "Core",
+    "description": "Curls the trunk forward and stops the lower back from arching."
+  },
+  {
+    "id": "obliques",
+    "commonName": "Obliques",
+    "anatomicalName": "External and internal obliques",
+    "type": "muscle",
+    "group": "Core",
+    "description": "Rotate and side-bend the trunk, and resist being twisted."
+  },
+  {
+    "id": "erector_spinae",
+    "commonName": "Lower back",
+    "anatomicalName": "Erector spinae",
+    "type": "muscle",
+    "group": "Core",
+    "description": "Runs along the spine, extends the back and holds it steady when you lift."
+  },
+  {
+    "id": "glutes",
+    "commonName": "Glutes",
+    "anatomicalName": "Gluteus maximus, medius and minimus",
+    "type": "muscle",
+    "group": "Lower body, back",
+    "description": "Drive the hip forward and keep the pelvis level when you stand on one leg."
+  },
+  {
+    "id": "hip_flexors",
+    "commonName": "Hip flexors",
+    "anatomicalName": "Iliopsoas",
+    "type": "muscle",
+    "group": "Lower body, front",
+    "description": "Lift the thigh toward the torso."
+  },
+  {
+    "id": "adductors",
+    "commonName": "Inner thighs",
+    "anatomicalName": "Hip adductors",
+    "type": "muscle",
+    "group": "Lower body, front",
+    "description": "Pull the leg toward the midline and steady the hip."
+  },
+  {
+    "id": "quadriceps",
+    "commonName": "Quads",
+    "anatomicalName": "Quadriceps femoris",
+    "type": "muscle",
+    "group": "Lower body, front",
+    "description": "Straighten the knee. They do most of the work in squats and stairs."
+  },
+  {
+    "id": "hamstrings",
+    "commonName": "Hamstrings",
+    "anatomicalName": "Biceps femoris, semitendinosus, semimembranosus",
+    "type": "muscle",
+    "group": "Lower body, back",
+    "description": "Bend the knee and help extend the hip."
+  },
+  {
+    "id": "calves",
+    "commonName": "Calves",
+    "anatomicalName": "Gastrocnemius and soleus",
+    "type": "muscle",
+    "group": "Lower body, back",
+    "description": "Point the foot and push you off the ground."
+  },
+  {
+    "id": "tibialis_anterior",
+    "commonName": "Shins",
+    "anatomicalName": "Tibialis anterior",
+    "type": "muscle",
+    "group": "Lower body, front",
+    "description": "Pulls the foot up toward the shin and controls it as it lands."
+  },
+  {
+    "id": "achilles_tendon",
+    "commonName": "Achilles tendon",
+    "anatomicalName": "Tendo calcaneus",
+    "type": "tendon",
+    "group": "Tendons",
+    "description": "Connects the calf muscles to the heel. Any heel raise, jump or run loads it."
+  },
+  {
+    "id": "patellar_tendon",
+    "commonName": "Patellar tendon",
+    "anatomicalName": "Ligamentum patellae",
+    "type": "tendon",
+    "group": "Tendons",
+    "description": "Connects the kneecap to the shin. It carries the force of the quads when you squat or land."
+  },
+  {
+    "id": "quadriceps_tendon",
+    "commonName": "Quad tendon",
+    "anatomicalName": "Quadriceps femoris tendon",
+    "type": "tendon",
+    "group": "Tendons",
+    "description": "Connects the quads to the top of the kneecap. Deep knee bends load it most."
+  },
+  {
+    "id": "rotator_cuff_tendons",
+    "commonName": "Rotator cuff tendons",
+    "anatomicalName": "Rotator cuff tendons",
+    "type": "tendon",
+    "group": "Tendons",
+    "description": "Attach the four cuff muscles to the top of the arm bone. Rotation and controlled raises load them."
+  },
+  {
+    "id": "biceps_tendon",
+    "commonName": "Biceps tendon",
+    "anatomicalName": "Biceps brachii tendon",
+    "type": "tendon",
+    "group": "Tendons",
+    "description": "Anchors the biceps at the shoulder and elbow. Curls and underhand pulls load it."
+  }
+]

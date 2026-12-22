@@ -1,0 +1,1252 @@
+{
+  "meshes": {
+    "achilles_tendon__achilles_tendon__left": {
+      "id": "achilles_tendon",
+      "side": "left",
+      "part": "Achilles tendon",
+      "layer": "superficial"
+    },
+    "achilles_tendon__achilles_tendon__right": {
+      "id": "achilles_tendon",
+      "side": "right",
+      "part": "Achilles tendon",
+      "layer": "superficial"
+    },
+    "adductors__adductor_brevis__left": {
+      "id": "adductors",
+      "side": "left",
+      "part": "Adductor brevis",
+      "layer": "deep"
+    },
+    "adductors__adductor_brevis__right": {
+      "id": "adductors",
+      "side": "right",
+      "part": "Adductor brevis",
+      "layer": "deep"
+    },
+    "adductors__adductor_longus__left": {
+      "id": "adductors",
+      "side": "left",
+      "part": "Adductor longus",
+      "layer": "superficial"
+    },
+    "adductors__adductor_longus__right": {
+      "id": "adductors",
+      "side": "right",
+      "part": "Adductor longus",
+      "layer": "superficial"
+    },
+    "adductors__adductor_magnus__left": {
+      "id": "adductors",
+      "side": "left",
+      "part": "Adductor magnus",
+      "layer": "superficial"
+    },
+    "adductors__adductor_magnus__right": {
+      "id": "adductors",
+      "side": "right",
+      "part": "Adductor magnus",
+      "layer": "superficial"
+    },
+    "adductors__adductor_minimus__left": {
+      "id": "adductors",
+      "side": "left",
+      "part": "Adductor minimus",
+      "layer": "deep"
+    },
+    "adductors__adductor_minimus__right": {
+      "id": "adductors",
+      "side": "right",
+      "part": "Adductor minimus",
+      "layer": "deep"
+    },
+    "adductors__gracilis__left": {
+      "id": "adductors",
+      "side": "left",
+      "part": "Gracilis",
+      "layer": "superficial"
+    },
+    "adductors__gracilis__right": {
+      "id": "adductors",
+      "side": "right",
+      "part": "Gracilis",
+      "layer": "superficial"
+    },
+    "adductors__pectineus__left": {
+      "id": "adductors",
+      "side": "left",
+      "part": "Pectineus",
+      "layer": "superficial"
+    },
+    "adductors__pectineus__right": {
+      "id": "adductors",
+      "side": "right",
+      "part": "Pectineus",
+      "layer": "superficial"
+    },
+    "anterior_deltoid__anterior_deltoid__left": {
+      "id": "anterior_deltoid",
+      "side": "left",
+      "part": "Anterior deltoid",
+      "layer": "superficial"
+    },
+    "anterior_deltoid__anterior_deltoid__right": {
+      "id": "anterior_deltoid",
+      "side": "right",
+      "part": "Anterior deltoid",
+      "layer": "superficial"
+    },
+    "biceps_brachii__biceps_brachii_long_head__left": {
+      "id": "biceps_brachii",
+      "side": "left",
+      "part": "Biceps brachii (long head)",
+      "layer": "superficial"
+    },
+    "biceps_brachii__biceps_brachii_long_head__right": {
+      "id": "biceps_brachii",
+      "side": "right",
+      "part": "Biceps brachii (long head)",
+      "layer": "superficial"
+    },
+    "biceps_brachii__biceps_brachii_short_head__left": {
+      "id": "biceps_brachii",
+      "side": "left",
+      "part": "Biceps brachii (short head)",
+      "layer": "superficial"
+    },
+    "biceps_brachii__biceps_brachii_short_head__right": {
+      "id": "biceps_brachii",
+      "side": "right",
+      "part": "Biceps brachii (short head)",
+      "layer": "superficial"
+    },
+    "biceps_brachii__brachialis__left": {
+      "id": "biceps_brachii",
+      "side": "left",
+      "part": "Brachialis",
+      "layer": "deep"
+    },
+    "biceps_brachii__brachialis__right": {
+      "id": "biceps_brachii",
+      "side": "right",
+      "part": "Brachialis",
+      "layer": "deep"
+    },
+    "biceps_tendon__distal_biceps_tendon__left": {
+      "id": "biceps_tendon",
+      "side": "left",
+      "part": "Distal biceps tendon",
+      "layer": "superficial"
+    },
+    "biceps_tendon__distal_biceps_tendon__right": {
+      "id": "biceps_tendon",
+      "side": "right",
+      "part": "Distal biceps tendon",
+      "layer": "superficial"
+    },
+    "biceps_tendon__long_head_biceps_tendon__left": {
+      "id": "biceps_tendon",
+      "side": "left",
+      "part": "Long head biceps tendon",
+      "layer": "superficial"
+    },
+    "biceps_tendon__long_head_biceps_tendon__right": {
+      "id": "biceps_tendon",
+      "side": "right",
+      "part": "Long head biceps tendon",
+      "layer": "superficial"
+    },
+    "biceps_tendon__short_head_biceps_tendon__left": {
+      "id": "biceps_tendon",
+      "side": "left",
+      "part": "Short head biceps tendon",
+      "layer": "superficial"
+    },
+    "biceps_tendon__short_head_biceps_tendon__right": {
+      "id": "biceps_tendon",
+      "side": "right",
+      "part": "Short head biceps tendon",
+      "layer": "superficial"
+    },
+    "calves__fibularis_brevis_peroneus_brevis__left": {
+      "id": "calves",
+      "side": "left",
+      "part": "Fibularis brevis (peroneus brevis)",
+      "layer": "superficial"
+    },
+    "calves__fibularis_brevis_peroneus_brevis__right": {
+      "id": "calves",
+      "side": "right",
+      "part": "Fibularis brevis (peroneus brevis)",
+      "layer": "superficial"
+    },
+    "calves__fibularis_longus_peroneus_longus__left": {
+      "id": "calves",
+      "side": "left",
+      "part": "Fibularis longus (peroneus longus)",
+      "layer": "superficial"
+    },
+    "calves__fibularis_longus_peroneus_longus__right": {
+      "id": "calves",
+      "side": "right",
+      "part": "Fibularis longus (peroneus longus)",
+      "layer": "superficial"
+    },
+    "calves__gastrocnemius_lateral_head__left": {
+      "id": "calves",
+      "side": "left",
+      "part": "Gastrocnemius (lateral head)",
+      "layer": "superficial"
+    },
+    "calves__gastrocnemius_lateral_head__right": {
+      "id": "calves",
+      "side": "right",
+      "part": "Gastrocnemius (lateral head)",
+      "layer": "superficial"
+    },
+    "calves__gastrocnemius_medial_head__left": {
+      "id": "calves",
+      "side": "left",
+      "part": "Gastrocnemius (medial head)",
+      "layer": "superficial"
+    },
+    "calves__gastrocnemius_medial_head__right": {
+      "id": "calves",
+      "side": "right",
+      "part": "Gastrocnemius (medial head)",
+      "layer": "superficial"
+    },
+    "calves__plantaris__left": {
+      "id": "calves",
+      "side": "left",
+      "part": "Plantaris",
+      "layer": "deep"
+    },
+    "calves__plantaris__right": {
+      "id": "calves",
+      "side": "right",
+      "part": "Plantaris",
+      "layer": "deep"
+    },
+    "calves__soleus__left": {
+      "id": "calves",
+      "side": "left",
+      "part": "Soleus",
+      "layer": "superficial"
+    },
+    "calves__soleus__right": {
+      "id": "calves",
+      "side": "right",
+      "part": "Soleus",
+      "layer": "superficial"
+    },
+    "context__feet": {
+      "id": "context",
+      "side": "center",
+      "part": "Feet",
+      "layer": "superficial"
+    },
+    "context__hands": {
+      "id": "context",
+      "side": "center",
+      "part": "Hands",
+      "layer": "superficial"
+    },
+    "context__head": {
+      "id": "context",
+      "side": "center",
+      "part": "Head",
+      "layer": "superficial"
+    },
+    "context__muscles_deep": {
+      "id": "context",
+      "side": "center",
+      "part": "Other deep muscles",
+      "layer": "deep"
+    },
+    "context__muscles_superficial": {
+      "id": "context",
+      "side": "center",
+      "part": "Other superficial muscles",
+      "layer": "superficial"
+    },
+    "context__skeleton": {
+      "id": "context",
+      "side": "center",
+      "part": "Skeleton",
+      "layer": "deep"
+    },
+    "erector_spinae__iliocostalis_cervicis__left": {
+      "id": "erector_spinae",
+      "side": "left",
+      "part": "Iliocostalis cervicis",
+      "layer": "deep"
+    },
+    "erector_spinae__iliocostalis_cervicis__right": {
+      "id": "erector_spinae",
+      "side": "right",
+      "part": "Iliocostalis cervicis",
+      "layer": "deep"
+    },
+    "erector_spinae__iliocostalis_lumborum__left": {
+      "id": "erector_spinae",
+      "side": "left",
+      "part": "Iliocostalis lumborum",
+      "layer": "deep"
+    },
+    "erector_spinae__iliocostalis_lumborum__right": {
+      "id": "erector_spinae",
+      "side": "right",
+      "part": "Iliocostalis lumborum",
+      "layer": "deep"
+    },
+    "erector_spinae__iliocostalis_thoracis__left": {
+      "id": "erector_spinae",
+      "side": "left",
+      "part": "Iliocostalis thoracis",
+      "layer": "deep"
+    },
+    "erector_spinae__iliocostalis_thoracis__right": {
+      "id": "erector_spinae",
+      "side": "right",
+      "part": "Iliocostalis thoracis",
+      "layer": "deep"
+    },
+    "erector_spinae__longissimus_capitis__left": {
+      "id": "erector_spinae",
+      "side": "left",
+      "part": "Longissimus capitis",
+      "layer": "deep"
+    },
+    "erector_spinae__longissimus_capitis__right": {
+      "id": "erector_spinae",
+      "side": "right",
+      "part": "Longissimus capitis",
+      "layer": "deep"
+    },
+    "erector_spinae__longissimus_cervicis__left": {
+      "id": "erector_spinae",
+      "side": "left",
+      "part": "Longissimus cervicis",
+      "layer": "deep"
+    },
+    "erector_spinae__longissimus_cervicis__right": {
+      "id": "erector_spinae",
+      "side": "right",
+      "part": "Longissimus cervicis",
+      "layer": "deep"
+    },
+    "erector_spinae__longissimus_thoracis__left": {
+      "id": "erector_spinae",
+      "side": "left",
+      "part": "Longissimus thoracis",
+      "layer": "deep"
+    },
+    "erector_spinae__longissimus_thoracis__right": {
+      "id": "erector_spinae",
+      "side": "right",
+      "part": "Longissimus thoracis",
+      "layer": "deep"
+    },
+    "erector_spinae__spinalis_cervicis__left": {
+      "id": "erector_spinae",
+      "side": "left",
+      "part": "Spinalis cervicis",
+      "layer": "deep"
+    },
+    "erector_spinae__spinalis_cervicis__right": {
+      "id": "erector_spinae",
+      "side": "right",
+      "part": "Spinalis cervicis",
+      "layer": "deep"
+    },
+    "erector_spinae__spinalis_thoracis__left": {
+      "id": "erector_spinae",
+      "side": "left",
+      "part": "Spinalis thoracis",
+      "layer": "deep"
+    },
+    "erector_spinae__spinalis_thoracis__right": {
+      "id": "erector_spinae",
+      "side": "right",
+      "part": "Spinalis thoracis",
+      "layer": "deep"
+    },
+    "forearms__abductor_pollicis_longus__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Abductor pollicis longus",
+      "layer": "deep"
+    },
+    "forearms__abductor_pollicis_longus__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Abductor pollicis longus",
+      "layer": "deep"
+    },
+    "forearms__brachioradialis__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Brachioradialis",
+      "layer": "superficial"
+    },
+    "forearms__brachioradialis__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Brachioradialis",
+      "layer": "superficial"
+    },
+    "forearms__extensor_carpi_radialis_brevis__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor carpi radialis brevis",
+      "layer": "superficial"
+    },
+    "forearms__extensor_carpi_radialis_brevis__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor carpi radialis brevis",
+      "layer": "superficial"
+    },
+    "forearms__extensor_carpi_radialis_longus__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor carpi radialis longus",
+      "layer": "superficial"
+    },
+    "forearms__extensor_carpi_radialis_longus__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor carpi radialis longus",
+      "layer": "superficial"
+    },
+    "forearms__extensor_carpi_ulnaris_humeral_head__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor carpi ulnaris (humeral head)",
+      "layer": "superficial"
+    },
+    "forearms__extensor_carpi_ulnaris_humeral_head__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor carpi ulnaris (humeral head)",
+      "layer": "superficial"
+    },
+    "forearms__extensor_carpi_ulnaris_ulnar_head__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor carpi ulnaris (ulnar head)",
+      "layer": "superficial"
+    },
+    "forearms__extensor_carpi_ulnaris_ulnar_head__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor carpi ulnaris (ulnar head)",
+      "layer": "superficial"
+    },
+    "forearms__extensor_digiti_minimi__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor digiti minimi",
+      "layer": "superficial"
+    },
+    "forearms__extensor_digiti_minimi__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor digiti minimi",
+      "layer": "superficial"
+    },
+    "forearms__extensor_digitorum__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor digitorum",
+      "layer": "superficial"
+    },
+    "forearms__extensor_digitorum__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor digitorum",
+      "layer": "superficial"
+    },
+    "forearms__extensor_indicis__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor indicis",
+      "layer": "deep"
+    },
+    "forearms__extensor_indicis__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor indicis",
+      "layer": "deep"
+    },
+    "forearms__extensor_pollicis_brevis__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor pollicis brevis",
+      "layer": "deep"
+    },
+    "forearms__extensor_pollicis_brevis__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor pollicis brevis",
+      "layer": "deep"
+    },
+    "forearms__extensor_pollicis_longus__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Extensor pollicis longus",
+      "layer": "deep"
+    },
+    "forearms__extensor_pollicis_longus__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Extensor pollicis longus",
+      "layer": "deep"
+    },
+    "forearms__flexor_carpi_radialis__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Flexor carpi radialis",
+      "layer": "superficial"
+    },
+    "forearms__flexor_carpi_radialis__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Flexor carpi radialis",
+      "layer": "superficial"
+    },
+    "forearms__flexor_carpi_ulnaris_humeral_head__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Flexor carpi ulnaris (humeral head)",
+      "layer": "superficial"
+    },
+    "forearms__flexor_carpi_ulnaris_humeral_head__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Flexor carpi ulnaris (humeral head)",
+      "layer": "superficial"
+    },
+    "forearms__flexor_carpi_ulnaris_ulnar_head__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Flexor carpi ulnaris (ulnar head)",
+      "layer": "superficial"
+    },
+    "forearms__flexor_carpi_ulnaris_ulnar_head__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Flexor carpi ulnaris (ulnar head)",
+      "layer": "superficial"
+    },
+    "forearms__flexor_digitorum_profundus__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Flexor digitorum profundus",
+      "layer": "deep"
+    },
+    "forearms__flexor_digitorum_profundus__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Flexor digitorum profundus",
+      "layer": "deep"
+    },
+    "forearms__flexor_digitorum_superficialis_humeroulnar_head__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Flexor digitorum superficialis (humeroulnar head)",
+      "layer": "superficial"
+    },
+    "forearms__flexor_digitorum_superficialis_humeroulnar_head__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Flexor digitorum superficialis (humeroulnar head)",
+      "layer": "superficial"
+    },
+    "forearms__flexor_digitorum_superficialis_radial_head__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Flexor digitorum superficialis (radial head)",
+      "layer": "superficial"
+    },
+    "forearms__flexor_digitorum_superficialis_radial_head__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Flexor digitorum superficialis (radial head)",
+      "layer": "superficial"
+    },
+    "forearms__flexor_pollicis_longus__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Flexor pollicis longus",
+      "layer": "deep"
+    },
+    "forearms__flexor_pollicis_longus__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Flexor pollicis longus",
+      "layer": "deep"
+    },
+    "forearms__palmaris_longus__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Palmaris longus",
+      "layer": "superficial"
+    },
+    "forearms__palmaris_longus__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Palmaris longus",
+      "layer": "superficial"
+    },
+    "forearms__pronator_quadratus__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Pronator quadratus",
+      "layer": "deep"
+    },
+    "forearms__pronator_quadratus__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Pronator quadratus",
+      "layer": "deep"
+    },
+    "forearms__pronator_teres_humeral_head__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Pronator teres (humeral head)",
+      "layer": "superficial"
+    },
+    "forearms__pronator_teres_humeral_head__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Pronator teres (humeral head)",
+      "layer": "superficial"
+    },
+    "forearms__pronator_teres_ulnar_head__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Pronator teres (ulnar head)",
+      "layer": "superficial"
+    },
+    "forearms__pronator_teres_ulnar_head__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Pronator teres (ulnar head)",
+      "layer": "superficial"
+    },
+    "forearms__supinator__left": {
+      "id": "forearms",
+      "side": "left",
+      "part": "Supinator",
+      "layer": "deep"
+    },
+    "forearms__supinator__right": {
+      "id": "forearms",
+      "side": "right",
+      "part": "Supinator",
+      "layer": "deep"
+    },
+    "glutes__gluteus_maximus__left": {
+      "id": "glutes",
+      "side": "left",
+      "part": "Gluteus maximus",
+      "layer": "superficial"
+    },
+    "glutes__gluteus_maximus__right": {
+      "id": "glutes",
+      "side": "right",
+      "part": "Gluteus maximus",
+      "layer": "superficial"
+    },
+    "glutes__gluteus_medius__left": {
+      "id": "glutes",
+      "side": "left",
+      "part": "Gluteus medius",
+      "layer": "superficial"
+    },
+    "glutes__gluteus_medius__right": {
+      "id": "glutes",
+      "side": "right",
+      "part": "Gluteus medius",
+      "layer": "superficial"
+    },
+    "glutes__gluteus_minimus__left": {
+      "id": "glutes",
+      "side": "left",
+      "part": "Gluteus minimus",
+      "layer": "deep"
+    },
+    "glutes__gluteus_minimus__right": {
+      "id": "glutes",
+      "side": "right",
+      "part": "Gluteus minimus",
+      "layer": "deep"
+    },
+    "hamstrings__biceps_femoris_long_head__left": {
+      "id": "hamstrings",
+      "side": "left",
+      "part": "Biceps femoris (long head)",
+      "layer": "superficial"
+    },
+    "hamstrings__biceps_femoris_long_head__right": {
+      "id": "hamstrings",
+      "side": "right",
+      "part": "Biceps femoris (long head)",
+      "layer": "superficial"
+    },
+    "hamstrings__biceps_femoris_short_head__left": {
+      "id": "hamstrings",
+      "side": "left",
+      "part": "Biceps femoris (short head)",
+      "layer": "superficial"
+    },
+    "hamstrings__biceps_femoris_short_head__right": {
+      "id": "hamstrings",
+      "side": "right",
+      "part": "Biceps femoris (short head)",
+      "layer": "superficial"
+    },
+    "hamstrings__semimembranosus__left": {
+      "id": "hamstrings",
+      "side": "left",
+      "part": "Semimembranosus",
+      "layer": "superficial"
+    },
+    "hamstrings__semimembranosus__right": {
+      "id": "hamstrings",
+      "side": "right",
+      "part": "Semimembranosus",
+      "layer": "superficial"
+    },
+    "hamstrings__semitendinosus__left": {
+      "id": "hamstrings",
+      "side": "left",
+      "part": "Semitendinosus",
+      "layer": "superficial"
+    },
+    "hamstrings__semitendinosus__right": {
+      "id": "hamstrings",
+      "side": "right",
+      "part": "Semitendinosus",
+      "layer": "superficial"
+    },
+    "hip_flexors__iliacus__left": {
+      "id": "hip_flexors",
+      "side": "left",
+      "part": "Iliacus",
+      "layer": "deep"
+    },
+    "hip_flexors__iliacus__right": {
+      "id": "hip_flexors",
+      "side": "right",
+      "part": "Iliacus",
+      "layer": "deep"
+    },
+    "hip_flexors__psoas_major__left": {
+      "id": "hip_flexors",
+      "side": "left",
+      "part": "Psoas major",
+      "layer": "deep"
+    },
+    "hip_flexors__psoas_major__right": {
+      "id": "hip_flexors",
+      "side": "right",
+      "part": "Psoas major",
+      "layer": "deep"
+    },
+    "hip_flexors__sartorius__left": {
+      "id": "hip_flexors",
+      "side": "left",
+      "part": "Sartorius",
+      "layer": "superficial"
+    },
+    "hip_flexors__sartorius__right": {
+      "id": "hip_flexors",
+      "side": "right",
+      "part": "Sartorius",
+      "layer": "superficial"
+    },
+    "hip_flexors__tensor_fasciae_latae__left": {
+      "id": "hip_flexors",
+      "side": "left",
+      "part": "Tensor fasciae latae",
+      "layer": "superficial"
+    },
+    "hip_flexors__tensor_fasciae_latae__right": {
+      "id": "hip_flexors",
+      "side": "right",
+      "part": "Tensor fasciae latae",
+      "layer": "superficial"
+    },
+    "lateral_deltoid__lateral_deltoid__left": {
+      "id": "lateral_deltoid",
+      "side": "left",
+      "part": "Lateral deltoid",
+      "layer": "superficial"
+    },
+    "lateral_deltoid__lateral_deltoid__right": {
+      "id": "lateral_deltoid",
+      "side": "right",
+      "part": "Lateral deltoid",
+      "layer": "superficial"
+    },
+    "latissimus_dorsi__latissimus_dorsi__left": {
+      "id": "latissimus_dorsi",
+      "side": "left",
+      "part": "Latissimus dorsi",
+      "layer": "superficial"
+    },
+    "latissimus_dorsi__latissimus_dorsi__right": {
+      "id": "latissimus_dorsi",
+      "side": "right",
+      "part": "Latissimus dorsi",
+      "layer": "superficial"
+    },
+    "latissimus_dorsi__teres_major__left": {
+      "id": "latissimus_dorsi",
+      "side": "left",
+      "part": "Teres major",
+      "layer": "superficial"
+    },
+    "latissimus_dorsi__teres_major__right": {
+      "id": "latissimus_dorsi",
+      "side": "right",
+      "part": "Teres major",
+      "layer": "superficial"
+    },
+    "obliques__external_oblique__left": {
+      "id": "obliques",
+      "side": "left",
+      "part": "External oblique",
+      "layer": "superficial"
+    },
+    "obliques__external_oblique__right": {
+      "id": "obliques",
+      "side": "right",
+      "part": "External oblique",
+      "layer": "superficial"
+    },
+    "obliques__internal_oblique__left": {
+      "id": "obliques",
+      "side": "left",
+      "part": "Internal oblique",
+      "layer": "deep"
+    },
+    "obliques__internal_oblique__right": {
+      "id": "obliques",
+      "side": "right",
+      "part": "Internal oblique",
+      "layer": "deep"
+    },
+    "patellar_tendon__lateral_patellar_retinaculum__left": {
+      "id": "patellar_tendon",
+      "side": "left",
+      "part": "Lateral patellar retinaculum",
+      "layer": "superficial"
+    },
+    "patellar_tendon__lateral_patellar_retinaculum__right": {
+      "id": "patellar_tendon",
+      "side": "right",
+      "part": "Lateral patellar retinaculum",
+      "layer": "superficial"
+    },
+    "patellar_tendon__medial_patellar_retinaculum__left": {
+      "id": "patellar_tendon",
+      "side": "left",
+      "part": "Medial patellar retinaculum",
+      "layer": "superficial"
+    },
+    "patellar_tendon__medial_patellar_retinaculum__right": {
+      "id": "patellar_tendon",
+      "side": "right",
+      "part": "Medial patellar retinaculum",
+      "layer": "superficial"
+    },
+    "patellar_tendon__patellar_tendon__left": {
+      "id": "patellar_tendon",
+      "side": "left",
+      "part": "Patellar tendon",
+      "layer": "superficial"
+    },
+    "patellar_tendon__patellar_tendon__right": {
+      "id": "patellar_tendon",
+      "side": "right",
+      "part": "Patellar tendon",
+      "layer": "superficial"
+    },
+    "pectoralis_major__pectoralis_major_abdominal_part__left": {
+      "id": "pectoralis_major",
+      "side": "left",
+      "part": "Pectoralis major (abdominal part)",
+      "layer": "superficial"
+    },
+    "pectoralis_major__pectoralis_major_abdominal_part__right": {
+      "id": "pectoralis_major",
+      "side": "right",
+      "part": "Pectoralis major (abdominal part)",
+      "layer": "superficial"
+    },
+    "pectoralis_major__pectoralis_major_clavicular_head__left": {
+      "id": "pectoralis_major",
+      "side": "left",
+      "part": "Pectoralis major (clavicular head)",
+      "layer": "superficial"
+    },
+    "pectoralis_major__pectoralis_major_clavicular_head__right": {
+      "id": "pectoralis_major",
+      "side": "right",
+      "part": "Pectoralis major (clavicular head)",
+      "layer": "superficial"
+    },
+    "pectoralis_major__pectoralis_major_sternocostal_head__left": {
+      "id": "pectoralis_major",
+      "side": "left",
+      "part": "Pectoralis major (sternocostal head)",
+      "layer": "superficial"
+    },
+    "pectoralis_major__pectoralis_major_sternocostal_head__right": {
+      "id": "pectoralis_major",
+      "side": "right",
+      "part": "Pectoralis major (sternocostal head)",
+      "layer": "superficial"
+    },
+    "posterior_deltoid__posterior_deltoid__left": {
+      "id": "posterior_deltoid",
+      "side": "left",
+      "part": "Posterior deltoid",
+      "layer": "superficial"
+    },
+    "posterior_deltoid__posterior_deltoid__right": {
+      "id": "posterior_deltoid",
+      "side": "right",
+      "part": "Posterior deltoid",
+      "layer": "superficial"
+    },
+    "quadriceps__rectus_femoris__left": {
+      "id": "quadriceps",
+      "side": "left",
+      "part": "Rectus femoris",
+      "layer": "superficial"
+    },
+    "quadriceps__rectus_femoris__right": {
+      "id": "quadriceps",
+      "side": "right",
+      "part": "Rectus femoris",
+      "layer": "superficial"
+    },
+    "quadriceps__vastus_intermedius__left": {
+      "id": "quadriceps",
+      "side": "left",
+      "part": "Vastus intermedius",
+      "layer": "deep"
+    },
+    "quadriceps__vastus_intermedius__right": {
+      "id": "quadriceps",
+      "side": "right",
+      "part": "Vastus intermedius",
+      "layer": "deep"
+    },
+    "quadriceps__vastus_lateralis__left": {
+      "id": "quadriceps",
+      "side": "left",
+      "part": "Vastus lateralis",
+      "layer": "superficial"
+    },
+    "quadriceps__vastus_lateralis__right": {
+      "id": "quadriceps",
+      "side": "right",
+      "part": "Vastus lateralis",
+      "layer": "superficial"
+    },
+    "quadriceps__vastus_medialis__left": {
+      "id": "quadriceps",
+      "side": "left",
+      "part": "Vastus medialis",
+      "layer": "superficial"
+    },
+    "quadriceps__vastus_medialis__right": {
+      "id": "quadriceps",
+      "side": "right",
+      "part": "Vastus medialis",
+      "layer": "superficial"
+    },
+    "quadriceps_tendon__quadriceps_tendon__left": {
+      "id": "quadriceps_tendon",
+      "side": "left",
+      "part": "Quadriceps tendon",
+      "layer": "superficial"
+    },
+    "quadriceps_tendon__quadriceps_tendon__right": {
+      "id": "quadriceps_tendon",
+      "side": "right",
+      "part": "Quadriceps tendon",
+      "layer": "superficial"
+    },
+    "quadriceps_tendon__quadriceps_tendon_deep_layer__left": {
+      "id": "quadriceps_tendon",
+      "side": "left",
+      "part": "Quadriceps tendon (deep layer)",
+      "layer": "deep"
+    },
+    "quadriceps_tendon__quadriceps_tendon_deep_layer__right": {
+      "id": "quadriceps_tendon",
+      "side": "right",
+      "part": "Quadriceps tendon (deep layer)",
+      "layer": "deep"
+    },
+    "rectus_abdominis__rectus_abdominis__left": {
+      "id": "rectus_abdominis",
+      "side": "left",
+      "part": "Rectus abdominis",
+      "layer": "superficial"
+    },
+    "rectus_abdominis__rectus_abdominis__right": {
+      "id": "rectus_abdominis",
+      "side": "right",
+      "part": "Rectus abdominis",
+      "layer": "superficial"
+    },
+    "rhomboids__rhomboid_major__left": {
+      "id": "rhomboids",
+      "side": "left",
+      "part": "Rhomboid major",
+      "layer": "deep"
+    },
+    "rhomboids__rhomboid_major__right": {
+      "id": "rhomboids",
+      "side": "right",
+      "part": "Rhomboid major",
+      "layer": "deep"
+    },
+    "rhomboids__rhomboid_minor__left": {
+      "id": "rhomboids",
+      "side": "left",
+      "part": "Rhomboid minor",
+      "layer": "deep"
+    },
+    "rhomboids__rhomboid_minor__right": {
+      "id": "rhomboids",
+      "side": "right",
+      "part": "Rhomboid minor",
+      "layer": "deep"
+    },
+    "rotator_cuff__infraspinatus__left": {
+      "id": "rotator_cuff",
+      "side": "left",
+      "part": "Infraspinatus",
+      "layer": "deep"
+    },
+    "rotator_cuff__infraspinatus__right": {
+      "id": "rotator_cuff",
+      "side": "right",
+      "part": "Infraspinatus",
+      "layer": "deep"
+    },
+    "rotator_cuff__subscapularis__left": {
+      "id": "rotator_cuff",
+      "side": "left",
+      "part": "Subscapularis",
+      "layer": "deep"
+    },
+    "rotator_cuff__subscapularis__right": {
+      "id": "rotator_cuff",
+      "side": "right",
+      "part": "Subscapularis",
+      "layer": "deep"
+    },
+    "rotator_cuff__supraspinatus__left": {
+      "id": "rotator_cuff",
+      "side": "left",
+      "part": "Supraspinatus",
+      "layer": "deep"
+    },
+    "rotator_cuff__supraspinatus__right": {
+      "id": "rotator_cuff",
+      "side": "right",
+      "part": "Supraspinatus",
+      "layer": "deep"
+    },
+    "rotator_cuff__teres_minor__left": {
+      "id": "rotator_cuff",
+      "side": "left",
+      "part": "Teres minor",
+      "layer": "deep"
+    },
+    "rotator_cuff__teres_minor__right": {
+      "id": "rotator_cuff",
+      "side": "right",
+      "part": "Teres minor",
+      "layer": "deep"
+    },
+    "rotator_cuff_tendons__infraspinatus_tendon__left": {
+      "id": "rotator_cuff_tendons",
+      "side": "left",
+      "part": "Infraspinatus tendon",
+      "layer": "deep"
+    },
+    "rotator_cuff_tendons__infraspinatus_tendon__right": {
+      "id": "rotator_cuff_tendons",
+      "side": "right",
+      "part": "Infraspinatus tendon",
+      "layer": "deep"
+    },
+    "rotator_cuff_tendons__subscapularis_tendon__left": {
+      "id": "rotator_cuff_tendons",
+      "side": "left",
+      "part": "Subscapularis tendon",
+      "layer": "deep"
+    },
+    "rotator_cuff_tendons__subscapularis_tendon__right": {
+      "id": "rotator_cuff_tendons",
+      "side": "right",
+      "part": "Subscapularis tendon",
+      "layer": "deep"
+    },
+    "rotator_cuff_tendons__supraspinatus_tendon__left": {
+      "id": "rotator_cuff_tendons",
+      "side": "left",
+      "part": "Supraspinatus tendon",
+      "layer": "deep"
+    },
+    "rotator_cuff_tendons__supraspinatus_tendon__right": {
+      "id": "rotator_cuff_tendons",
+      "side": "right",
+      "part": "Supraspinatus tendon",
+      "layer": "deep"
+    },
+    "rotator_cuff_tendons__teres_minor_tendon__left": {
+      "id": "rotator_cuff_tendons",
+      "side": "left",
+      "part": "Teres minor tendon",
+      "layer": "deep"
+    },
+    "rotator_cuff_tendons__teres_minor_tendon__right": {
+      "id": "rotator_cuff_tendons",
+      "side": "right",
+      "part": "Teres minor tendon",
+      "layer": "deep"
+    },
+    "tibialis_anterior__extensor_digitorum_longus__left": {
+      "id": "tibialis_anterior",
+      "side": "left",
+      "part": "Extensor digitorum longus",
+      "layer": "superficial"
+    },
+    "tibialis_anterior__extensor_digitorum_longus__right": {
+      "id": "tibialis_anterior",
+      "side": "right",
+      "part": "Extensor digitorum longus",
+      "layer": "superficial"
+    },
+    "tibialis_anterior__extensor_hallucis_longus__left": {
+      "id": "tibialis_anterior",
+      "side": "left",
+      "part": "Extensor hallucis longus",
+      "layer": "superficial"
+    },
+    "tibialis_anterior__extensor_hallucis_longus__right": {
+      "id": "tibialis_anterior",
+      "side": "right",
+      "part": "Extensor hallucis longus",
+      "layer": "superficial"
+    },
+    "tibialis_anterior__fibularis_tertius__left": {
+      "id": "tibialis_anterior",
+      "side": "left",
+      "part": "Fibularis tertius",
+      "layer": "superficial"
+    },
+    "tibialis_anterior__fibularis_tertius__right": {
+      "id": "tibialis_anterior",
+      "side": "right",
+      "part": "Fibularis tertius",
+      "layer": "superficial"
+    },
+    "tibialis_anterior__tibialis_anterior__left": {
+      "id": "tibialis_anterior",
+      "side": "left",
+      "part": "Tibialis anterior",
+      "layer": "superficial"
+    },
+    "tibialis_anterior__tibialis_anterior__right": {
+      "id": "tibialis_anterior",
+      "side": "right",
+      "part": "Tibialis anterior",
+      "layer": "superficial"
+    },
+    "trapezius__lower_trapezius__left": {
+      "id": "trapezius",
+      "side": "left",
+      "part": "Lower trapezius",
+      "layer": "superficial"
+    },
+    "trapezius__lower_trapezius__right": {
+      "id": "trapezius",
+      "side": "right",
+      "part": "Lower trapezius",
+      "layer": "superficial"
+    },
+    "trapezius__middle_trapezius__left": {
+      "id": "trapezius",
+      "side": "left",
+      "part": "Middle trapezius",
+      "layer": "superficial"
+    },
+    "trapezius__middle_trapezius__right": {
+      "id": "trapezius",
+      "side": "right",
+      "part": "Middle trapezius",
+      "layer": "superficial"
+    },
+    "trapezius__upper_trapezius__left": {
+      "id": "trapezius",
+      "side": "left",
+      "part": "Upper trapezius",
+      "layer": "superficial"
+    },
+    "trapezius__upper_trapezius__right": {
+      "id": "trapezius",
+      "side": "right",
+      "part": "Upper trapezius",
+      "layer": "superficial"
+    },
+    "triceps_brachii__triceps_brachii_lateral_head__left": {
+      "id": "triceps_brachii",
+      "side": "left",
+      "part": "Triceps brachii (lateral head)",
+      "layer": "superficial"
+    },
+    "triceps_brachii__triceps_brachii_lateral_head__right": {
+      "id": "triceps_brachii",
+      "side": "right",
+      "part": "Triceps brachii (lateral head)",
+      "layer": "superficial"
+    },
+    "triceps_brachii__triceps_brachii_long_head__left": {
+      "id": "triceps_brachii",
+      "side": "left",
+      "part": "Triceps brachii (long head)",
+      "layer": "superficial"
+    },
+    "triceps_brachii__triceps_brachii_long_head__right": {
+      "id": "triceps_brachii",
+      "side": "right",
+      "part": "Triceps brachii (long head)",
+      "layer": "superficial"
+    },
+    "triceps_brachii__triceps_brachii_medial_head__left": {
+      "id": "triceps_brachii",
+      "side": "left",
+      "part": "Triceps brachii (medial head)",
+      "layer": "superficial"
+    },
+    "triceps_brachii__triceps_brachii_medial_head__right": {
+      "id": "triceps_brachii",
+      "side": "right",
+      "part": "Triceps brachii (medial head)",
+      "layer": "superficial"
+    }
+  }
+}

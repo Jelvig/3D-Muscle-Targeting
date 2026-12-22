@@ -1,0 +1,72 @@
+{
+  "ace_chest": {
+    "label": "Schanke et al., ACE, 2012",
+    "title": "Top 3 most effective chest exercises",
+    "url": "https://www.acefitness.org/certifiednewsarticle/2884/ace-sponsored-research-top-3-most-effective-chest-exercises/"
+  },
+  "ace_triceps": {
+    "label": "Boehler et al., ACE, 2011",
+    "title": "Best triceps exercises",
+    "url": "https://www.acefitness.org/certifiednewsarticle/1562/ace-sponsored-research-best-triceps-exercises/"
+  },
+  "ace_biceps": {
+    "label": "Young et al., ACE, 2014",
+    "title": "ACE study reveals best biceps exercises",
+    "url": "https://www.acefitness.org/prosourcearticle/4933/ace-study-reveals-best-biceps-exercises"
+  },
+  "ace_back": {
+    "label": "Edelburg et al., ACE, 2018",
+    "title": "What is the best back exercise?",
+    "url": "https://www.acefitness.org/continuing-education/certified/april-2018/6959/ace-sponsored-research-what-is-the-best-back-exercise/"
+  },
+  "ace_delts": {
+    "label": "Sweeney et al., ACE, 2014",
+    "title": "Dynamite delts: top shoulder exercises",
+    "url": "https://www.acefitness.org/continuing-education/prosource/research-special-issue-2015/5320/dynamite-delts-ace-research-identifies-top-shoulder-exercises/"
+  },
+  "ace_abs": {
+    "label": "ACE abdominal study",
+    "title": "New study puts the crunch on ineffective ab exercises",
+    "url": "https://www.acefitness.org/getfit/studies/BestWorstAbExercises.pdf"
+  },
+  "neto_glutes": {
+    "label": "Neto et al., 2020",
+    "title": "Gluteus maximus activation during common strength and hypertrophy exercises: a systematic review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32132843/"
+  },
+  "llurda_hams": {
+    "label": "Llurda-Almuzara et al., 2021",
+    "title": "Biceps femoris activation during hamstring strength exercises: a systematic review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8393607"
+  },
+  "cuff_table": {
+    "label": "Brumitt & Dale, 2009",
+    "title": "Table of rotator cuff EMG rankings from Townsend et al. and Reinold et al.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2953337/table/T1"
+  },
+  "juan_hipflexor": {
+    "label": "Juan et al., 2024",
+    "title": "Hip flexor muscle activation during common rehabilitation and strength exercises",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11546833/"
+  },
+  "schaber_adductor": {
+    "label": "Schaber et al., 2021",
+    "title": "The neuromuscular effects of the Copenhagen adductor exercise: a systematic review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486394"
+  },
+  "silva_patellar": {
+    "label": "Silva et al., 2023",
+    "title": "Patellar tendon load progression during rehabilitation exercises",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10925836/"
+  },
+  "beyer_achilles": {
+    "label": "Beyer et al., 2015",
+    "title": "Heavy slow resistance versus eccentric training as treatment for Achilles tendinopathy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26018970/"
+  },
+  "baxter_achilles": {
+    "label": "Baxter et al., 2021",
+    "title": "Exercise progression to incrementally load the Achilles tendon",
+    "url": "https://read.qxmd.com/read/32658037/exercise-progression-to-incrementally-load-the-achilles-tendon"
+  }
+}

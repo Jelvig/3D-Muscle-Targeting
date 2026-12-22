@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-ground: #15171a;
+  --color-surface: #1e2125;
+  --color-raised: #292d32;
+  --color-line: #393e45;
+  --color-ink: #f1efec;
+  --color-muted: #a9aeb5;
+  --color-work: #ff5b3a;
+  --color-tendon: #7ee3d6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wide {
+  font-stretch: 118%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tendon);
+  outline-offset: 2px;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+/* Exercise demo figure. Strokes use figure units, roughly metres. */
+.demo-skin { fill: #7d848c; stroke: #23272b; stroke-width: 0.008; }
+.demo-far { fill: #535960; stroke: #23272b; stroke-width: 0.008; }
+.demo-torso { stroke: #7d848c; stroke-width: 0.09; stroke-linejoin: round; }
+.demo-muscle { fill: var(--color-work); }
+.demo-tendon { fill: var(--color-tendon); }
+.demo-plate { fill: #d9d4c7; fill-opacity: 0.86; stroke: #23272b; stroke-width: 0.01; }
+.demo-plate-ring { fill: none; stroke: #a39d8e; stroke-width: 0.01; }
+.demo-metal { fill: #f1efec; }
+.demo-handle { fill: none; stroke: #d9d4c7; stroke-width: 0.022; }
+.demo-band { stroke: #f2c14e; stroke-width: 0.022; stroke-linecap: round; }
+.demo-bar { stroke: #f1efec; stroke-width: 0.03; stroke-linecap: round; }
+.demo-post { stroke: #4b5159; stroke-width: 0.035; }
+.demo-pad { stroke: #4b5159; stroke-width: 0.08; stroke-linecap: round; }
+.demo-furniture { fill: #4b5159; }
+.demo-floor { stroke: #4b5159; stroke-width: 0.012; }
