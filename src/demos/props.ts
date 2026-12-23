@@ -15,7 +15,7 @@ const band = new MeshStandardMaterial({ color: '#f2c14e', roughness: 0.6 })
 const unitCylinder = new CylinderGeometry(1, 1, 1, 20)
 const unitBox = new BoxGeometry(1, 1, 1)
 const bell = new SphereGeometry(0.085, 24, 16)
-const handle = new TorusGeometry(0.048, 0.012, 10, 24)
+const handle = new TorusGeometry(0.05, 0.012, 10, 28)
 
 const Y = new Vector3(0, 1, 0)
 const X = new Vector3(1, 0, 0)
@@ -85,28 +85,51 @@ export function buildProps(motion: Motion, gear: EquipmentId[]): PropSet {
   const kettlebell = () => {
     const ball = mesh(bell, iron)
     const ring = mesh(handle, steel)
+    ring.scale.x = 1.3
     return (hand: Vector3, axis: Vector3, dir: Vector3) => {
-      ring.position.copy(hand).addScaledVector(dir, 0.04)
+      ring.position.copy(hand).addScaledVector(dir, 0.05)
       ring.quaternion.setFromUnitVectors(X, axis)
       const up = Y.clone().applyQuaternion(ring.quaternion)
       const flat = dir.clone().addScaledVector(axis, -dir.dot(axis)).normalize()
       ring.quaternion.premultiply(new Quaternion().setFromUnitVectors(up, flat.lengthSq() > 0.1 ? flat : up))
-      ball.position.copy(hand).addScaledVector(dir, 0.145)
+      ball.position.copy(hand).addScaledVector(dir, 0.16)
+    }
+  }
+  /**
+   * Which way a kettlebell hangs from the hand. It falls straight down, floats out in line with
+   * a swinging arm, and rests on the back of the forearm when the hand is above the elbow.
+   */
+  const bellDir = (s: Side) => {
+    const back = s.elbow.clone().sub(s.wrist).normalize()
+    const up = Math.min(1, Math.max(0, (-back.y - 0.35) / 0.4))
+    const rested = s.palmN.clone().negate().addScaledVector(back, 0.12).normalize()
+    const level = Math.max(0, 1 - Math.abs(back.y) * 1.8)
+    const hung = DOWN.clone().addScaledVector(s.handDir, 1.4 * level).normalize()
+    return hung.lerp(rested, up).normalize()
+  }
+  /** One weight held in both hands: a dumbbell upright by its top end, or a kettlebell. */
+  const shared = (p: Extract<Prop, { kind: 'load' }>) => {
+    const draw = has('dumbbells') ? dumbbell() : has('kettlebells') ? kettlebell() : null
+    if (!draw) return null
+    return (s: BodyState) => {
+      const at = middle(s.left.grip, s.right.grip)
+      const back = s.right.elbow.clone().sub(s.right.wrist).normalize()
+      // Hangs down, or points past the hands when the forearms are in the way.
+      const k = p.hang ? 1 : Math.min(1, Math.max(0, (back.y + 0.2) / 0.75))
+      const dir = s.right.handDir.clone().setX(0).normalize().lerp(DOWN, k).normalize()
+      if (has('dumbbells')) (draw as ReturnType<typeof dumbbell>)(at.addScaledVector(dir, 0.1), dir)
+      else (draw as ReturnType<typeof kettlebell>)(at, X, dir)
     }
   }
   /** A single hand-held weight of whichever kind the user has. */
   const weight = (upsideDown = false) => {
     if (has('dumbbells')) {
       const draw = dumbbell()
-      return (at: Vector3, axis: Vector3) => draw(at, axis)
+      return (at: Vector3, axis: Vector3, _s: Side) => draw(at, axis)
     }
     if (has('kettlebells')) {
       const draw = kettlebell()
-      return (at: Vector3, axis: Vector3, hand: Vector3) => {
-        // Hangs down, or swings out in line with a raised arm.
-        const dir = upsideDown ? Y : hand.y < 0.45 ? DOWN.clone().lerp(hand, 0.6).normalize() : DOWN
-        draw(at, axis, dir)
-      }
+      return (at: Vector3, axis: Vector3, s: Side) => draw(at, axis, upsideDown ? Y : bellDir(s))
     }
     return null
   }
@@ -115,8 +138,6 @@ export function buildProps(motion: Motion, gear: EquipmentId[]): PropSet {
     if (has('barbells')) {
       const draw = barbell()
       updates.push((s) => {
-        if (p.at === 'neck') return draw(s.neck.clone().add(new Vector3(0, 0.0, -0.1).applyQuaternion(s.chestQ)), X)
-        if (p.at === 'hips') return draw(s.pelvis.clone().add(new Vector3(0, 0.02, 0.15).applyQuaternion(s.pelvisQ)), X)
         if (p.at === 'thighs') return draw(middle(s.left.knee, s.right.knee).add(new Vector3(0, 0.09, -0.1)), X)
         draw(middle(s.left.grip, s.right.grip), X)
       })
@@ -125,19 +146,25 @@ export function buildProps(motion: Motion, gear: EquipmentId[]): PropSet {
     if (p.at === 'each') {
       const l = weight(p.upsideDown)
       const r = weight(p.upsideDown)
-      if (l && r) updates.push((s) => { l(s.left.grip, s.left.gripAxis, s.left.handDir); r(s.right.grip, s.right.gripAxis, s.right.handDir) })
+      if (l && r) updates.push((s) => { l(s.left.grip, s.left.gripAxis, s.left); r(s.right.grip, s.right.gripAxis, s.right) })
       return
     }
-    const one = weight()
+    if (p.at === 'single') {
+      const draw = shared(p)
+      if (draw) updates.push(draw)
+      return
+    }
+    // Weights set on the body lie across it, with a kettlebell standing up or hanging down.
+    const one = p.at === 'near' ? weight() : has('dumbbells') ? dumbbell() : has('kettlebells') ? kettlebell() : null
     if (!one) return
     updates.push((s) => {
       const n = near(s)
-      if (p.at === 'single') return one(middle(s.left.grip, s.right.grip), has('dumbbells') ? n.handDir : X, n.handDir)
-      if (p.at === 'near') return one(n.grip, n.gripAxis, n.handDir)
-      if (p.at === 'thighs') return one(middle(s.left.knee, s.right.knee).add(new Vector3(0, 0.12, -0.08)), X, Y)
-      if (p.at === 'toes') return one(n.toe.clone().add(new Vector3(0, 0.03, -0.02)), X, DOWN)
-      if (p.at === 'belt') return one(s.pelvis.clone().add(new Vector3(0, -0.34, 0.12)), X, DOWN)
-      one(s.pelvis, X, DOWN)
+      if (p.at === 'near') return (one as NonNullable<ReturnType<typeof weight>>)(n.grip, n.gripAxis, n)
+      const set = one as ReturnType<typeof kettlebell>
+      if (p.at === 'thighs') return set(middle(s.left.knee, s.right.knee).add(new Vector3(0, 0.12, -0.08)), X, Y)
+      if (p.at === 'toes') return set(n.toe.clone().add(new Vector3(0, 0.03, -0.02)), X, DOWN)
+      if (p.at === 'belt') return set(s.pelvis.clone().add(new Vector3(0, -0.36, 0.24)), X, DOWN)
+      set(s.pelvis, X, DOWN)
     })
   }
 
@@ -183,7 +210,7 @@ export function buildProps(motion: Motion, gear: EquipmentId[]): PropSet {
     if (isCable) {
       // An upright with a pulley, set just behind the point where the cable leaves it.
       const away = new Vector3(from.x, 0, from.z).normalize().multiplyScalar(0.07)
-      if (away.lengthSq() < 1e-6 || (Math.abs(from.x) < 0.01 && from.y > 2 && from.z < 0.3)) away.set(0, 0, 0.42)
+      if (away.lengthSq() < 1e-6 || (Math.abs(from.x) < 0.01 && from.y > 2 && from.z < 0.3)) away.set(0, 0, 0.6)
       const post = rod(0.035, frame)
       const base = from.clone().add(away)
       post(base.clone().setY(0), base.clone().setY(2.2))
@@ -248,6 +275,11 @@ export function buildProps(motion: Motion, gear: EquipmentId[]): PropSet {
         box(0, m.y / 2, m.z, 0.05, m.y, 0.05)
         break
       }
+      case 'anchor': {
+        rod(0.035, iron)(new Vector3(-0.3, p.y, p.x), new Vector3(0.3, p.y, p.x))
+        for (const x of [-0.3, 0.3]) rod(0.02, frame)(new Vector3(x, 0, p.x), new Vector3(x, p.y, p.x))
+        break
+      }
       case 'wedge': {
         const slab = box(0, 0.075, p.x + 0.17, 0.36, 0.02, 0.38, iron)
         slab.rotation.x = 0.4
@@ -266,7 +298,7 @@ export function buildProps(motion: Motion, gear: EquipmentId[]): PropSet {
         break
       }
       case 'dipBars': {
-        const bars = [rod(0.018, steel), rod(0.018, steel)]
+        const bars = [rod(0.016, steel), rod(0.016, steel)]
         const posts = [rod(0.02, frame), rod(0.02, frame)]
         updates.push((s) => [s.left.grip, s.right.grip].forEach((g, i) => {
           bars[i]!(g.clone().add(new Vector3(0, 0, -0.34)), g.clone().add(new Vector3(0, 0, 0.3)))

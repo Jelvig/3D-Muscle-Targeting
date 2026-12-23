@@ -17,7 +17,7 @@ export function ExerciseView({ exercise }: { exercise: Exercise }) {
         ← {cameFrom}
       </button>
       <h2 className="wide mt-1 text-3xl leading-tight font-bold">{exercise.name}</h2>
-      <p className="mt-1.5 mb-4 text-sm text-muted">{exercise.difficulty} · {gearText(exercise)}</p>
+      <p className="mt-1.5 mb-4 text-sm text-muted">{exercise.difficulty} · {gearText(exercise)}{exercise.compound && ' · Compound'}</p>
 
       <ExerciseDetails exercise={exercise} gear={showingGear(exercise, equipment, gearFilter)} soloId={soloId} onSolo={setSolo} />
 

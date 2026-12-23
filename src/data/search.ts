@@ -67,7 +67,8 @@ const equipmentField = (id: EquipmentId) => field(`${equipmentLabels[id]} ${EQUI
 const index = allExercises.map((exercise) => ({
   exercise,
   name: field(exercise.name),
-  gear: [...new Set(exercise.equipment.flat())].map(equipmentField),
+  // Equipment, plus the kind of exercise, so "compound barbell" works.
+  gear: [...[...new Set(exercise.equipment.flat())].map(equipmentField), ...(exercise.compound ? [field('compound')] : [])],
 }))
 
 export interface SearchResult {

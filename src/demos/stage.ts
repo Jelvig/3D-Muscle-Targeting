@@ -7,11 +7,11 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { muscleById, type EquipmentId } from '../data'
 import { COLORS } from '../lib/colors'
-import { freeBody, planarBody, rest, type BodyState, type FreePose } from './body'
+import { rest, type BodyState } from './body'
 import type { Highlights } from './highlights'
 import { motions, type Motion } from './motions'
+import { bodyAt, PIVOTS } from './pose'
 import { buildProps, type PropSet } from './props'
-import { lerpPose, type Pose } from './rig'
 import S from './skeleton.json'
 
 export interface Shot {
@@ -26,23 +26,6 @@ export interface Shot {
 }
 
 const FOV = 26
-const smooth = (x: number) => x * x * (3 - 2 * x)
-
-export function bodyAt(m: Motion, phase: number): BodyState {
-  const mix = <T extends object>(base: T, parts: Partial<T>[]): T => {
-    const frames = parts.map((f) => ({ ...base, ...f }))
-    if (m.play === 'cycle') {
-      const x = phase * frames.length
-      const i = Math.floor(x) % frames.length
-      return lerpPose(frames[i]!, frames[(i + 1) % frames.length]!, x - Math.floor(x))
-    }
-    // There and back, with a short pause at each end.
-    const there = phase < 0.5 ? phase * 2 : 2 - phase * 2
-    return lerpPose(frames[0]!, frames[1] ?? frames[0]!, smooth(Math.min(1, Math.max(0, (there - 0.08) / 0.84))))
-  }
-  return m.planar ? planarBody(mix<Pose>(m.base, m.frames), m.style ?? {}) : freeBody(mix<FreePose>(m.base, m.frames), m.style ?? {})
-}
-
 /** Deep muscles are drawn through the ones above them, but only from the side they are on. */
 const SEEN_FROM: Record<string, 1 | -1> = {
   rhomboids: -1, rotator_cuff: -1, rotator_cuff_tendons: -1, erector_spinae: -1, hip_flexors: 1,
@@ -74,9 +57,8 @@ export class DemoStage {
     this.scene.background = new Color(COLORS.ground)
 
     const names = S.bones.map((b) => (/[LR]$/.test(b) ? b.slice(0, -1) : b))
-    const pivots = { pelvis: 'hipCentre', spine: 'waist', chest: 'waist', head: 'neck', shoulder: 'shoulder', arm: 'shoulder', elbow: 'elbow', fore: 'elbow', hand: 'wrist', finger: 'knuckle', tip: 'finger', hip: 'hip', thigh: 'hip', knee: 'knee', shank: 'knee', foot: 'ankle', toes: 'ball' } as const
     const inverses = S.bones.map((b, i) => {
-      const p = rest(pivots[names[i] as keyof typeof pivots], b.endsWith('R') ? -1 : 1)
+      const p = rest(PIVOTS[names[i] as keyof typeof PIVOTS], b.endsWith('R') ? -1 : 1)
       return new Matrix4().makeTranslation(-p.x, -p.y, -p.z)
     })
     const root = new Group()
@@ -140,7 +122,7 @@ export class DemoStage {
     const motion = motions[shot.demo]
     const ctx = canvas.getContext('2d')
     if (!motion || !ctx || !canvas.width || !canvas.height) return
-    const state = bodyAt(motion, shot.phase)
+    const state = bodyAt(motion, shot.phase, shot.gear)
     state.bones.forEach((b, i) => {
       this.bones[i]!.position.copy(b.p)
       this.bones[i]!.quaternion.copy(b.q)
@@ -187,9 +169,16 @@ export class DemoStage {
     let points = this.framing.get(key)
     if (!points) {
       points = [...props.points]
-      for (let i = 0; i < 8; i++) {
-        const s = bodyAt(motion, i / 8)
+      for (let i = 0; i < 16; i++) {
+        const s = bodyAt(motion, i / 16, shot.gear)
         for (const side of [s.left, s.right]) points.push(side.grip, side.elbow, side.shoulder, side.knee, side.toe, side.ankle)
+        // Leave room for plates and for weights held overhead.
+        const bar = shot.gear.includes('barbells')
+        for (const side of [-1, 1]) {
+          const { grip } = side > 0 ? s.left : s.right
+          if (bar) for (const dy of [-0.12, 0.16]) points.push(new Vector3(side * 0.62, grip.y + dy, grip.z))
+          else if (shot.gear.some((g) => g === 'kettlebells' || g === 'dumbbells')) points.push(grip.clone().add(new Vector3(0, 0.1, 0)))
+        }
         points.push(s.pelvis, s.head, s.head.clone().add(new Vector3(0, 0.14, 0)))
       }
       this.framing.set(key, points)

@@ -20,8 +20,13 @@ export interface Pose {
   hand2?: Pt
   /** Hand position relative to the shoulder. */
   handRel?: Pt
+  /** Hand position from the shoulder or hip, turning with the chest or pelvis. */
+  handChest?: Pt
+  handHip?: Pt
   arm?: Pt
   arm2?: Pt
+  /** Which way the elbow points, for lifts where it swings round. */
+  pole?: Pt
   foot?: Pt
   foot2?: Pt
   leg?: Pt
@@ -96,7 +101,8 @@ export function solvePlanar(p: Pose, bend: { elbow?: number; elbow2?: number } =
       const wr = along(el, down(ang[1]), LEN.fore)
       return { target: wr, el, wr, fk: true }
     }
-    const target = hand ?? (p.handRel ? along(sh, p.handRel, 1) : along(sh, down(4), LEN.arm + LEN.fore))
+    const turned = (o: Pt, [s, c]: Pt, from: Pt): Pt => [from[0] + o[0] * c + o[1] * s, from[1] - o[0] * s + o[1] * c]
+    const target = p.handChest ? turned(p.handChest, uU, sh) : p.handHip ? turned(p.handHip, uL, pelvis) : hand ?? (p.handRel ? along(sh, p.handRel, 1) : along(sh, down(4), LEN.arm + LEN.fore))
     const [el, wr] = solve(sh, target, LEN.arm, LEN.fore, side)
     return { target, el, wr, fk: false }
   }
@@ -108,8 +114,9 @@ export function solvePlanar(p: Pose, bend: { elbow?: number; elbow2?: number } =
       return { kn, an, pitch: toe ?? -15, free: true }
     }
     const [kn, an] = solve(pelvis, foot ?? [pelvis[0], 0.075], LEN.thigh, LEN.shank, -1)
+    const free = (toe ?? 0) > 500
     // A foot well off the ground follows the shin instead of staying level.
-    return { kn, an, pitch: toe === FOLLOW_SHIN ? -25 : (toe ?? 0), free: toe === FOLLOW_SHIN }
+    return { kn, an, pitch: free ? toe! - FOLLOW_SHIN - 25 : (toe ?? 0), free }
   }
 
   return {
@@ -126,3 +133,5 @@ export function solvePlanar(p: Pose, bend: { elbow?: number; elbow2?: number } =
 
 /** Use as `toe` or `toe2` when a foot placed by position hangs free. */
 export const FOLLOW_SHIN = 999
+/** The same with the toes pointed, for kneeling. */
+export const POINTED = FOLLOW_SHIN - 45

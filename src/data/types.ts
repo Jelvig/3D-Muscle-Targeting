@@ -49,6 +49,8 @@ export interface Exercise {
   /** Key into the demo motion library. */
   demo: string
   targets: Target[]
+  /** Works two or more joints under load, such as a squat, row or clean. */
+  compound?: boolean
   instructions: string[]
   breathing: string
   mistakes: string[]

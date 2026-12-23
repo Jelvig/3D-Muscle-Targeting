@@ -20,10 +20,10 @@ npm run build    # static site in dist/, works from any folder or host
 | `src/body3d` | 3D body, hover and click, camera, layers |
 | `src/equipment` | Equipment filter |
 | `src/exercises` | Side panel: levels, search, exercise view, and the ranking logic (`recommend.ts`) |
-| `src/demos` | 3D demos. Movements are in `motions.ts`, posing in `rig.ts` and `body.ts`, gear in `props.ts`, drawing in `stage.ts` |
+| `src/demos` | 3D demos. Movements are in `motions.ts`, posing in `rig.ts`, `body.ts` and `pose.ts`, gear in `props.ts`, drawing in `stage.ts` |
 | `src/data` | Muscles, exercises and study sources as JSON, with their types, and `search.ts` |
 | `public/model` | Body models, mesh-to-muscle map and model credits |
-| `scripts` | `npm run build:demo-body` makes the posable `demo-body.glb` from `body.glb` |
+| `scripts` | `npm run check:contact` lists demos where the body goes through the floor or its gear. `npm run build:demo-body` makes the posable `demo-body.glb` from `body.glb` |
 
 ## How rankings work
 

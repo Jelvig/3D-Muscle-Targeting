@@ -24,6 +24,14 @@ describe('search', () => {
     }
   })
 
+  it('finds compound lifts, alone or with equipment', () => {
+    expect(ids('barbell clean')).toEqual(expect.arrayContaining(['barbell_power_clean', 'barbell_squat_clean']))
+    expect(ids('kettlebell snatch')[0]).toBe('kettlebell_snatch')
+    const found = search('compound', 'kettlebells').exercises
+    expect(found.map((e) => e.id)).toEqual(expect.arrayContaining(['kettlebell_clean', 'kettlebell_swing']))
+    expect(found.every((e) => e.compound)).toBe(true)
+  })
+
   it('mixes equipment and muscles', () => {
     const found = search('cable chest').exercises
     expect(found.length).toBeGreaterThan(1)

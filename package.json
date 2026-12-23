@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "check:contact": "node scripts/check-contact.mjs",
     "build:demo-body": "node scripts/build-demo-body.mjs"
   },
   "dependencies": {

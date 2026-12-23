@@ -43,13 +43,26 @@ export interface FreePose {
 export interface Style {
   /** Degrees from palms up (0) through palms facing in (90) to palms down (180). */
   palm?: number
-  /** Half the distance between the hands in planar poses. */
+  /** Half the distance between the hands. Free poses use it in place of the sideways hand position. */
   width?: number
+  /** The same for the far hand in planar poses, when it is somewhere else. */
+  width2?: number
   /** How far the elbows point out to the sides in planar poses, from 0 to 1. */
   flare?: number
   /** Finger curl from 0 (open) to 1 (closed). */
   grip?: number
   bend?: { elbow?: number; elbow2?: number }
+  /**
+   * `bar` closes the hand square around a handle, `flat` lays the palm down on a surface and
+   * `edge` hooks straight fingers over a table top, and `loose` follows the forearm. Closed hands in planar poses hold a bar unless told otherwise.
+   */
+  hold?: 'bar' | 'flat' | 'edge' | 'loose'
+  /** Another hold for the second hand: the far one in planar poses, `hand2` in free ones. */
+  hold2?: Style['hold']
+  /** The hand position is where the handle is, and not the wrist. For bars that do not move. */
+  fixed?: boolean
+  /** Which way flat hands point, [sideways, forward]. */
+  fingers?: Pt
 }
 
 export interface Side {
@@ -60,6 +73,8 @@ export interface Side {
   grip: Vector3
   gripAxis: Vector3
   handDir: Vector3
+  /** The way the palm faces. */
+  palmN: Vector3
   hip: Vector3
   knee: Vector3
   ankle: Vector3
@@ -95,6 +110,12 @@ export function rest(name: PointName, side = 1): Vector3 {
 }
 
 const restDir = (a: PointName, b: PointName, side: number) => rest(b, side).sub(rest(a, side)).normalize()
+
+/** Height of the wrist above a surface the palm lies flat on. */
+export const FLAT = 0.034
+/** Middle of the closed hand, from the knuckles: back toward the wrist and out from the palm. */
+const GRIP_BACK = -0.03
+const GRIP_OUT = 0.041
 
 const ARM = rest('shoulder').distanceTo(rest('elbow'))
 const FORE = rest('elbow').distanceTo(rest('wrist'))
@@ -152,6 +173,8 @@ interface LimbInput {
   shoulder: Vector3
   elbow: Vector3
   wrist: Vector3
+  /** Bends the arm again for a new wrist position. */
+  reachTo?: (wrist: Vector3) => [Vector3, Vector3]
   hip: Vector3
   knee: Vector3
   ankle: Vector3
@@ -164,6 +187,21 @@ interface LimbInput {
   footFree: boolean
 }
 
+/** Hand rotation that keeps it square to a bar or flat on a surface, or null to follow the forearm. */
+function holdHand(foreD: Vector3, hand0: Vector3, palm0: Vector3, s: number, wristAngle: number, style: Style & { palm: number }, across: Vector3): Quaternion | null {
+  if (style.hold === 'loose') return null
+  if (style.hold === 'flat') {
+    const d = style.fingers ? new Vector3(style.fingers[0] * s, 0, style.fingers[1]) : new Vector3(foreD.x, 0, foreD.z)
+    if (d.lengthSq() < 0.02) d.set(0, 0, 1)
+    return frame(hand0, palm0, d.normalize(), new Vector3(0, -1, 0))
+  }
+  if (style.hold === 'edge') return frame(hand0, palm0, Y, new Vector3(0, 0, -1))
+  const bent = foreD.clone().applyAxisAngle(across, -wristAngle * rad)
+  if (style.palm > 60 && style.palm < 120) return frame(hand0, palm0, bent, across.clone().multiplyScalar(-s))
+  const d = bent.clone().addScaledVector(across, -bent.dot(across)).normalize()
+  return frame(hand0, palm0, d, new Vector3().crossVectors(across, d).multiplyScalar(style.palm >= 90 ? 1 : -1))
+}
+
 function build(
   pelvis: Vector3,
   pelvisQ: Quaternion,
@@ -171,7 +209,9 @@ function build(
   chestQ: Quaternion,
   headQ: Quaternion,
   limbs: { left: LimbInput; right: LimbInput },
-  style: Required<Pick<Style, 'palm' | 'grip'>>,
+  both: Required<Pick<Style, 'palm' | 'grip' | 'hold'>> & Style,
+  /** Which side `hold2` is for. */
+  second: number,
 ): BodyState {
   const neck = waist.clone().add(rest('neck').sub(rest('waist')).applyQuaternion(chestQ))
   const bones: BodyState['bones'] = [
@@ -181,28 +221,46 @@ function build(
     { p: neck, q: headQ },
   ]
 
+  const across = X.clone().applyQuaternion(chestQ)
   const side = (l: LimbInput, s: number): Side => {
+    const style = s === second && both.hold2 ? { ...both, hold: both.hold2 } : both
     // Arm
     const arm0 = restDir('shoulder', 'elbow', s)
     const fore0 = restDir('elbow', 'wrist', s)
-    const armD = l.elbow.clone().sub(l.shoulder).normalize()
-    const foreD = l.wrist.clone().sub(l.elbow).normalize()
+    const hand0 = restDir('wrist', 'knuckle', s)
+    const palm0 = Z.clone().addScaledVector(hand0, -hand0.z).normalize()
+    let { elbow, wrist } = l
+    const held = () => holdHand(wrist.clone().sub(elbow).normalize(), hand0, palm0, s, l.wristAngle, style, across)
+    if (style.fixed && l.reachTo) {
+      // Move the wrist until the closed hand is around the bar.
+      const offset = rest('knuckle', s).sub(rest('wrist', s)).addScaledVector(hand0, GRIP_BACK).addScaledVector(palm0, GRIP_OUT)
+      for (let i = 0; i < 12; i++) {
+        const at = l.wrist.clone().sub(offset.clone().applyQuaternion(held()!))
+        ;[elbow, wrist] = l.reachTo(wrist.clone().lerp(at, 0.7))
+      }
+    }
+    const armD = elbow.clone().sub(l.shoulder).normalize()
+    const foreD = wrist.clone().sub(elbow).normalize()
     const via = l.planar ? Z : new Vector3(s * 0.8, 0, 0.6)
     const sw = swing(chestQ, arm0, armD, via)
     const h = l.planar ? hinge(armD, foreD, sw.full, -1).lerp(X, 0.5).normalize() : hinge(armD, foreD, sw.full, -1)
     const armQ = frame(arm0, X, armD, h)
     const foreQ = frame(fore0, X, foreD, h)
-    const turn = (k: number) => new Quaternion().setFromAxisAngle(foreD, style.palm * rad * k * s)
     const flex = new Quaternion().setFromAxisAngle(h, -l.wristAngle * rad)
-    const handQ = flex.multiply(turn(1)).multiply(foreQ)
+    const handQ = held() ?? flex.multiply(new Quaternion().setFromAxisAngle(foreD, style.palm * rad * s)).multiply(foreQ)
+    // The forearm takes up part of the turn of the hand.
+    const roll = handQ.clone().multiply(foreQ.clone().invert())
+    let twist = 2 * Math.atan2(roll.x * foreD.x + roll.y * foreD.y + roll.z * foreD.z, roll.w) * s
+    while (twist > 1.4 * Math.PI) twist -= 2 * Math.PI
+    while (twist < -0.6 * Math.PI) twist += 2 * Math.PI
     const place = (from: Vector3, q: Quaternion, a: PointName, b: PointName) => from.clone().add(rest(b, s).sub(rest(a, s)).applyQuaternion(q))
-    const knuckle = place(l.wrist, handQ, 'wrist', 'knuckle')
+    const knuckle = place(wrist, handQ, 'wrist', 'knuckle')
     const curl = (deg: number) => new Quaternion().setFromAxisAngle(X, -deg * rad)
-    const fingerQ = handQ.clone().multiply(curl(8 + 78 * style.grip))
+    const fingerQ = handQ.clone().multiply(curl(style.hold === 'flat' ? 0 : style.hold === 'edge' ? 85 : 8 + 60 * style.grip))
     const finger = place(knuckle, fingerQ, 'knuckle', 'finger')
-    const tipQ = fingerQ.clone().multiply(curl(6 + 84 * style.grip))
-    const palmN = Z.clone().applyQuaternion(handQ)
-    const handDir = restDir('wrist', 'knuckle', s).applyQuaternion(handQ)
+    const tipQ = fingerQ.clone().multiply(curl(style.hold === 'flat' || style.hold === 'edge' ? 0 : 6 + 44 * style.grip))
+    const palmN = palm0.clone().applyQuaternion(handQ)
+    const handDir = hand0.clone().applyQuaternion(handQ)
 
     // Leg
     const thigh0 = restDir('hip', 'knee', s)
@@ -224,9 +282,9 @@ function build(
     bones.push(
       { p: l.shoulder, q: sw.half },
       { p: l.shoulder, q: armQ },
-      { p: l.elbow, q: armQ.clone().slerp(foreQ, 0.5) },
-      { p: l.elbow, q: turn(0.45).multiply(foreQ) },
-      { p: l.wrist, q: handQ },
+      { p: elbow, q: armQ.clone().slerp(foreQ, 0.5) },
+      { p: elbow, q: new Quaternion().setFromAxisAngle(foreD, twist * 0.5 * s).multiply(foreQ) },
+      { p: wrist, q: handQ },
       { p: knuckle, q: fingerQ },
       { p: finger, q: tipQ },
       { p: l.hip, q: pelvisQ.clone().slerp(thighQ, 0.5) },
@@ -238,11 +296,12 @@ function build(
     )
     return {
       shoulder: l.shoulder,
-      elbow: l.elbow,
-      wrist: l.wrist,
-      grip: knuckle.clone().addScaledVector(palmN, 0.03),
+      elbow,
+      wrist,
+      grip: knuckle.clone().addScaledVector(handDir, GRIP_BACK).addScaledVector(palmN, GRIP_OUT),
       gripAxis: new Vector3().crossVectors(handDir, palmN).normalize(),
       handDir,
+      palmN,
       hip: l.hip,
       knee: l.knee,
       ankle: l.ankle,
@@ -275,6 +334,7 @@ export function planarBody(pose: Pose, style: Style): BodyState {
     const shoulder = joint(waist, chestQ, 'waist', 'shoulder', s).add(lift)
     let elbow: Vector3
     let wrist: Vector3
+    let reachTo: LimbInput['reachTo']
     if (a.fk) {
       const inward = style.width === undefined ? 0 : (style.width - shoulder.x * s) / (ARM + FORE)
       const dir = (p: Pt, q: Pt) => to3(q).sub(to3(p)).normalize().add(new Vector3(inward * s, 0, 0)).normalize()
@@ -282,19 +342,22 @@ export function planarBody(pose: Pose, style: Style): BodyState {
       wrist = elbow.clone().addScaledVector(dir(a.el, a.wr), FORE)
     } else {
       const mid: Pt = [(j.sh[0] + a.wr[0]) / 2, (j.sh[1] + a.wr[1]) / 2]
-      const pole = to3(a.el).sub(to3(mid)).normalize().add(new Vector3(s * 1.6 * (style.flare ?? 0.12), 0, 0))
-      ;[elbow, wrist] = reach(shoulder, to3(a.target, s * (style.width ?? 0.19)), ARM, FORE, pole)
+      const pole = (pose.pole ? to3(pose.pole) : to3(a.el).sub(to3(mid)).normalize()).add(new Vector3(s * 1.6 * (style.flare ?? 0.12), 0, 0))
+      reachTo = (to) => reach(shoulder, to, ARM, FORE, pole)
+      ;[elbow, wrist] = [shoulder, to3(a.target, s * ((s > 0 ? style.width2 : undefined) ?? style.width ?? 0.19))]
+      if (!style.fixed) [elbow, wrist] = reachTo(wrist)
+      else elbow = reachTo(wrist)[0]
     }
     const hip = joint(pelvis, pelvisQ, 'hipCentre', 'hip', s)
     const x = hip.x
     const knee = hip.clone().add(to3(l.kn).sub(to3(j.pelvis)).normalize().multiplyScalar(THIGH))
     const ankle = knee.clone().add(to3(l.an).sub(to3(l.kn)).normalize().multiplyScalar(SHANK))
     knee.x = ankle.x = x
-    return { shoulder, elbow, wrist, hip, knee, ankle, planar: true, wristAngle: pose.wrist ?? 0, pitch: l.pitch, turnout: 6, footFree: l.free }
+    return { shoulder, elbow, wrist, reachTo, hip, knee, ankle, planar: true, wristAngle: pose.wrist ?? 0, pitch: l.pitch, turnout: 6, footFree: l.free }
   }
 
   // The near side of a planar pose is the body's right, which faces the camera.
-  return build(pelvis, pelvisQ, waist, chestQ, headQ, { right: limb(-1, 0), left: limb(1, 1) }, { palm: style.palm ?? 90, grip: style.grip ?? 1 })
+  return build(pelvis, pelvisQ, waist, chestQ, headQ, { right: limb(-1, 0), left: limb(1, 1) }, { ...style, palm: style.palm ?? 90, grip: style.grip ?? 1, hold: style.hold ?? ((style.grip ?? 1) > 0.7 ? 'bar' : 'loose') }, 1)
 }
 
 export function freeBody(pose: FreePose, style: Style): BodyState {
@@ -315,8 +378,12 @@ export function freeBody(pose: FreePose, style: Style): BodyState {
     const pick = (own: P3 | undefined, other: P3) => v(main ? other : (own ?? mirror(other)))
     const shoulder = joint(waist, chestQ, 'waist', 'shoulder', s).add(lift)
     const target = pick(pose.hand2, pose.hand)
+    if (style.width !== undefined) target.x = s * style.width
     if (pose.chestHands) target.applyQuaternion(chestQ).add(chest)
-    const [elbow, wrist] = reach(shoulder, target, ARM, FORE, pick(pose.elbow2, pose.elbow))
+    const pole = pick(pose.elbow2, pose.elbow)
+    const reachTo = (to: Vector3) => reach(shoulder, to, ARM, FORE, pole)
+    const [elbow, reached] = reachTo(target)
+    const wrist = style.fixed ? target : reached
     const hip = joint(pelvis, pelvisQ, 'hipCentre', 'hip', s)
     let knee: Vector3
     let ankle: Vector3
@@ -328,8 +395,8 @@ export function freeBody(pose: FreePose, style: Style): BodyState {
       const foot = pose.foot ?? [0.12, 0.075, 0]
       ;[knee, ankle] = reach(hip, pick(pose.foot2, foot), THIGH, SHANK, pick(pose.knee2, pose.knee))
     }
-    return { shoulder, elbow, wrist, hip, knee, ankle, planar: false, wristAngle: pose.wrist, pitch: pose.toe, turnout: pose.turnout, footFree: !!pose.leg || Math.abs(pose.tilt[0]) > 40 }
+    return { shoulder, elbow, wrist, reachTo, hip, knee, ankle, planar: false, wristAngle: pose.wrist, pitch: pose.toe, turnout: pose.turnout, footFree: !!pose.leg || Math.abs(pose.tilt[0]) > 55 }
   }
 
-  return build(pelvis, pelvisQ, waist, chestQ, chestQ.clone().slerp(new Quaternion(), Math.abs(pose.tilt[1]) > 40 || pose.lean[1] > 50 ? 0 : 0.6), { left: limb(1), right: limb(-1) }, { palm: style.palm ?? 90, grip: style.grip ?? 1 })
+  return build(pelvis, pelvisQ, waist, chestQ, chestQ.clone().slerp(new Quaternion(), Math.abs(pose.tilt[1]) > 40 || pose.lean[1] > 50 ? 0 : 0.6), { left: limb(1), right: limb(-1) }, { ...style, palm: style.palm ?? 90, grip: style.grip ?? 1, hold: style.hold ?? 'loose' }, -1)
 }
