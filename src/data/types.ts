@@ -4,13 +4,17 @@ export const EQUIPMENT_IDS = [
   'kettlebells',
   'barbells',
   'resistance_bands',
+  'cables',
   'pull_up_bar',
   'dip_bar',
 ] as const
 
 export type EquipmentId = (typeof EQUIPMENT_IDS)[number]
 
-export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
+/** Easiest first. */
+export const DIFFICULTIES = ['Beginner', 'Intermediate', 'Expert'] as const
+
+export type Difficulty = (typeof DIFFICULTIES)[number]
 
 export interface Muscle {
   id: string

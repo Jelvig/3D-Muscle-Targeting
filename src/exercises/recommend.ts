@@ -1,4 +1,4 @@
-import type { EquipmentId, Exercise, Target } from '../data/types'
+import { DIFFICULTIES, type Difficulty, type EquipmentId, type Exercise, type Target } from '../data/types'
 
 /** Below this score an exercise touches the muscle but is not worth recommending for it. */
 export const MIN_SCORE = 40
@@ -12,6 +12,7 @@ export interface Pick {
 }
 
 export interface Recommendation {
+  /** Best first within a level. The chosen level comes first, then easier ones. */
   picks: Pick[]
   /** True when nothing matched the user's equipment and these are bodyweight alternatives. */
   isFallback: boolean
@@ -19,31 +20,43 @@ export interface Recommendation {
   upgrade?: Pick
 }
 
-function rank(muscleId: string, exercises: Exercise[], gearFor: (e: Exercise) => EquipmentId[] | undefined): Pick[] {
+const rankOf = (level: Difficulty) => DIFFICULTIES.indexOf(level)
+
+/**
+ * Exercises at the chosen level, then the next lower one, and so on. Harder ones only appear
+ * when there is nothing at or below the level, starting with the easiest of them.
+ */
+function rank(muscleId: string, level: Difficulty, exercises: Exercise[], gearFor: (e: Exercise) => EquipmentId[] | undefined): Pick[] {
   const picks: Pick[] = []
   for (const exercise of exercises) {
     const target = exercise.targets.find((t) => t.muscleId === muscleId)
     const gear = gearFor(exercise)
     if (target && gear && target.score >= MIN_SCORE) picks.push({ exercise, target, gear })
   }
-  return picks.sort((a, b) => b.target.score - a.target.score)
+  const chosen = rankOf(level)
+  const levelOf = (p: Pick) => rankOf(p.exercise.difficulty)
+  const within = picks.filter((p) => levelOf(p) <= chosen)
+  const byScore = (a: Pick, b: Pick) => b.target.score - a.target.score
+  if (within.length) return within.sort((a, b) => levelOf(b) - levelOf(a) || byScore(a, b))
+  return picks.sort((a, b) => levelOf(a) - levelOf(b) || byScore(a, b))
 }
 
-export function recommend(muscleId: string, owned: ReadonlySet<EquipmentId>, exercises: Exercise[]): Recommendation {
-  const matches = rank(muscleId, exercises, (e) => e.equipment.find((set) => set.every((id) => owned.has(id))))
-  const best = rank(muscleId, exercises, (e) => e.equipment[0])[0]
-
+export function recommend(muscleId: string, owned: ReadonlySet<EquipmentId>, level: Difficulty, exercises: Exercise[]): Recommendation {
+  const matches = rank(muscleId, level, exercises, (e) => ownedSet(e, owned))
   if (matches.length === 0) {
-    const bodyweight = rank(muscleId, exercises, (e) =>
-      e.equipment.find((set) => set.every((id) => id === 'bodyweight')),
-    )
+    const bodyweight = rank(muscleId, level, exercises, (e) => ownedSet(e, new Set(['bodyweight'])))
     return { picks: bodyweight.slice(0, LIMIT), isFallback: true }
   }
 
+  const best = rank(muscleId, level, exercises, (e) => ownedSet(e, owned) ?? e.equipment[0])[0]!
   const top = matches[0]!
+  const beats = best.exercise.difficulty !== top.exercise.difficulty || best.target.score > top.target.score
   return {
     picks: matches.slice(0, LIMIT),
     isFallback: false,
-    upgrade: best && best.target.score > top.target.score ? best : undefined,
+    upgrade: beats ? best : undefined,
   }
 }
+
+/** The first set of gear for this exercise that the user owns all of. */
+export const ownedSet = (e: Exercise, owned: ReadonlySet<EquipmentId>) => e.equipment.find((set) => set.every((id) => owned.has(id)))

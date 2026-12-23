@@ -1,39 +1,59 @@
-import type { JointName, Pose, Pt, View } from './rig'
+import type { EquipmentId } from '../data/types'
+import type { FreePose, P3, Style } from './body'
+import { FOLLOW_SHIN, type Pose, type Pt } from './rig'
 
-/** Something drawn around the figure. `load` becomes whatever gear the user picked. */
+/** A place on the body that gear can attach to. `near` is the working side. */
+export type Spot = 'hands' | 'near' | 'far' | 'neck' | 'hips' | 'knees' | 'nearFoot' | 'feet'
+
+/** Something drawn around the body. Two-number points are [forward, up]. */
 export type Prop =
-  | { kind: 'load'; at: JointName; both?: boolean; upsideDown?: boolean }
-  | { kind: 'band'; from: Pt | JointName; to: JointName; only?: boolean }
-  | { kind: 'bench'; x: number; y: number; w: number }
+  /** The gear being lifted. `single` is one weight in both hands, `each` one per hand or a bar. */
+  | { kind: 'load'; at: 'each' | 'single' | 'near' | 'neck' | 'hips' | 'belt' | 'thighs' | 'toes'; upsideDown?: boolean }
+  /** A band or cable. `bar` joins both hands with a handle. `only` limits it to some gear. */
+  | { kind: 'line'; from: Pt | P3 | 'feet'; to: Spot; bar?: number; only?: EquipmentId[] }
+  | { kind: 'bench' | 'box'; x: number; y: number; w: number; wide?: number }
   | { kind: 'incline'; from: Pt; to: Pt }
-  | { kind: 'box'; x: number; y: number; w: number }
   | { kind: 'wedge'; x: number }
   | { kind: 'wall'; x: number }
-  | { kind: 'overheadBar'; at: Pt; wide?: boolean }
-  | { kind: 'dipBar'; at: Pt }
+  | { kind: 'overheadBar' }
+  | { kind: 'dipBars' }
   | { kind: 'table'; x: number; y: number }
 
-export interface Motion {
-  view: View
-  base: Pose
-  /** Key poses, each merged over `base`. */
-  frames: Partial<Pose>[]
+interface Shared {
   /** `pingpong` goes there and back, `cycle` runs round in a loop, `hold` barely moves. */
   play?: 'pingpong' | 'cycle' | 'hold'
   /** Seconds for one full repetition. */
   seconds?: number
-  bend?: { elbow?: number; elbow2?: number; knee?: number; knee2?: number }
+  style?: Style
   props?: Prop[]
 }
 
+/** Both sides move alike, seen from the side. Key poses are merged over `base`. */
+export interface PlanarMotion extends Shared {
+  planar: true
+  base: Pose
+  frames: Partial<Pose>[]
+}
+
+/** Moves sideways or twists, so it is posed in full 3D. */
+export interface FreeMotion extends Shared {
+  planar: false
+  base: FreePose
+  frames: Partial<FreePose>[]
+}
+
+export type Motion = PlanarMotion | FreeMotion
+
 const R = Math.PI / 180
+const BODY = 1.365
+const LEGS = 0.849
 
 /** Straight body between ankle and shoulder. `dir` is 1 facing down, -1 facing up. */
 function straightBody(ankle: Pt, shoulderY: number, dir = 1): Pick<Pose, 'hip' | 't' | 'foot'> {
-  const a = Math.asin((shoulderY - ankle[1]) / 1.335)
+  const a = Math.asin((shoulderY - ankle[1]) / BODY)
   const t = dir * (90 - a / R)
   return {
-    hip: [ankle[0] + dir * 0.836 * Math.cos(a), ankle[1] + 0.836 * Math.sin(a)],
+    hip: [ankle[0] + dir * LEGS * Math.cos(a), ankle[1] + LEGS * Math.sin(a)],
     t: [t, t],
     foot: ankle,
   }
@@ -41,540 +61,726 @@ function straightBody(ankle: Pt, shoulderY: number, dir = 1): Pick<Pose, 'hip' |
 
 /** Kneeling body tipping forward around the knees, for the Nordic curl. */
 function fromKnees(angle: number): Pick<Pose, 'hip' | 't' | 'foot'> {
-  return { hip: [0.42 * Math.sin(angle * R), 0.08 + 0.42 * Math.cos(angle * R)], t: [angle, angle], foot: [-0.415, 0.09] }
+  return { hip: [0.48 * Math.sin(angle * R), 0.07 + 0.48 * Math.cos(angle * R)], t: [angle, angle], foot: [-0.365, 0.09] }
 }
 
-const stand: Pose = { hip: [0, 0.915], t: [0, 0], foot: [0, 0.08] }
-const standFront: Pose = { hip: [0, 0.91], t: [0, 0], foot: [0.13, 0.08] }
-const pushUp: Pose = { ...straightBody([-1.26, 0.12], 0.56), hand: [0.03, 0.06], toe: -62 } as Pose
+const stand: Pose = { hip: [0, 0.92], t: [0, 0], foot: [0, 0.075] }
+const pushUp: Pose = { ...straightBody([-1.26, 0.13], 0.58), hand: [0.0, 0.08], toe: -58, wrist: -80 } as Pose
 const squatDown = { hip: [-0.27, 0.46] as Pt, t: [34, 34] as Pt }
-const load: Prop = { kind: 'load', at: 'ha' }
-const loadBoth: Prop = { kind: 'load', at: 'ha', both: true }
+const flatHands: Style = { palm: 180, grip: 0, flare: 0.45, width: 0.24 }
+
+const planar = (base: Pose, frames: Partial<Pose>[], props: Prop[] = [], rest: Shared = {}): PlanarMotion => ({ planar: true, base, frames, props, ...rest })
+
+const standFree: FreePose = {
+  hip: [0, 0.918, 0], lean: [0, 0], tilt: [0, 0], twist: 0,
+  hand: [0.27, 0.9, 0.04], elbow: [0.3, -0.2, -1],
+  foot: [0.13, 0.075, 0], knee: [0.15, 0, 1], toe: 0, turnout: 12, lift: 0, wrist: 0, chestHands: 0,
+}
+const { foot: _foot, ...hangFree } = { ...standFree, hip: [0, 1.0, 0] as P3, leg: [2, -14] as Pt, toe: -20 }
+const seatFree: FreePose = { ...standFree, hip: [0, 0.52, -0.1], foot: [0.15, 0.075, 0.3] }
+
+const free = (base: FreePose, frames: Partial<FreePose>[], props: Prop[] = [], rest: Shared = {}): FreeMotion => ({ planar: false, base, frames, props, ...rest })
+
+const each: Prop = { kind: 'load', at: 'each' }
+const single: Prop = { kind: 'load', at: 'single' }
+const near: Prop = { kind: 'load', at: 'near' }
+const underfoot: Prop = { kind: 'line', from: 'feet', to: 'hands', only: ['resistance_bands'] }
+const seat: Prop = { kind: 'bench', x: -0.34, y: 0.42, w: 0.42 }
+const freeSeat: Prop = { kind: 'bench', x: -0.3, y: 0.42, w: 0.4, wide: 0.42 }
+const line = (from: Pt | P3, to: Spot, extra: { bar?: number; only?: EquipmentId[] } = {}): Prop => ({ kind: 'line', from, to, ...extra })
+
+const PALMS_UP: Style = { palm: 0 }
+const PALMS_IN: Style = { palm: 90 }
+const PALMS_DOWN: Style = { palm: 175 }
+const together = (palm = 90, width = 0.05): Style => ({ palm, width })
+const planted = (extra: Style = {}): Style => ({ grip: 0.15, palm: 90, ...extra })
 
 export const motions: Record<string, Motion> = {
   // ----- Pressing
-  bench_press: {
-    view: 'side',
-    base: { hip: [0.12, 0.53], t: [-90, -90], hand: [-0.36, 1.07], foot: [0.6, 0.08] },
-    frames: [{}, { hand: [-0.24, 0.68] }],
-    props: [{ kind: 'bench', x: -0.62, y: 0.43, w: 0.86 }, load],
-  },
-  floor_press: {
-    view: 'side',
-    base: { hip: [0.12, 0.11], t: [-90, -90], arm: [180, 180], foot: [0.56, 0.08] },
-    frames: [{}, { arm: [92, 176] }],
-    props: [load],
-  },
-  push_up: { view: 'side', base: pushUp, frames: [{}, straightBody([-1.26, 0.12], 0.21)] },
-  scap_push_up: {
-    view: 'side',
-    base: { ...pushUp, lift: 0 },
-    frames: [{ lift: -0.02 }, { ...straightBody([-1.26, 0.12], 0.515), lift: 0.03 }],
-  },
-  decline_push_up: {
-    view: 'side',
-    base: { ...pushUp, ...straightBody([-1.29, 0.56], 0.56) } as Pose,
-    frames: [{}, straightBody([-1.29, 0.56], 0.22)],
-    props: [{ kind: 'box', x: -1.55, y: 0.45, w: 0.42 }],
-  },
-  pike_push_up: {
-    view: 'side',
-    base: { hip: [-0.42, 0.88], t: [128, 128], hand: [0.05, 0.06], foot: [-0.72, 0.13], toe: -40, head: 10 },
-    frames: [{}, { hip: [-0.38, 0.8], t: [142, 142], hand: [0.05, 0.06] }],
-  },
-  dip: {
-    view: 'side',
-    base: { sh: [0.06, 1.54], t: [8, 8], hand: [0.05, 1.0], leg: [12, -62] },
-    frames: [{}, { sh: [0.12, 1.2], t: [24, 24] }],
-    props: [{ kind: 'dipBar', at: [0.05, 0.98] }],
-  },
-  band_press: {
-    view: 'side',
-    base: { hip: [0, 0.88], t: [6, 6], hand: [0.14, 1.24], foot: [0.24, 0.08], foot2: [-0.26, 0.1] },
-    frames: [{}, { hand: [0.6, 1.3] }],
-    props: [{ kind: 'band', from: [-0.95, 1.26], to: 'ha' }],
-  },
-  band_fly: {
-    view: 'front',
-    base: { ...standFront, hand: [0.66, 1.3], armScale: 1 },
-    frames: [{}, { hand: [0.04, 1.27], armScale: 0.46 }],
-    props: [{ kind: 'band', from: [0.95, 1.3], to: 'ha' }, { kind: 'band', from: [-0.95, 1.3], to: 'ha2' }],
-  },
-  shoulder_press: {
-    view: 'front',
-    base: { ...standFront, hand: [0.36, 1.5] },
-    frames: [{}, { hand: [0.24, 1.92] }],
-    bend: { elbow: -1 },
-    props: [loadBoth],
-  },
-  bottoms_up_press: {
-    view: 'front',
-    base: { ...standFront, hand: [0.36, 1.46] },
-    frames: [{}, { hand: [0.26, 1.86] }],
-    bend: { elbow: -1 },
-    props: [{ kind: 'load', at: 'ha', both: true, upsideDown: true }],
-  },
-  overhead_press: {
-    view: 'side',
-    base: { ...stand, hand: [0.13, 1.45] },
-    frames: [{}, { hand: [0.03, 1.93] }],
-    props: [load, { kind: 'band', from: 'an', to: 'ha', only: true }],
-  },
-  overhead_extension: {
-    view: 'side',
-    base: { ...stand, arm: [178, 178] },
-    frames: [{}, { arm: [170, 305] }],
-    props: [load],
-  },
-  kickback: {
-    view: 'side',
-    base: { hip: [-0.2, 0.83], t: [66, 66], arm: [-78, -4], foot: [0, 0.08] },
-    frames: [{}, { arm: [-78, -80] }],
-    props: [load],
-  },
-  pushdown: {
-    view: 'side',
-    base: { ...stand, t: [6, 6], arm: [6, 118] },
-    frames: [{}, { arm: [4, 10] }],
-    props: [{ kind: 'overheadBar', at: [0.34, 2.05] }, { kind: 'band', from: [0.34, 2.05], to: 'ha' }],
-  },
+  bench_press: planar(
+    { hip: [0.12, 0.54], t: [-90, -90], hand: [-0.4, 1.07], foot: [0.62, 0.075] },
+    [{}, { hand: [-0.28, 0.74] }],
+    [{ kind: 'bench', x: -0.68, y: 0.42, w: 0.94 }, each],
+    { style: { palm: 175, width: 0.3, flare: 0.75 } },
+  ),
+  close_bench_press: planar(
+    { hip: [0.12, 0.54], t: [-90, -90], hand: [-0.4, 1.07], foot: [0.62, 0.075] },
+    [{}, { hand: [-0.2, 0.74] }],
+    [{ kind: 'bench', x: -0.68, y: 0.42, w: 0.94 }, each],
+    { style: { palm: 175, width: 0.17, flare: 0.12 } },
+  ),
+  floor_press: planar(
+    { hip: [0.12, 0.12], t: [-90, -90], hand: [-0.4, 0.65], foot: [0.56, 0.075] },
+    [{}, { hand: [-0.2, 0.36] }],
+    [each],
+    { style: { palm: 175, width: 0.26, flare: 0.5 } },
+  ),
+  push_up: planar(pushUp, [{}, straightBody([-1.26, 0.13], 0.22)], [], { style: flatHands }),
+  diamond_push_up: planar(pushUp, [{}, straightBody([-1.26, 0.13], 0.23)], [], { style: { ...flatHands, width: 0.07, flare: 0.2 } }),
+  one_arm_push_up: planar(
+    { ...pushUp, arm2: [-70, -128] },
+    [{}, straightBody([-1.26, 0.13], 0.26)],
+    [],
+    { style: { ...flatHands, width: 0.14 } },
+  ),
+  scap_push_up: planar({ ...pushUp, lift: 0 }, [{}, { ...straightBody([-1.26, 0.13], 0.54) }], [], { style: flatHands }),
+  decline_push_up: planar(
+    { ...pushUp, ...straightBody([-1.29, 0.57], 0.6) } as Pose,
+    [{}, straightBody([-1.29, 0.57], 0.24)],
+    [{ kind: 'box', x: -1.6, y: 0.44, w: 0.42 }],
+    { style: flatHands },
+  ),
+  pike_push_up: planar(
+    { hip: [-0.44, 0.9], t: [128, 128], hand: [0.03, 0.08], foot: [-0.74, 0.13], toe: -45, wrist: -60 },
+    [{}, { hip: [-0.38, 0.82], t: [142, 142] }],
+    [],
+    { style: flatHands },
+  ),
+  handstand_push_up: planar(
+    { sh: [0, 0.6], t: [183, 180], hand: [-0.03, 0.08], leg: [178, 176], wrist: -80 },
+    [{}, { sh: [-0.02, 0.33] }],
+    [{ kind: 'wall', x: -0.2 }],
+    { style: { ...flatHands, width: 0.26 } },
+  ),
+  dip: planar(
+    { sh: [0.06, 1.6], t: [8, 8], hand: [0.04, 1.06], leg: [12, -62] },
+    [{}, { sh: [0.13, 1.28], t: [26, 26] }],
+    [{ kind: 'dipBars' }, { kind: 'load', at: 'belt' }],
+    { style: { palm: 90, width: 0.25 } },
+  ),
+  band_press: planar(
+    { hip: [0, 0.88], t: [6, 6], hand: [0.2, 1.26], foot: [0.28, 0.075], foot2: [-0.3, 0.11], toe2: -20 },
+    [{}, { hand: [0.55, 1.34] }],
+    [line([-0.95, 1.3], 'hands')],
+    { style: { palm: 175, width: 0.2, flare: 0.8 } },
+  ),
+  band_fly: free(
+    { ...standFree, lean: [6, 8], hand: [0.66, 1.34, 0.16], elbow: [0.4, -0.6, -1] },
+    [{}, { hand: [0.05, 1.26, 0.52] }],
+    [line([0.95, 1.36, -0.3], 'near'), line([-0.95, 1.36, -0.3], 'far')],
+    { style: { palm: 40 } },
+  ),
+  cable_crossover: free(
+    { ...standFree, hip: [0, 0.9, -0.05], lean: [14, 20], hand: [0.62, 1.42, 0.24], elbow: [0.5, -0.3, -1], foot: [0.12, 0.075, 0.16], foot2: [-0.12, 0.1, -0.26] },
+    [{}, { hand: [0.03, 0.98, 0.42] }],
+    [line([1.0, 2.05, -0.1], 'near'), line([-1.0, 2.05, -0.1], 'far')],
+    { style: { palm: 60 } },
+  ),
+  low_cable_fly: free(
+    { ...standFree, lean: [4, 4], hand: [0.46, 0.98, 0.0], elbow: [0.4, -0.2, -1], foot: [0.12, 0.075, 0.12], foot2: [-0.12, 0.1, -0.22] },
+    [{}, { hand: [0.05, 1.42, 0.48] }],
+    [line([1.0, 0.12, -0.2], 'near'), line([-1.0, 0.12, -0.2], 'far')],
+    { style: { palm: 20 } },
+  ),
+  shoulder_press: free(
+    { ...standFree, hand: [0.4, 1.5, 0.05], elbow: [0.8, -1, 0.1] },
+    [{}, { hand: [0.25, 1.96, 0.0] }],
+    [each],
+    { style: { palm: 160 } },
+  ),
+  bottoms_up_press: free(
+    { ...standFree, hand: [0.32, 1.5, 0.14], elbow: [0.5, -1, 0.3] },
+    [{}, { hand: [0.24, 1.95, 0.02] }],
+    [{ kind: 'load', at: 'each', upsideDown: true }],
+    { style: { palm: 90 } },
+  ),
+  overhead_press: planar(
+    { ...stand, hand: [0.13, 1.47] },
+    [{}, { hand: [0.02, 1.98] }],
+    [each, underfoot],
+    { style: { palm: 175, width: 0.25, flare: 0.35 } },
+  ),
+  overhead_extension: planar(
+    { ...stand, arm: [176, 178] },
+    [{}, { arm: [168, 300] }],
+    [single],
+    { style: together(90, 0.05) },
+  ),
+  cable_overhead_extension: planar(
+    { hip: [-0.05, 0.88], t: [26, 26], foot: [0.26, 0.075], foot2: [-0.34, 0.11], toe2: -20, arm: [142, 250] },
+    [{}, { arm: [136, 134] }],
+    [line([-1.0, 1.75], 'hands')],
+    { style: together(90, 0.06) },
+  ),
+  kickback: planar(
+    { hip: [-0.2, 0.84], t: [66, 66], arm: [-78, -4], foot: [0, 0.075] },
+    [{}, { arm: [-78, -80] }],
+    [each],
+    { style: PALMS_IN },
+  ),
+  pushdown: planar(
+    { ...stand, t: [8, 8], arm: [6, 118] },
+    [{}, { arm: [4, 10] }],
+    [line([0.42, 2.05], 'hands', { bar: 0.16 })],
+    { style: { palm: 175, width: 0.12 } },
+  ),
+  rope_pushdown: planar(
+    { ...stand, t: [10, 10], arm: [6, 118] },
+    [{}, { arm: [2, 6] }],
+    [line([0.42, 2.05], 'hands')],
+    { style: { palm: 90, width: 0.09 } },
+  ),
 
   // ----- Arms
-  curl: {
-    view: 'side',
-    base: { ...stand, arm: [2, 8] },
-    frames: [{}, { arm: [10, 142] }],
-    props: [load, { kind: 'band', from: 'an', to: 'ha', only: true }],
-  },
-  concentration_curl: {
-    view: 'side',
-    base: { hip: [-0.1, 0.53], t: [38, 44], foot: [0.36, 0.08], arm: [6, 10], arm2: [22, 60] },
-    frames: [{}, { arm: [10, 138] }],
-    props: [{ kind: 'bench', x: -0.34, y: 0.43, w: 0.42 }, load],
-  },
-  towel_curl: {
-    view: 'side',
-    base: { hip: [-0.1, 0.53], t: [2, 2], foot: [0.3, 0.08], foot2: [0.5, 0.2], arm: [12, 44] },
-    frames: [{}, { arm: [14, 112], foot2: [0.44, 0.46] }],
-    props: [{ kind: 'bench', x: -0.34, y: 0.43, w: 0.42 }, { kind: 'band', from: 'an2', to: 'ha' }],
-  },
-  wrist_curl: {
-    view: 'side',
-    base: { hip: [-0.1, 0.53], t: [18, 22], foot: [0.3, 0.08], arm: [8, 82], wrist: -55 },
-    frames: [{}, { wrist: 48 }],
-    props: [{ kind: 'bench', x: -0.34, y: 0.43, w: 0.42 }, load, { kind: 'band', from: 'an', to: 'ha', only: true }],
-  },
-  carry: {
-    view: 'side',
-    base: { hip: [0, 0.9], t: [1, 1], hand: [0.02, 0.87], foot: [0.24, 0.09], foot2: [-0.24, 0.12] },
-    frames: [
+  curl: planar(
+    { ...stand, arm: [2, 8] },
+    [{}, { arm: [10, 142] }],
+    [each, underfoot, line([0.6, 0.1], 'hands', { bar: 0.26, only: ['cables'] })],
+    { style: PALMS_UP },
+  ),
+  hammer_curl: planar(
+    { ...stand, arm: [2, 8] },
+    [{}, { arm: [10, 142] }],
+    [each, line([0.6, 0.1], 'hands', { only: ['cables'] })],
+    { style: { palm: 90, width: 0.14 } },
+  ),
+  behind_curl: planar(
+    { ...stand, hip: [0.05, 0.9], t: [4, 4], foot: [0.28, 0.075], foot2: [-0.2, 0.09], toe2: -10, arm: [-26, -18], arm2: [2, 8] },
+    [{}, { arm: [-14, 122] }],
+    [line([-0.9, 0.1], 'near')],
+    { style: PALMS_UP },
+  ),
+  concentration_curl: planar(
+    { hip: [-0.1, 0.53], t: [38, 44], foot: [0.36, 0.075], arm: [6, 10], arm2: [22, 60] },
+    [{}, { arm: [10, 138] }],
+    [seat, near],
+    { style: { palm: 0, width: 0.12 } },
+  ),
+  towel_curl: planar(
+    { hip: [-0.1, 0.53], t: [2, 2], foot: [0.5, 0.2], foot2: [0.34, 0.075], arm: [12, 44] },
+    [{}, { arm: [14, 112], foot: [0.44, 0.46] }],
+    [seat, { kind: 'line', from: [0, 0], to: 'nearFoot', bar: -1 }],
+    { style: { palm: 0, width: 0.12 } },
+  ),
+  wrist_curl: planar(
+    { hip: [-0.1, 0.53], t: [22, 26], foot: [0.34, 0.075], arm: [14, 84], wrist: -55 },
+    [{}, { wrist: 48 }],
+    [seat, each, underfoot, line([1.0, 0.1], 'hands', { bar: 0.26, only: ['cables'] })],
+    { style: { palm: 0, width: 0.13 } },
+  ),
+  carry: planar(
+    { hip: [0, 0.9], t: [1, 1], hand: [0.02, 0.88], foot: [0.26, 0.09], foot2: [-0.26, 0.13], toe: 10, toe2: -30 },
+    [
       {},
-      { hip: [0, 0.915], foot: [0, 0.08], foot2: [-0.04, 0.22] },
-      { foot: [-0.24, 0.12], foot2: [0.24, 0.09] },
-      { hip: [0, 0.915], foot: [-0.04, 0.22], foot2: [0, 0.08] },
+      { hip: [0, 0.915], foot: [0, 0.075], foot2: [-0.06, 0.24], toe: 0, toe2: -30 },
+      { foot: [-0.26, 0.13], foot2: [0.26, 0.09], toe: -30, toe2: 10 },
+      { hip: [0, 0.915], foot: [-0.06, 0.24], foot2: [0, 0.075], toe: -30, toe2: 0 },
     ],
-    play: 'cycle',
-    seconds: 1.6,
-    props: [load],
-  },
-  dead_hang: {
-    view: 'back',
-    base: { sh: [0, 1.52], t: [0, 0], hand: [0.27, 2.04], leg: [5, 3], lift: 0.02 },
-    frames: [{}, { lift: -0.01 }],
-    play: 'hold',
-    bend: { elbow: -1 },
-    props: [{ kind: 'overheadBar', at: [0, 2.08], wide: true }],
-  },
+    [each],
+    { play: 'cycle', seconds: 1.6, style: { palm: 90, width: 0.27 } },
+  ),
+  dead_hang: free({ ...hangFree, hand: [0.27, 2.05, 0.02], lift: 0.02 }, [{}, { lift: -0.01 }], [{ kind: 'overheadBar' }], { play: 'hold', style: PALMS_DOWN }),
 
   // ----- Shoulders
-  front_raise: { view: 'side', base: { ...stand, arm: [6, 10] }, frames: [{}, { arm: [86, 92] }], props: [load] },
-  lateral_raise: {
-    view: 'front',
-    base: { ...standFront, arm: [8, 14] },
-    frames: [{}, { arm: [84, 90] }],
-    props: [loadBoth, { kind: 'band', from: 'an', to: 'ha', only: true }, { kind: 'band', from: 'an2', to: 'ha2', only: true }],
-  },
-  upright_row: {
-    view: 'front',
-    base: { ...standFront, hand: [0.2, 0.86] },
-    frames: [{}, { hand: [0.2, 1.24] }],
-    props: [loadBoth],
-  },
-  scaption: { view: 'front', base: { ...standFront, arm: [8, 8] }, frames: [{}, { arm: [92, 96] }], props: [loadBoth] },
-  incline_row: {
-    view: 'side',
-    base: { hip: [-0.18, 0.62], t: [48, 48], hand: [0.24, 0.42], foot: [-0.52, 0.12], toe: -30 },
-    frames: [{}, { hand: [0.14, 0.76] }],
-    props: [{ kind: 'incline', from: [-0.12, 0.42], to: [0.42, 0.86] }, load],
-  },
-  rear_lateral_raise: {
-    view: 'back',
-    base: { hip: [0, 0.54], t: [0, 0], torsoScale: 0.6, hand: [0.22, 0.34], foot: [0.16, 0.08], legScale: 0.62 },
-    frames: [{}, { hand: [0.7, 0.92] }],
-    props: [{ kind: 'bench', x: -0.26, y: 0.44, w: 0.52 }, loadBoth],
-  },
-  pull_apart: {
-    view: 'back',
-    base: { ...standFront, hand: [0.16, 1.34], armScale: 0.42 },
-    frames: [{}, { hand: [0.7, 1.36], armScale: 1 }],
-    props: [{ kind: 'band', from: 'ha2', to: 'ha' }],
-  },
-  face_pull: {
-    view: 'side',
-    base: { ...stand, t: [-2, -2], hand: [0.5, 1.46] },
-    frames: [{}, { hand: [0.14, 1.56] }],
-    bend: { elbow: -1 },
-    props: [{ kind: 'band', from: [1.0, 1.52], to: 'ha' }],
-  },
-  prone_y_raise: {
-    view: 'side',
-    base: { hip: [-0.2, 0.12], t: [90, 89], arm: [92, 92], leg: [-90, -90], head: 0 },
-    frames: [{}, { t: [89, 85], arm: [118, 120] }],
-    props: [load],
-  },
-  side_lying_er: {
-    view: 'front',
-    base: { hip: [0.1, 0.17], t: [-88, -88], arm: [86, 180], arm2: [-100, -160], foreScale: -0.3, leg: [88, 88], leg2: [84, 96] },
-    frames: [{}, { foreScale: 1 }],
-    props: [{ kind: 'load', at: 'ha' }],
-  },
-  band_er: {
-    view: 'front',
-    base: { ...standFront, arm: [6, 92], arm2: [-6, -4], foreScale: -0.55 },
-    frames: [{}, { foreScale: 0.95 }],
-    props: [{ kind: 'band', from: [-0.8, 1.05], to: 'ha' }],
-  },
+  front_raise: planar(
+    { ...stand, arm: [8, 12] },
+    [{}, { arm: [86, 92] }],
+    [each, line([-0.75, 0.1], 'hands', { bar: 0.2, only: ['cables'] })],
+    { style: PALMS_DOWN },
+  ),
+  lateral_raise: free(
+    { ...standFree, hand: [0.27, 0.9, 0.06] },
+    [{}, { hand: [0.7, 1.42, 0.1] }],
+    [each, underfoot],
+    { style: PALMS_IN },
+  ),
+  cable_lateral_raise: free(
+    { ...standFree, hand: [0.02, 0.92, 0.2], hand2: [-0.28, 0.92, 0.06] },
+    [{}, { hand: [0.7, 1.42, 0.1] }],
+    [line([-0.95, 0.1, 0.12], 'near')],
+    { style: PALMS_IN },
+  ),
+  upright_row: free(
+    { ...standFree, hand: [0.24, 0.92, 0.12], elbow: [1, 0.6, -0.1] },
+    [{}, { hand: [0.24, 1.24, 0.17] }],
+    [each, line([0, 0.1, 0.6], 'hands', { bar: 0.32, only: ['cables'] })],
+    { style: PALMS_DOWN },
+  ),
+  scaption: free({ ...standFree, hand: [0.26, 0.9, 0.08] }, [{}, { hand: [0.6, 1.46, 0.32] }], [each], { style: { palm: 20 } }),
+  incline_row: planar(
+    { hip: [-0.18, 0.64], t: [48, 48], hand: [0.26, 0.44], foot: [-0.52, 0.12], toe: -35 },
+    [{}, { hand: [0.2, 0.78] }],
+    [{ kind: 'incline', from: [-0.1, 0.42], to: [0.46, 0.92] }, each],
+    { style: { palm: 175, width: 0.34, flare: 1 } },
+  ),
+  rear_lateral_raise: free(
+    { ...seatFree, hip: [0, 0.52, -0.16], lean: [62, 68], hand: [0.14, 0.24, 0.36], elbow: [0.5, 0.4, -0.6] },
+    [{}, { hand: [0.68, 0.76, 0.4] }],
+    [freeSeat, each],
+    { style: PALMS_IN },
+  ),
+  pull_apart: free(
+    { ...standFree, hand: [0.15, 1.38, 0.5], elbow: [0.6, -1, 0] },
+    [{}, { hand: [0.7, 1.38, 0.14] }],
+    [{ kind: 'line', from: [0, 0], to: 'hands', bar: -2 }],
+    { style: PALMS_DOWN },
+  ),
+  cable_reverse_fly: free(
+    { ...standFree, hand: [-0.06, 1.42, 0.5], elbow: [0.5, -0.8, 0] },
+    [{}, { hand: [0.7, 1.4, 0.06] }],
+    [line([-1.0, 1.5, 0.45], 'near'), line([1.0, 1.5, 0.45], 'far')],
+    { style: PALMS_IN },
+  ),
+  face_pull: free(
+    { ...standFree, lean: [-3, -3], hand: [0.09, 1.5, 0.5], elbow: [1, 0.2, -0.2] },
+    [{}, { hand: [0.32, 1.6, 0.1] }],
+    [line([0, 1.62, 1.1], 'hands')],
+    { style: { palm: 160 } },
+  ),
+  prone_y_raise: planar(
+    { hip: [-0.2, 0.12], t: [90, 89], arm: [92, 92], leg: [-90, -90], toe: -55 },
+    [{}, { t: [89, 85], arm: [112, 114] }],
+    [each],
+    { style: { palm: 90, width: 0.32 } },
+  ),
+  side_lying_er: free(
+    {
+      ...standFree, hip: [0.1, 0.19, 0], tilt: [-88, -88], hand: [-0.13, 0.2, 0.23], elbow: [1, 0.1, -0.4],
+      hand2: [-0.86, 0.06, 0.14], elbow2: [0, 0, 1], foot: [0.93, 0.24, 0.06], foot2: [0.9, 0.08, 0.1], knee: [0, 0, 1],
+    },
+    [{}, { hand: [-0.13, 0.62, 0.05] }],
+    [near],
+    { style: { palm: 90, grip: 0.8 } },
+  ),
+  band_er: free(
+    { ...standFree, hand: [0.0, 1.14, 0.2], elbow: [0.4, -1, -0.8], hand2: [-0.28, 0.92, 0.04] },
+    [{}, { hand: [0.44, 1.14, 0.12] }],
+    [line([-0.9, 1.14, 0.2], 'near')],
+    { style: PALMS_IN },
+  ),
 
   // ----- Pulling
-  pull_up: {
-    view: 'back',
-    base: { sh: [0, 1.52], t: [0, 0], hand: [0.3, 2.03], leg: [6, 2] },
-    frames: [{}, { sh: [0, 1.9] }],
-    bend: { elbow: -1 },
-    props: [{ kind: 'overheadBar', at: [0, 2.08], wide: true }],
-  },
-  bent_row: {
-    view: 'side',
-    base: { hip: [-0.2, 0.82], t: [62, 62], hand: [0.24, 0.52], foot: [0, 0.08] },
-    frames: [{}, { hand: [0.06, 0.82] }],
-    props: [load],
-  },
-  single_arm_row: {
-    view: 'side',
-    base: { hip: [-0.24, 0.82], t: [76, 76], hand: [0.24, 0.42], hand2: [0.44, 0.51], foot: [-0.12, 0.08], foot2: [-0.4, 0.08] },
-    frames: [{}, { hand: [0.04, 0.8] }],
-    props: [{ kind: 'bench', x: 0.3, y: 0.44, w: 0.5 }, load],
-  },
-  inverted_row: {
-    view: 'side',
-    base: { ...straightBody([1.26, 0.12], 0.32, -1), hand: [-0.03, 0.84], toe: 20 } as Pose,
-    frames: [{}, straightBody([1.26, 0.12], 0.64, -1)],
-    props: [{ kind: 'table', x: -0.03, y: 0.86 }],
-  },
-  band_pulldown: {
-    view: 'side',
-    base: { hip: [0, 0.5], t: [4, 4], leg: [0, -88], hand: [0.22, 1.47] },
-    frames: [{}, { hand: [0.12, 1.02] }],
-    props: [{ kind: 'overheadBar', at: [0.32, 2.0] }, { kind: 'band', from: [0.32, 2.0], to: 'ha' }],
-  },
-  band_row: {
-    view: 'side',
-    base: { hip: [-0.2, 0.12], t: [3, 3], foot: [0.6, 0.12], toe: 18, hand: [0.3, 0.48] },
-    frames: [{}, { t: [-3, -3], hand: [-0.08, 0.38] }],
-    props: [{ kind: 'band', from: 'to', to: 'ha' }],
-  },
-  shrug: { view: 'back', base: { ...standFront, arm: [5, 5], lift: 0 }, frames: [{}, { lift: 0.075 }], props: [loadBoth] },
+  pull_up: free(
+    { ...hangFree, hand: [0.32, 2.05, 0.03], elbow: [1, -0.8, 0.1] },
+    [{}, { hip: [0, 1.36, -0.04], lean: [-6, -10] }],
+    [{ kind: 'overheadBar' }, { kind: 'load', at: 'belt' }],
+    { style: PALMS_DOWN },
+  ),
+  chin_up: free(
+    { ...hangFree, hand: [0.17, 2.05, 0.05], elbow: [0.2, -0.6, 1] },
+    [{}, { hip: [0, 1.36, -0.04], lean: [-6, -10] }],
+    [{ kind: 'overheadBar' }],
+    { style: PALMS_UP },
+  ),
+  archer_pull_up: free(
+    { ...hangFree, hand: [0.42, 2.03, 0.03], elbow: [1, -0.8, 0.1] },
+    [{}, { hip: [0.24, 1.32, -0.04], lean: [-4, -8] }],
+    [{ kind: 'overheadBar' }],
+    { style: PALMS_DOWN },
+  ),
+  pulldown: free(
+    { ...seatFree, lean: [-4, -4], hand: [0.36, 1.5, 0.06], elbow: [1, -0.8, 0] },
+    [{}, { lean: [-10, -14], hand: [0.36, 1.12, 0.1] }],
+    [freeSeat, line([0, 2.15, 0.12], 'hands', { bar: 0.5 })],
+    { style: PALMS_DOWN },
+  ),
+  close_pulldown: free(
+    { ...seatFree, lean: [-4, -4], hand: [0.13, 1.54, 0.1], elbow: [0.2, -0.6, 1] },
+    [{}, { lean: [-10, -14], hand: [0.13, 1.1, 0.16] }],
+    [freeSeat, line([0, 2.15, 0.16], 'hands', { bar: 0.24 })],
+    { style: PALMS_UP },
+  ),
+  straight_arm_pulldown: planar(
+    { hip: [-0.12, 0.88], t: [20, 20], hand: [0.55, 1.52], foot: [0, 0.075] },
+    [{}, { t: [12, 12], hand: [0.18, 0.88] }],
+    [line([0.95, 2.05], 'hands', { bar: 0.3 })],
+    { style: { palm: 175, width: 0.2 } },
+  ),
+  bent_row: planar(
+    { hip: [-0.22, 0.83], t: [62, 62], hand: [0.26, 0.54], foot: [0, 0.075] },
+    [{}, { hand: [0.06, 0.82] }],
+    [each],
+    { style: { palm: 175, width: 0.25, flare: 0.3 } },
+  ),
+  single_arm_row: planar(
+    { hip: [-0.24, 0.83], t: [74, 74], hand: [0.26, 0.42], hand2: [0.44, 0.52], foot: [-0.12, 0.075], foot2: [-0.4, 0.075] },
+    [{}, { hand: [0.04, 0.8] }],
+    [{ kind: 'bench', x: 0.32, y: 0.42, w: 0.5 }, near],
+    { style: PALMS_IN },
+  ),
+  inverted_row: planar(
+    { ...straightBody([1.26, 0.12], 0.34, -1), hand: [-0.06, 0.84], toe: 25 } as Pose,
+    [{}, straightBody([1.26, 0.12], 0.64, -1)],
+    [{ kind: 'table', x: -0.05, y: 0.93 }],
+    { style: { palm: 175, width: 0.26, flare: 0.5 } },
+  ),
+  band_pulldown: planar(
+    { hip: [0, 0.55], t: [4, 4], leg: [0, -88], hand: [0.24, 1.52] },
+    [{}, { hand: [0.12, 1.06] }],
+    [line([0.4, 2.05], 'hands')],
+    { style: { palm: 90, width: 0.24, flare: 0.5 } },
+  ),
+  band_row: planar(
+    { hip: [-0.2, 0.12], t: [3, 3], foot: [0.62, 0.12], toe: 18, hand: [0.28, 0.5] },
+    [{}, { t: [-3, -3], hand: [-0.1, 0.42] }],
+    [{ kind: 'line', from: 'feet', to: 'hands' }],
+    { style: PALMS_IN },
+  ),
+  cable_row: planar(
+    { hip: [-0.25, 0.42], t: [10, 12], foot: [0.5, 0.3], toe: 20, hand: [0.32, 0.72] },
+    [{}, { t: [-4, -4], hand: [-0.08, 0.64] }],
+    [{ kind: 'bench', x: -0.5, y: 0.31, w: 0.6 }, { kind: 'box', x: 0.6, y: 0.5, w: 0.05 }, line([1.15, 0.55], 'hands')],
+    { style: { palm: 90, width: 0.07 } },
+  ),
+  wide_cable_row: planar(
+    { hip: [-0.25, 0.42], t: [10, 12], foot: [0.5, 0.3], toe: 20, hand: [0.28, 0.82] },
+    [{}, { t: [-4, -4], hand: [0.0, 0.8] }],
+    [{ kind: 'bench', x: -0.5, y: 0.31, w: 0.6 }, { kind: 'box', x: 0.6, y: 0.5, w: 0.05 }, line([1.15, 0.62], 'hands', { bar: 0.45 })],
+    { style: { palm: 175, width: 0.33, flare: 1 } },
+  ),
+  standing_cable_row: free(
+    { ...standFree, hip: [0, 0.86, -0.02], lean: [8, 10], twist: -14, hand: [0.16, 1.2, 0.5], hand2: [-0.28, 0.9, 0.06], elbow: [0.25, -0.6, -1], foot: [0.13, 0.1, -0.24], foot2: [-0.13, 0.075, 0.24] },
+    [{}, { twist: 14, hand: [0.24, 1.12, -0.06] }],
+    [line([0.16, 1.15, 1.15], 'near')],
+    { style: PALMS_IN },
+  ),
+  shrug: free(
+    { ...standFree, hand: [0.26, 0.89, 0.06] },
+    [{}, { lift: 0.06, hand: [0.26, 0.95, 0.06] }],
+    [each, line([0, 0.1, 0.6], 'hands', { bar: 0.32, only: ['cables'] })],
+    { style: PALMS_IN },
+  ),
 
   // ----- Core
-  bicycle_crunch: {
-    view: 'side',
-    base: { hip: [0, 0.11], t: [-88, -52], handRel: [-0.06, 0.16], foot: [0.18, 0.5], foot2: [0.8, 0.22], head: 14 },
-    frames: [{}, { foot: [0.8, 0.22], foot2: [0.18, 0.5] }],
-    bend: { elbow: -1 },
-    seconds: 2.4,
-  },
-  captains_chair: {
-    view: 'side',
-    base: { sh: [0, 1.54], t: [0, 0], hand: [0.02, 1.0], leg: [2, -4] },
-    frames: [{}, { t: [-22, 4], leg: [104, 24] }],
-    props: [{ kind: 'dipBar', at: [0.02, 0.98] }],
-  },
-  hanging_knee_raise: {
-    view: 'side',
-    base: { sh: [0, 1.52], t: [0, 0], hand: [0.02, 2.02], leg: [2, -4] },
-    frames: [{}, { t: [-24, 0], leg: [106, 24] }],
-    props: [{ kind: 'overheadBar', at: [0.02, 2.08] }],
-  },
-  reverse_crunch: {
-    view: 'side',
-    base: { sh: [-0.5, 0.11], t: [-90, -90], leg: [172, 88], arm: [86, 88] },
-    frames: [{}, { t: [-128, -94], leg: [218, 128] }],
-  },
-  plank: {
-    view: 'side',
-    base: { ...straightBody([-1.26, 0.12], 0.36), arm: [0, 90], toe: -62 } as Pose,
-    frames: [{}, straightBody([-1.26, 0.12], 0.375)],
-    play: 'hold',
-  },
-  side_plank: {
-    view: 'front',
-    base: { hip: [-0.05, 0.36], t: [72, 72], arm: [0, 84], arm2: [180, 180], foot: [-0.86, 0.09], foot2: [-0.84, 0.16] },
-    frames: [{ hip: [-0.02, 0.24], t: [58, 66] }, {}],
-  },
-  rollout: {
-    view: 'side',
-    base: { hip: [-0.3, 0.48], t: [48, 56], foot: [-0.82, 0.09], hand: [0.18, 0.24], toe: -50 },
-    frames: [{}, { hip: [-0.03, 0.3], t: [80, 86], hand: [0.94, 0.24] }],
-    seconds: 4,
-    props: [load],
-  },
-  russian_twist: {
-    view: 'front',
-    base: { hip: [0, 0.12], t: [0, 0], torsoScale: 0.86, foot: [0.13, 0.12], legScale: 0.4, hand: [0.34, 0.3], hand2: [0.26, 0.26] },
-    frames: [{}, { hand: [-0.26, 0.26], hand2: [-0.34, 0.3] }],
-    seconds: 2.6,
-    props: [load],
-  },
-  pallof_press: {
-    view: 'front',
-    base: { ...standFront, hand: [0.03, 1.2], armScale: 1 },
-    frames: [{}, { hand: [0.02, 1.26], armScale: 0.44 }],
-    props: [{ kind: 'band', from: [-0.95, 1.2], to: 'ha' }],
-  },
-  superman: {
-    view: 'side',
-    base: { hip: [-0.2, 0.12], t: [90, 89], arm: [92, 92], leg: [-90, -90] },
-    frames: [{}, { t: [84, 68], arm: [102, 102], leg: [-102, -104] }],
-  },
+  bicycle_crunch: planar(
+    { hip: [0, 0.12], t: [-86, -50], handRel: [-0.06, 0.2], foot: [0.18, 0.52], foot2: [0.82, 0.24], toe: FOLLOW_SHIN, head: 12 },
+    [{}, { foot: [0.82, 0.24], foot2: [0.18, 0.52] }],
+    [],
+    { seconds: 2.4, style: { palm: 40, grip: 0.3, width: 0.12, flare: 1.5, bend: { elbow: -1 } } },
+  ),
+  captains_chair: planar(
+    { sh: [0, 1.6], t: [0, 0], hand: [0.02, 1.06], leg: [2, -6] },
+    [{}, { t: [-22, 4], leg: [104, 20] }],
+    [{ kind: 'dipBars' }],
+    { style: { palm: 90, width: 0.25 } },
+  ),
+  l_sit: planar({ sh: [0, 1.6], t: [0, 0], hand: [0.02, 1.06], leg: [88, 90] }, [{}, { leg: [84, 86] }], [{ kind: 'dipBars' }], { play: 'hold', style: { palm: 90, width: 0.25 } }),
+  hanging_knee_raise: planar(
+    { sh: [0, 1.55], t: [0, 0], hand: [0.02, 2.08], leg: [2, -6] },
+    [{}, { t: [-24, 0], leg: [106, 20] }],
+    [{ kind: 'overheadBar' }],
+    { style: PALMS_DOWN },
+  ),
+  hanging_leg_raise: planar(
+    { sh: [0, 1.55], t: [0, 0], hand: [0.02, 2.08], leg: [2, 0], toe: -40 },
+    [{}, { t: [-34, -10], leg: [122, 124] }],
+    [{ kind: 'overheadBar' }],
+    { style: PALMS_DOWN },
+  ),
+  dragon_flag: planar(
+    { sh: [-0.4, 0.54], t: [-92, -90], leg: [92, 92], toe: -40, hand: [-0.72, 0.6] },
+    [{}, { t: [-142, -134], leg: [142, 142] }],
+    [{ kind: 'bench', x: -0.86, y: 0.42, w: 1.0 }],
+    { seconds: 4, style: { palm: 90, width: 0.14 } },
+  ),
+  reverse_crunch: planar(
+    { sh: [-0.5, 0.12], t: [-90, -90], leg: [172, 88], arm: [86, 90] },
+    [{}, { t: [-126, -96], leg: [218, 128] }],
+    [],
+    { style: { palm: 175, grip: 0 } },
+  ),
+  plank: planar(
+    { ...straightBody([-1.26, 0.13], 0.36), arm: [0, 90], toe: -58 } as Pose,
+    [{}, straightBody([-1.26, 0.13], 0.372)],
+    [],
+    { play: 'hold', style: { palm: 90, grip: 0.8 } },
+  ),
+  side_plank: free(
+    {
+      ...standFree, hip: [0, 0.33, 0], tilt: [74, 74], hand: [0.6, 0.06, 0.24], elbow: [0, -1, -0.8],
+      hand2: [0.42, 1.18, 0], elbow2: [1, 0, 0], foot: [-0.82, 0.07, 0], foot2: [-0.82, 0.17, 0.02], knee: [0, 0, 1],
+    },
+    [{ hip: [0.02, 0.2, 0], tilt: [58, 68] }, {}],
+    [],
+    { style: { palm: 175, grip: 0.1 } },
+  ),
+  rollout: planar(
+    { hip: [-0.3, 0.52], t: [48, 56], foot: [-0.72, 0.1], hand: [0.14, 0.3], toe: -50 },
+    [{}, { hip: [0.02, 0.34], t: [80, 86], hand: [1.0, 0.28] }],
+    [each],
+    { seconds: 4, style: PALMS_DOWN },
+  ),
+  russian_twist: free(
+    { ...standFree, hip: [0, 0.12, -0.2], lean: [-30, -26], twist: 38, chestHands: 1, hand: [0.05, -0.2, 0.36], elbow: [1, -0.6, -0.4], foot: [0.1, 0.09, 0.5], knee: [0.1, 1, 0] },
+    [{}, { twist: -38 }],
+    [single],
+    { seconds: 2.6, style: PALMS_IN },
+  ),
+  woodchop: free(
+    { ...standFree, hip: [0, 0.9, 0], twist: 34, hand: [0.46, 1.66, 0.3], hand2: [0.34, 1.64, 0.36], elbow: [0.4, -1, 0], elbow2: [0, -1, 0.3], foot: [0.26, 0.075, 0] },
+    [{}, { hip: [-0.04, 0.8, 0], lean: [14, 22], twist: -36, hand: [-0.36, 0.76, 0.34], hand2: [-0.46, 0.8, 0.26] }],
+    [line([1.05, 2.05, 0.2], 'hands')],
+    { style: PALMS_IN },
+  ),
+  windmill: free(
+    { ...standFree, foot: [0.24, 0.075, 0], hand: [0.24, 1.97, 0], elbow: [1, 0, 0], hand2: [-0.28, 0.9, 0.05] },
+    [{}, { hip: [0.12, 0.88, -0.06], tilt: [-48, -66], lean: [12, 14], hand: [-0.22, 1.82, 0.02], hand2: [-0.42, 0.42, 0.1] }],
+    [near],
+    { seconds: 4.4, style: PALMS_DOWN },
+  ),
+  pallof_press: free(
+    { ...standFree, hand: [0.05, 1.22, 0.2], elbow: [1, -0.6, -0.4] },
+    [{}, { hand: [0.05, 1.27, 0.52] }],
+    [line([1.05, 1.22, 0.24], 'hands')],
+    { style: PALMS_IN },
+  ),
+  cable_crunch: planar(
+    { hip: [-0.12, 0.55], t: [8, 14], leg: [6, -88], handRel: [0.14, 0.16] },
+    [{}, { hip: [-0.18, 0.54], t: [36, 92], handRel: [0.14, -0.14] }],
+    [line([0.5, 2.05], 'hands')],
+    { style: { palm: 90, width: 0.1 } },
+  ),
+  superman: planar(
+    { hip: [-0.2, 0.12], t: [90, 89], arm: [92, 92], leg: [-90, -90], toe: -55 },
+    [{}, { t: [84, 68], arm: [102, 102], leg: [-102, -104] }],
+    [],
+    { style: { palm: 175, grip: 0 } },
+  ),
 
   // ----- Hinge
-  good_morning: {
-    view: 'side',
-    base: { ...stand, handRel: [0.1, -0.04] },
-    frames: [{}, { hip: [-0.26, 0.86], t: [72, 72], handRel: [0.02, -0.1] }],
-    props: [{ kind: 'band', from: 'an', to: 'neck' }],
-  },
-  deadlift: {
-    view: 'side',
-    base: { ...stand, hand: [0.09, 0.87] },
-    frames: [{ hip: [-0.33, 0.56], t: [58, 58], hand: [0.09, 0.29] }, {}],
-    props: [load],
-  },
-  rdl: {
-    view: 'side',
-    base: { ...stand, hand: [0.09, 0.87] },
-    frames: [{}, { hip: [-0.28, 0.85], t: [74, 74], hand: [0.14, 0.45] }],
-    props: [load],
-  },
-  single_leg_rdl: {
-    view: 'side',
-    base: { ...stand, foot2: [-0.05, 0.1], hand: [0.06, 0.87] },
-    frames: [{}, { hip: [-0.12, 0.88], t: [80, 80], foot2: [-0.94, 0.86], hand: [0.37, 0.46] }],
-    props: [load],
-  },
-  kb_swing: {
-    view: 'side',
-    base: { ...stand, t: [-3, -3], hand: [0.52, 1.3] },
-    frames: [{ hip: [-0.28, 0.76], t: [62, 62], hand: [-0.1, 0.62] }, {}],
-    seconds: 1.9,
-    props: [load],
-  },
-  nordic: {
-    view: 'side',
-    base: { ...fromKnees(0), hand: [0.18, 0.86], toe: -40 } as Pose,
-    frames: [{}, { ...fromKnees(62), hand: [0.92, 0.42] }],
-    seconds: 4.4,
-    props: [{ kind: 'bench', x: -0.62, y: 0.2, w: 0.24 }],
-  },
-  band_leg_curl: {
-    view: 'side',
-    base: { hip: [0.1, 0.12], t: [90, 88], leg: [-90, -90], arm: [94, 100] },
-    frames: [{}, { leg: [-90, -196] }],
-    props: [{ kind: 'band', from: [-1.35, 0.1], to: 'an' }],
-  },
-  hip_thrust: {
-    view: 'side',
-    base: { sh: [-0.42, 0.52], t: [-90, -90], foot: [0.46, 0.08], hand: [0.02, 0.6] },
-    frames: [{ t: [-46, -56], hand: [-0.02, 0.36] }, {}],
-    props: [
-      { kind: 'bench', x: -0.78, y: 0.42, w: 0.4 },
-      { kind: 'load', at: 'pelvis' },
-      { kind: 'band', from: [0.02, 0], to: 'pelvis', only: true },
-    ],
-  },
-  single_leg_bridge: {
-    view: 'side',
-    base: { sh: [-0.5, 0.11], t: [-112, -110], foot: [0.36, 0.08], leg2: [112, 112], arm: [86, 88] },
-    frames: [{ t: [-90, -90], leg2: [106, 106] }, {}],
-  },
+  good_morning: planar(
+    { ...stand, handRel: [0.12, -0.02] },
+    [{}, { hip: [-0.26, 0.87], t: [72, 72], handRel: [0.03, -0.12] }],
+    [{ kind: 'line', from: 'feet', to: 'neck' }],
+    { style: { palm: 90, width: 0.22 } },
+  ),
+  deadlift: planar(
+    { ...stand, hand: [0.09, 0.88] },
+    [{ hip: [-0.33, 0.57], t: [58, 58], hand: [0.11, 0.33] }, {}],
+    [each],
+    { style: { palm: 175, width: 0.25 } },
+  ),
+  rdl: planar(
+    { ...stand, hand: [0.09, 0.88] },
+    [{}, { hip: [-0.28, 0.86], t: [72, 72], hand: [0.16, 0.48] }],
+    [each, line([0.95, 0.1], 'hands', { bar: 0.3, only: ['cables'] })],
+    { style: { palm: 175, width: 0.23 } },
+  ),
+  single_leg_rdl: planar(
+    { ...stand, foot2: [-0.08, 0.12], toe2: -20, hand: [0.06, 0.88] },
+    [{}, { hip: [-0.12, 0.88], t: [78, 78], foot2: [-0.95, 0.88], toe2: -88, hand: [0.36, 0.46] }],
+    [each, line([1.0, 0.1], 'hands', { only: ['cables'] })],
+    { style: { palm: 175, width: 0.2 } },
+  ),
+  kb_swing: planar(
+    { ...stand, t: [-3, -3], hand: [0.52, 1.34] },
+    [{ hip: [-0.28, 0.78], t: [60, 60], hand: [-0.1, 0.66] }, {}],
+    [single],
+    { seconds: 1.9, style: together(175, 0.05) },
+  ),
+  pull_through: planar(
+    { ...stand, t: [-2, -2], hand: [0.1, 0.9] },
+    [{ hip: [-0.3, 0.83], t: [66, 66], hand: [-0.12, 0.6] }, {}],
+    [line([-1.15, 0.2], 'hands')],
+    { style: together(90, 0.05) },
+  ),
+  nordic: planar(
+    { ...fromKnees(0), hand: [0.22, 0.98], toe: -45 } as Pose,
+    [{}, { ...fromKnees(62), hand: [0.94, 0.5] }],
+    [{ kind: 'bench', x: -0.56, y: 0.22, w: 0.22 }],
+    { seconds: 4.4, style: { palm: 175, grip: 0.1 } },
+  ),
+  band_leg_curl: planar(
+    { hip: [0.1, 0.12], t: [90, 88], leg: [-90, -90], arm: [94, 100], toe: -30 },
+    [{}, { leg: [-90, -196] }],
+    [line([-1.35, 0.1], 'feet')],
+    { style: { palm: 175, grip: 0 } },
+  ),
+  standing_leg_curl: planar(
+    { ...stand, t: [10, 10], hand: [0.46, 1.16], leg: [4, -4], foot: undefined, foot2: [0.02, 0.075], toe: 0 },
+    [{}, { leg: [0, -98] }],
+    [line([1.0, 0.1], 'nearFoot')],
+    { style: { palm: 175, width: 0.2 } },
+  ),
+  cable_kickback: planar(
+    { hip: [-0.06, 0.9], t: [24, 26], hand: [0.56, 1.16], leg: [24, -4], foot: undefined, foot2: [0, 0.075], toe: 0 },
+    [{}, { leg: [-36, -44] }],
+    [line([1.05, 0.1], 'nearFoot')],
+    { style: { palm: 175, width: 0.2 } },
+  ),
+  hip_thrust: planar(
+    { sh: [-0.42, 0.54], t: [-90, -90], foot: [0.46, 0.075], hand: [0.02, 0.64] },
+    [{ t: [-46, -56], hand: [-0.06, 0.36] }, {}],
+    [{ kind: 'bench', x: -0.8, y: 0.42, w: 0.4, wide: 0.9 }, { kind: 'load', at: 'hips' }, { kind: 'line', from: [0.02, 0], to: 'hips', only: ['resistance_bands'] }],
+    { style: { palm: 175, width: 0.26 } },
+  ),
+  single_leg_bridge: planar(
+    { sh: [-0.5, 0.12], t: [-112, -110], foot: [0.36, 0.075], leg2: [112, 112], arm: [86, 90], toe: 0 },
+    [{ t: [-90, -90], leg2: [106, 106] }, {}],
+    [],
+    { style: { palm: 175, grip: 0 } },
+  ),
 
   // ----- Squat and lunge
-  step_up: {
-    view: 'side',
-    base: { hip: [0.32, 1.33], t: [2, 2], foot: [0.32, 0.5], foot2: [0.3, 0.5], handRel: [0.03, -0.54] },
-    frames: [{ hip: [-0.04, 0.9], t: [16, 16], foot2: [-0.16, 0.1] }, {}],
-    props: [{ kind: 'box', x: 0.14, y: 0.42, w: 0.5 }, load],
-  },
-  bulgarian_split_squat: {
-    view: 'side',
-    base: { hip: [0.02, 0.86], t: [6, 6], foot: [0.2, 0.08], foot2: [-0.62, 0.5], toe2: -70, handRel: [0.03, -0.54] },
-    frames: [{}, { hip: [-0.12, 0.52], t: [18, 18] }],
-    props: [{ kind: 'bench', x: -0.98, y: 0.42, w: 0.4 }, load],
-  },
-  reverse_lunge: {
-    view: 'side',
-    base: { ...stand, foot: [0.05, 0.08], foot2: [-0.03, 0.08], toe2: 0, handRel: [0.03, -0.54] },
-    frames: [{}, { hip: [-0.27, 0.52], t: [8, 8], foot2: [-0.76, 0.14], toe2: -55 }],
-    props: [load],
-  },
-  back_squat: {
-    view: 'side',
-    base: { ...stand, handRel: [0.04, 0.02] },
-    frames: [{}, squatDown],
-    props: [{ kind: 'load', at: 'neck' }],
-  },
-  goblet_squat: {
-    view: 'side',
-    base: { ...stand, handRel: [0.2, -0.14] },
-    frames: [{}, { hip: [-0.22, 0.44], t: [22, 22] }],
-    props: [load],
-  },
-  band_squat: {
-    view: 'side',
-    base: { ...stand, handRel: [0.1, -0.02] },
-    frames: [{}, squatDown],
-    props: [{ kind: 'band', from: 'an', to: 'ha' }],
-  },
-  bodyweight_squat: {
-    view: 'side',
-    base: { ...stand, handRel: [0.2, -0.46] },
-    frames: [{}, { ...squatDown, handRel: [0.52, 0.02] }],
-  },
-  wall_sit: {
-    view: 'side',
-    base: { hip: [-0.4, 0.5], t: [0, 0], foot: [0.02, 0.08], handRel: [0.02, -0.5] },
-    frames: [{}, { hip: [-0.4, 0.49] }],
-    play: 'hold',
-    props: [{ kind: 'wall', x: -0.53 }],
-  },
-  spanish_squat: {
-    view: 'side',
-    base: { ...stand, hip: [-0.04, 0.9], handRel: [0.42, -0.2] },
-    frames: [{}, { hip: [-0.42, 0.5], t: [6, 6] }],
-    props: [{ kind: 'band', from: [0.95, 0.52], to: 'kn' }],
-  },
-  decline_squat: {
-    view: 'side',
-    base: { hip: [-0.02, 1.02], t: [2, 2], foot: [-0.02, 0.2], toe: -22, foot2: [0.3, 0.3], handRel: [0.44, -0.14] },
-    frames: [{}, { hip: [-0.2, 0.64], t: [12, 12], foot2: [0.5, 0.36] }],
-    seconds: 4,
-    props: [{ kind: 'wedge', x: -0.12 }],
-  },
-  sumo_squat: {
-    view: 'front',
-    base: { hip: [0, 0.8], t: [0, 0], foot: [0.42, 0.08], hand: [0.03, 0.78] },
-    frames: [{}, { hip: [0, 0.5], hand: [0.03, 0.46] }],
-    props: [load],
-  },
-  copenhagen: {
-    view: 'front',
-    base: { hip: [-0.05, 0.44], t: [80, 80], arm: [0, 84], arm2: [-100, -100], foot2: [-0.86, 0.5], foot: [-0.86, 0.38] },
-    frames: [{ hip: [-0.02, 0.27], t: [62, 68], foot: [-0.84, 0.1] }, {}],
-    props: [{ kind: 'bench', x: -1.12, y: 0.42, w: 0.42 }],
-  },
-  band_adduction: {
-    view: 'front',
-    base: { hip: [-0.06, 0.915], t: [0, 0], foot2: [-0.15, 0.08], foot: [0.44, 0.2], arm: [10, 10], arm2: [-38, 60] },
-    frames: [{}, { foot: [-0.04, 0.14] }],
-    props: [{ kind: 'band', from: [0.98, 0.1], to: 'an' }],
-  },
-  lateral_lunge: {
-    view: 'front',
-    base: { hip: [0, 0.76], t: [0, 0], foot: [0.46, 0.08], foot2: [-0.46, 0.08], handRel: [-0.15, -0.16] },
-    frames: [{}, { hip: [0.32, 0.5], t: [-6, 6] }],
-    props: [load],
-  },
+  step_up: planar(
+    { hip: [0.32, 1.34], t: [2, 2], foot: [0.32, 0.495], foot2: [0.3, 0.495], handRel: [0.03, -0.54] },
+    [{ hip: [-0.04, 0.92], t: [16, 16], foot2: [-0.16, 0.1] }, {}],
+    [{ kind: 'box', x: 0.14, y: 0.42, w: 0.5 }, each],
+    { style: PALMS_IN },
+  ),
+  bulgarian_split_squat: planar(
+    { hip: [0.02, 0.87], t: [6, 6], foot: [0.2, 0.075], foot2: [-0.64, 0.5], toe: 0, toe2: -75, handRel: [0.03, -0.54] },
+    [{}, { hip: [-0.12, 0.54], t: [18, 18] }],
+    [{ kind: 'bench', x: -1.0, y: 0.42, w: 0.4 }, each],
+    { style: PALMS_IN },
+  ),
+  reverse_lunge: planar(
+    { ...stand, foot: [0.05, 0.075], foot2: [-0.03, 0.075], toe: 0, toe2: 0, handRel: [0.03, -0.54] },
+    [{}, { hip: [-0.27, 0.53], t: [8, 8], foot2: [-0.72, 0.14], toe2: -55 }],
+    [each],
+    { style: PALMS_IN },
+  ),
+  back_squat: planar({ ...stand, handRel: [-0.07, 0.0] }, [{}, squatDown], [{ kind: 'load', at: 'neck' }], { style: { palm: 175, width: 0.36, flare: 0.5, bend: { elbow: -1 } } }),
+  overhead_squat: planar(
+    { ...stand, handRel: [-0.02, 0.5] },
+    [{}, { hip: [-0.2, 0.44], t: [26, 26], handRel: [-0.1, 0.48] }],
+    [each],
+    { style: { palm: 175, width: 0.42 } },
+  ),
+  goblet_squat: planar(
+    { ...stand, handRel: [0.24, -0.12] },
+    [{}, { hip: [-0.22, 0.45], t: [22, 22] }],
+    [single, line([1.05, 0.1], 'hands', { only: ['cables'] })],
+    { style: together(90, 0.05) },
+  ),
+  band_squat: planar({ ...stand, handRel: [0.12, 0.0] }, [{}, squatDown], [{ kind: 'line', from: 'feet', to: 'hands' }], { style: PALMS_IN }),
+  bodyweight_squat: planar(
+    { ...stand, handRel: [0.2, -0.48] },
+    [{}, { ...squatDown, handRel: [0.53, 0.02] }],
+    [],
+    { style: { palm: 175, grip: 0 } },
+  ),
+  pistol_squat: planar(
+    { ...stand, foot: [0, 0.075], leg2: [30, 24], toe: 0, handRel: [0.4, -0.26] },
+    [{}, { hip: [-0.24, 0.42], t: [40, 44], leg2: [92, 92], handRel: [0.53, 0.02] }],
+    [],
+    { seconds: 4, style: { palm: 175, grip: 0 } },
+  ),
+  wall_sit: planar(
+    { hip: [-0.44, 0.5], t: [0, 0], foot: [0.04, 0.075], handRel: [0.1, -0.52] },
+    [{}, { hip: [-0.44, 0.49] }],
+    [{ kind: 'wall', x: -0.56 }],
+    { play: 'hold', style: { palm: 175, grip: 0 } },
+  ),
+  spanish_squat: planar(
+    { ...stand, hip: [-0.04, 0.9], handRel: [0.44, -0.18] },
+    [{}, { hip: [-0.46, 0.5], t: [6, 6] }],
+    [line([0.95, 0.5], 'knees')],
+    { style: { palm: 175, grip: 0.2 } },
+  ),
+  decline_squat: planar(
+    { hip: [-0.02, 1.02], t: [2, 2], foot: [-0.02, 0.19], toe: -20, foot2: [0.3, 0.3], toe2: FOLLOW_SHIN, handRel: [0.46, -0.14] },
+    [{}, { hip: [-0.2, 0.66], t: [12, 12], foot2: [0.5, 0.36] }],
+    [{ kind: 'wedge', x: -0.14 }],
+    { seconds: 4, style: { palm: 175, grip: 0 } },
+  ),
+  sumo_squat: free(
+    { ...standFree, hip: [0, 0.8, 0], foot: [0.42, 0.075, 0], turnout: 38, knee: [1, 0, 0.8], lean: [6, 6], hand: [0.05, 0.8, 0.08] },
+    [{}, { hip: [0, 0.5, -0.12], lean: [20, 20], hand: [0.05, 0.42, 0.06] }],
+    [single],
+    { style: PALMS_DOWN },
+  ),
+  copenhagen: free(
+    {
+      ...standFree, hip: [0, 0.43, 0], tilt: [82, 84], hand: [0.62, 0.06, 0.22], elbow: [0, -1, -0.8],
+      hand2: [0.06, 0.56, 0.08], elbow2: [0, 0.4, 1], foot: [-0.82, 0.36, 0], foot2: [-0.82, 0.5, 0], knee: [0, 0, 1],
+    },
+    [{ hip: [0.02, 0.26, 0], tilt: [62, 72], foot: [-0.8, 0.09, 0.02], hand2: [0.1, 0.42, 0.1] }, {}],
+    [{ kind: 'bench', x: -0.2, y: 0.42, w: 0.4, wide: -0.95 }],
+    { style: { palm: 175, grip: 0.1 } },
+  ),
+  band_adduction: free(
+    { ...standFree, hip: [-0.05, 0.918, 0], foot2: [-0.13, 0.075, 0], foot: [0.44, 0.17, 0.02], hand: [0.3, 0.92, 0.06], hand2: [-0.3, 1.02, 0.14] },
+    [{}, { foot: [-0.08, 0.12, 0.16] }],
+    [line([1.0, 0.1, 0.05], 'nearFoot')],
+    { style: PALMS_IN },
+  ),
+  hip_abduction: free(
+    { ...standFree, hip: [-0.05, 0.918, 0], foot2: [-0.13, 0.075, 0], foot: [0.04, 0.12, 0.14], hand: [0.3, 0.92, 0.06], hand2: [-0.3, 1.02, 0.14] },
+    [{}, { foot: [0.52, 0.26, 0] }],
+    [line([-1.0, 0.1, 0.12], 'nearFoot')],
+    { style: PALMS_IN },
+  ),
+  lateral_lunge: free(
+    { ...standFree, hip: [0, 0.8, 0], foot: [0.44, 0.075, 0], chestHands: 1, hand: [0.05, -0.16, 0.26], elbow: [1, -0.8, -0.2] },
+    [{}, { hip: [0.28, 0.5, -0.16], lean: [28, 30], tilt: [4, 0] }],
+    [single],
+    { style: PALMS_IN },
+  ),
 
   // ----- Hip flexors
-  leg_raise: {
-    view: 'side',
-    base: { hip: [0, 0.11], t: [-90, -90], leg: [92, 92], arm: [86, 88] },
-    frames: [{}, { leg: [174, 172] }],
-  },
-  knee_drive: {
-    view: 'side',
-    base: { hip: [0, 0.915], t: [0, 0], leg: [0, 0], foot2: [0, 0.08], arm: [4, 10] },
-    frames: [{}, { leg: [104, 6] }],
-    props: [{ kind: 'load', at: 'to' }, { kind: 'band', from: [-0.6, 0.06], to: 'an', only: true }],
-  },
-  mountain_climber: {
-    view: 'side',
-    base: { ...pushUp, foot2: [-0.62, 0.24] } as Pose,
-    frames: [{}, { foot: [-0.62, 0.24], foot2: [-1.26, 0.12] }],
-    seconds: 1.4,
-  },
+  leg_raise: planar(
+    { hip: [0, 0.12], t: [-90, -90], leg: [92, 92], arm: [86, 90] },
+    [{}, { leg: [172, 170] }],
+    [],
+    { style: { palm: 175, grip: 0 } },
+  ),
+  knee_drive: planar(
+    { hip: [0, 0.92], t: [0, 0], leg: [0, 0], foot2: [0, 0.075], arm: [4, 10], toe: 0 },
+    [{}, { leg: [104, 6] }],
+    [{ kind: 'load', at: 'toes' }, line([-0.75, 0.08], 'nearFoot', { only: ['resistance_bands', 'cables'] })],
+    { style: { palm: 90, grip: 0.5 } },
+  ),
+  mountain_climber: planar(
+    { ...pushUp, foot2: [-0.6, 0.24], toe2: -50 } as Pose,
+    [{}, { foot: [-0.6, 0.24], foot2: [-1.26, 0.13] }],
+    [],
+    { seconds: 1.4, style: flatHands },
+  ),
 
   // ----- Calves and shins
-  heel_drop: {
-    view: 'side',
-    base: { hip: [0, 1.12], t: [0, 0], foot: [0, 0.29], leg2: [8, -60], toe: -26, handRel: [0.4, -0.2] },
-    frames: [{}, { hip: [0, 1.0], foot: [-0.01, 0.17], toe: 18 }],
-    seconds: 4.4,
-    props: [{ kind: 'box', x: 0.07, y: 0.2, w: 0.4 }, { kind: 'load', at: 'ha2' }],
-  },
-  calf_raise: {
-    view: 'side',
-    base: { hip: [0, 1.0], t: [0, 0], foot: [0, 0.17], toe: 18, handRel: [0.02, -0.54] },
-    frames: [{}, { hip: [0, 1.12], foot: [0.01, 0.29], toe: -26 }],
-    seconds: 4,
-    props: [{ kind: 'box', x: 0.07, y: 0.2, w: 0.4 }, load],
-  },
-  seated_calf_raise: {
-    view: 'side',
-    base: { hip: [-0.38, 0.52], t: [2, 2], foot: [0.03, 0.08], toe: 0, handRel: [0.3, -0.34] },
-    frames: [{}, { foot: [0.05, 0.18], toe: -34 }],
-    props: [{ kind: 'bench', x: -0.64, y: 0.42, w: 0.42 }, { kind: 'load', at: 'kn' }],
-  },
-  band_calf_press: {
-    view: 'side',
-    base: { hip: [-0.2, 0.12], t: [-6, -6], leg: [92, 91], toe: 14, hand: [0.18, 0.42] },
-    frames: [{}, { toe: -42 }],
-    props: [{ kind: 'band', from: 'to', to: 'ha' }],
-  },
-  pogo_hop: {
-    view: 'side',
-    base: { hip: [0, 0.88], t: [2, 2], foot: [0, 0.1], toe: -8, leg2: [26, -70], arm: [-8, 62] },
-    frames: [{}, { hip: [0, 1.05], foot: [0.01, 0.25], toe: -38, arm: [10, 80] }],
-    seconds: 0.9,
-  },
-  tib_raise: {
-    view: 'side',
-    base: { hip: [-0.18, 0.89], t: [-7, 0], foot: [0.06, 0.08], toe: 0 },
-    frames: [{}, { toe: 34 }],
-    props: [{ kind: 'wall', x: -0.33 }],
-  },
-  band_dorsiflexion: {
-    view: 'side',
-    base: { hip: [-0.2, 0.12], t: [-14, -8], leg: [91, 91], toe: -40, hand: [-0.42, 0.06] },
-    frames: [{}, { toe: 14 }],
-    props: [{ kind: 'band', from: [1.25, 0.14], to: 'to' }],
-  },
-  weighted_toe_raise: {
-    view: 'side',
-    base: { hip: [-0.3, 0.84], t: [0, 0], leg: [90, 4], toe: -46, handRel: [0.04, -0.46] },
-    frames: [{}, { toe: 12 }],
-    props: [{ kind: 'box', x: -0.62, y: 0.74, w: 0.62 }, { kind: 'load', at: 'to' }],
-  },
-  heel_walk: {
-    view: 'side',
-    base: { hip: [0, 0.905], t: [0, 0], foot: [0.13, 0.08], foot2: [-0.13, 0.08], toe: 32 },
-    frames: [
-      {},
-      { foot: [0, 0.08], foot2: [0, 0.15] },
-      { foot: [-0.13, 0.08], foot2: [0.13, 0.08] },
-      { foot: [0, 0.15], foot2: [0, 0.08] },
-    ],
-    play: 'cycle',
-    seconds: 1.6,
-  },
+  heel_drop: planar(
+    { hip: [0, 1.14], t: [0, 0], foot: [0, 0.3], leg2: [8, -60], toe: -28, handRel: [0.42, -0.2] },
+    [{}, { hip: [0, 1.02], foot: [-0.01, 0.18], toe: 16 }],
+    [{ kind: 'box', x: 0.04, y: 0.18, w: 0.4 }],
+    { seconds: 4.4, style: { palm: 175, grip: 0.4 } },
+  ),
+  calf_raise: planar(
+    { hip: [0, 1.02], t: [0, 0], foot: [0, 0.18], toe: 16, handRel: [0.02, -0.54] },
+    [{}, { hip: [0, 1.14], foot: [0.01, 0.3], toe: -28 }],
+    [{ kind: 'box', x: 0.04, y: 0.18, w: 0.4 }, each, line([0.95, 0.1], 'hands', { bar: 0.26, only: ['cables'] })],
+    { seconds: 4, style: { palm: 175, width: 0.22 } },
+  ),
+  seated_calf_raise: planar(
+    { hip: [-0.4, 0.52], t: [2, 2], foot: [0.05, 0.075], toe: 0, handRel: [0.36, -0.32] },
+    [{}, { foot: [0.07, 0.17], toe: -34 }],
+    [{ kind: 'bench', x: -0.66, y: 0.42, w: 0.42 }, { kind: 'load', at: 'thighs' }],
+    { style: { palm: 175, width: 0.12 } },
+  ),
+  band_calf_press: planar(
+    { hip: [-0.2, 0.12], t: [-6, -6], leg: [92, 91], toe: 12, hand: [0.2, 0.44] },
+    [{}, { toe: -48 }],
+    [{ kind: 'line', from: 'feet', to: 'hands' }],
+    { style: { palm: 90, width: 0.1 } },
+  ),
+  pogo_hop: planar(
+    { hip: [0, 0.88], t: [2, 2], foot: [0, 0.09], toe: -8, leg2: [26, -70], arm: [-8, 62] },
+    [{}, { hip: [0, 1.06], foot: [0.01, 0.24], toe: -45, arm: [10, 80] }],
+    [],
+    { seconds: 0.9, style: { palm: 90, grip: 0.7 } },
+  ),
+  tib_raise: planar(
+    { hip: [-0.2, 0.9], t: [-6, -2], foot: [0.06, 0.075], toe: 0 },
+    [{}, { toe: 34 }],
+    [{ kind: 'wall', x: -0.38 }],
+    { style: planted() },
+  ),
+  band_dorsiflexion: planar(
+    { hip: [-0.2, 0.12], t: [-14, -8], leg: [91, 91], toe: -44, hand: [-0.44, 0.08] },
+    [{}, { toe: 14 }],
+    [line([1.3, 0.14], 'nearFoot')],
+    { style: planted({ palm: 175, width: 0.26 }) },
+  ),
+  weighted_toe_raise: planar(
+    { hip: [-0.3, 0.84], t: [0, 0], leg: [90, 4], toe: -40, handRel: [0.04, -0.46] },
+    [{}, { toe: 12 }],
+    [{ kind: 'box', x: -0.62, y: 0.73, w: 0.62 }, { kind: 'load', at: 'toes' }],
+    { style: planted({ palm: 175, width: 0.26 }) },
+  ),
+  heel_walk: planar(
+    { hip: [0, 0.91], t: [0, 0], foot: [0.13, 0.075], foot2: [-0.13, 0.075], toe: 32 },
+    [{}, { foot: [0, 0.075], foot2: [0, 0.15] }, { foot: [-0.13, 0.075], foot2: [0.13, 0.075] }, { foot: [0, 0.15], foot2: [0, 0.075] }],
+    [],
+    { play: 'cycle', seconds: 1.6, style: { palm: 90, grip: 0.5 } },
+  ),
 }

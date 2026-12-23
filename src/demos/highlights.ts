@@ -1,16 +1,19 @@
-import type { Exercise } from '../data/types'
-import { muscleById } from '../data'
-import type { Highlights } from './DemoFigure'
+import { muscleById, type Exercise, type Target } from '../data'
+import { COLORS } from '../lib/colors'
 
-/** Full strength for primary muscles and the selected one, softer for the rest. */
-export function highlightsFor(exercise: Exercise, selectedId?: string): Highlights {
+export type Role = 'primary' | 'secondary' | 'tendon'
+
+export const roleOf = (t: Target): Role => (muscleById.get(t.muscleId)?.type === 'tendon' ? 'tendon' : t.role)
+
+/** What an exercise works in one role, hardest worked first. */
+export const targetsFor = (e: Exercise, role: Role) => e.targets.filter((t) => roleOf(t) === role).sort((a, b) => b.score - a.score)
+
+/** Colour for each muscle and tendon, keyed by id. Anything missing stays grey. */
+export type Highlights = Record<string, string>
+
+/** Everything an exercise works. `soloId` lights one muscle alone. */
+export function highlightsFor(exercise: Exercise, soloId?: string | null): Highlights {
   const out: Highlights = {}
-  for (const t of exercise.targets) {
-    const isTendon = muscleById.get(t.muscleId)?.type === 'tendon'
-    if (t.muscleId === selectedId) out[t.muscleId] = 1
-    else if (isTendon) continue
-    else if (t.role === 'primary') out[t.muscleId] = 1
-    else if (t.score >= 40) out[t.muscleId] = 0.42
-  }
+  for (const t of exercise.targets) if (!soloId || t.muscleId === soloId) out[t.muscleId] = COLORS[roleOf(t)]
   return out
 }

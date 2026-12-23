@@ -1,7 +1,7 @@
 import { BodyViewport } from './body3d/BodyViewport'
 import { ViewControls } from './body3d/ViewControls'
 import { EquipmentBar } from './equipment/EquipmentBar'
-import { ExercisePanel } from './exercises/ExercisePanel'
+import { SidePanel } from './exercises/SidePanel'
 import { useStore } from './state/store'
 
 export function App() {
@@ -32,11 +32,7 @@ export function App() {
           </svg>
         </button>
       </main>
-      {panelOpen && (
-        <aside aria-label="Exercises" className="min-h-0 overflow-y-auto border-line bg-ground max-lg:flex-1 max-lg:border-t lg:w-[30%] lg:max-w-[480px] lg:min-w-[380px] lg:border-l">
-          <ExercisePanel />
-        </aside>
-      )}
+      {panelOpen && <SidePanel />}
     </div>
   )
 }

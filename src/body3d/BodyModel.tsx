@@ -4,7 +4,9 @@ import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { Color, DoubleSide, Mesh, MeshStandardMaterial, type Object3D } from 'three'
 import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh'
 import modelMap from '../../public/model/model-map.json'
-import { muscleById } from '../data'
+import { exerciseById, muscleById, sideOf } from '../data'
+import { highlightsFor } from '../demos/highlights'
+import { COLORS } from '../lib/colors'
 import { useStore } from '../state/store'
 
 interface PartInfo {
@@ -25,8 +27,8 @@ const TENDON = new Color('#d8d0bd')
 const CONTEXT = new Color('#6d6a68')
 const BONE = new Color('#b9b2a3')
 const QUIET = new Color('#4d4846')
-const ACTIVE = new Color('#ff5b3a')
-const ACTIVE_TENDON = new Color('#5fe0d0')
+const ACTIVE = new Color(COLORS.primary)
+const ACTIVE_TENDON = new Color(COLORS.tendon)
 const BLACK = new Color('#000000')
 
 useGLTF.preload(MODEL_URL)
@@ -74,6 +76,9 @@ export function BodyModel() {
   const invalidate = useThree((s) => s.invalidate)
   const selectedId = useStore((s) => s.selectedId)
   const hoveredId = useStore((s) => s.hovered?.id)
+  const exerciseId = useStore((s) => s.exerciseId)
+  const soloId = useStore((s) => s.soloId)
+  const deepOnly = useStore((s) => s.layerInfo.deepOnly)
   const layer = useStore((s) => s.layer)
   const showTendons = useStore((s) => s.showTendons)
 
@@ -101,18 +106,34 @@ export function BodyModel() {
     invalidate()
   }, [entries, layer, showTendons, invalidate])
 
-  useEffect(() => invalidate(), [selectedId, hoveredId, invalidate])
+  /** Colours to light, or null when nothing is chosen. */
+  const lit = useMemo(() => {
+    const exercise = exerciseId && exerciseById.get(exerciseId)
+    const colors = exercise ? highlightsFor(exercise, soloId) : selectedId ? { [selectedId]: activeColor(selectedId) } : null
+    return colors && new Map(Object.entries(colors).map(([id, c]) => [id, new Color(c)]))
+  }, [exerciseId, soloId, selectedId])
+
+  useEffect(() => invalidate(), [lit, hoveredId, invalidate])
 
   // Ease colours toward their target, and only keep rendering while something is changing.
-  useFrame((_, dt) => {
+  useFrame(({ camera }, dt) => {
     const k = 1 - Math.exp(-Math.min(dt, 0.05) * 14)
     let moving = false
-    for (const { material, info, base, isTendon } of entries) {
-      const active = isTendon ? ACTIVE_TENDON : ACTIVE
-      const isSelected = info.id === selectedId
+    for (const { mesh, material, info, base, isTendon } of entries) {
+      const chosen = lit?.get(info.id)
       const isHovered = info.id === hoveredId
-      const color = isSelected || isHovered ? active : selectedId && info.id !== 'context' ? tmp.copy(base).lerp(QUIET, 0.45) : base
-      const glow = isSelected ? 0.42 : isHovered ? 0.24 : 0
+      const active = chosen ?? (isTendon ? ACTIVE_TENDON : ACTIVE)
+      const color = chosen || isHovered ? active : lit && info.id !== 'context' ? tmp.copy(base).lerp(QUIET, exerciseId ? 0.8 : 0.45) : base
+      const glow = chosen ? 0.42 : isHovered ? 0.24 : 0
+      // An exercise can work a muscle that lies under others. Draw it through them, from its own side.
+      const through = !!exerciseId && !!chosen && layer === 'surface' && deepOnly.has(info.id) && camera.position.z < 0 === (sideOf(info.id) === 'back')
+      if (material.transparent !== through) {
+        material.transparent = through
+        material.depthTest = !through
+        material.opacity = through ? 0.75 : 1
+        material.needsUpdate = true
+        mesh.renderOrder = through ? 10 : 0
+      }
       if (glow > 0) material.emissive.copy(active)
       const gap = Math.abs(material.color.r - color.r) + Math.abs(material.color.g - color.g) + Math.abs(material.emissiveIntensity - glow)
       if (gap > 0.004) {
@@ -154,4 +175,5 @@ export function BodyModel() {
   )
 }
 
+const activeColor = (id: string) => (muscleById.get(id)?.type === 'tendon' ? COLORS.tendon : COLORS.primary)
 const tmp = new Color()
