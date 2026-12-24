@@ -1,28 +1,14 @@
 import { create } from 'zustand'
 import { DIFFICULTIES, EQUIPMENT_IDS, exerciseById, muscleById, sideOf, topTarget, type Difficulty, type EquipmentId } from '../data'
+import { load, save } from '../lib/storage'
 
-export type CameraView = 'front' | 'back' | 'left' | 'right' | 'reset'
+/** `front` is square on. `full` is the opening view, turned a little. */
+export type CameraView = 'full' | 'front' | 'back' | 'upper' | 'lower' | 'arms'
+export type Tab = 'exercises' | 'workout'
 export type Layer = 'surface' | 'deep'
 
 const EQUIPMENT_KEY = 'muscle-atlas-equipment'
 const LEVEL_KEY = 'muscle-atlas-level'
-
-function load(key: string): unknown {
-  try {
-    return JSON.parse(localStorage.getItem(key) ?? 'null')
-  } catch {
-    // Storage can be blocked. The defaults still work.
-    return null
-  }
-}
-
-function save(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value))
-  } catch {
-    // Not remembering the choice is fine.
-  }
-}
 
 function loadEquipment(): Set<EquipmentId> {
   const saved = load(EQUIPMENT_KEY)
@@ -31,11 +17,12 @@ function loadEquipment(): Set<EquipmentId> {
 
 const loadLevel = (): Difficulty => DIFFICULTIES.find((d) => d === load(LEVEL_KEY)) ?? 'Beginner'
 
-/** Links like #glutes open a muscle, and links like #ex-kettlebell-swing open an exercise. */
-function fromHash(): { selectedId: string | null; exerciseId: string | null } {
+/** Links like #glutes open a muscle, links like #ex-kettlebell-swing open an exercise, and #workout opens the planner. */
+function fromHash(): { tab: Tab; selectedId: string | null; exerciseId: string | null } {
   const id = location.hash.slice(1).replaceAll('-', '_')
   const exercise = id.replace(/^ex_/, '')
   return {
+    tab: id === 'workout' ? 'workout' : 'exercises',
     selectedId: muscleById.has(id) ? id : null,
     exerciseId: id !== exercise && exerciseById.has(exercise) ? exercise : null,
   }
@@ -53,6 +40,7 @@ interface LayerInfo {
 }
 
 interface AppState {
+  tab: Tab
   selectedId: string | null
   /** An open exercise lights everything it works. `selectedId` keeps the muscle to go back to. */
   exerciseId: string | null
@@ -72,6 +60,7 @@ interface AppState {
   /** `fromList` also turns the body and switches layer so the muscle can be seen. */
   select: (id: string | null, fromList?: boolean) => void
   openExercise: (id: string | null) => void
+  setTab: (tab: Tab) => void
   setSolo: (id: string | null) => void
   setQuery: (query: string) => void
   setGearFilter: (id: EquipmentId | null) => void
@@ -116,19 +105,30 @@ export const useStore = create<AppState>((set) => ({
   layer: 'surface',
   showTendons: true,
   panelOpen: true,
-  camera: { view: 'front', request: 0 },
+  camera: { view: 'full', request: 0 },
   layerInfo: { deepOnly: new Set(), surfaceOnly: new Set() },
   modelReady: false,
 
   select: (id, fromList = false) => {
     setHash({ selectedId: id, exerciseId: null })
-    set((s) => ({ selectedId: id, exerciseId: null, soloId: null, ...(id ? { panelOpen: true, query: '', gearFilter: null } : {}), ...(id && fromList ? reveal(id, s) : {}) }))
+    set((s) => ({ tab: 'exercises', selectedId: id, exerciseId: null, soloId: null, ...(id ? { panelOpen: true, query: '', gearFilter: null } : {}), ...(id && fromList ? reveal(id, s) : {}) }))
   },
   openExercise: (id) =>
     set((s) => {
       setHash({ selectedId: s.selectedId, exerciseId: id })
       const back = s.selectedId ? reveal(s.selectedId, s) : {}
-      return { exerciseId: id, soloId: null, panelOpen: true, ...(id ? revealExercise(id, s) : back) }
+      return { tab: 'exercises', exerciseId: id, soloId: null, panelOpen: true, ...(id ? revealExercise(id, s) : back) }
+    }),
+  // Each tab keeps its place, and the body turns back to a view that suits it.
+  setTab: (tab) =>
+    set((s) => {
+      if (tab === s.tab) return s
+      if (tab === 'workout') {
+        history.replaceState(null, '', '#workout')
+        return { tab, hovered: null, layer: 'surface', showTendons: true, camera: { view: 'full', request: s.camera.request + 1 } }
+      }
+      setHash(s)
+      return { tab, hovered: null, ...(s.exerciseId ? revealExercise(s.exerciseId, s) : s.selectedId ? reveal(s.selectedId, s) : {}) }
     }),
   setSolo: (soloId) =>
     set((s) => ({ soloId, ...(soloId ? { camera: { view: sideOf(soloId), request: s.camera.request + 1 } } : {}) })),
@@ -164,9 +164,10 @@ export const useStore = create<AppState>((set) => ({
 }))
 
 window.addEventListener('hashchange', () => {
-  const { selectedId, exerciseId } = fromHash()
+  const { tab, selectedId, exerciseId } = fromHash()
   const s = useStore.getState()
-  if (exerciseId) {
-    if (exerciseId !== s.exerciseId) s.openExercise(exerciseId)
-  } else if (selectedId !== s.selectedId || s.exerciseId) s.select(selectedId, true)
+  if (tab === 'workout') s.setTab(tab)
+  else if (exerciseId) {
+    if (exerciseId !== s.exerciseId || s.tab === 'workout') s.openExercise(exerciseId)
+  } else if (selectedId !== s.selectedId || s.exerciseId || s.tab === 'workout') s.select(selectedId, true)
 })

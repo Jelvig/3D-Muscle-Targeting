@@ -8,6 +8,9 @@ import { exerciseById, muscleById, sideOf } from '../data'
 import { highlightsFor } from '../demos/highlights'
 import { COLORS } from '../lib/colors'
 import { useStore } from '../state/store'
+import { LEVEL_COLORS } from '../workout/heat'
+import { useWorkout } from '../workout/store'
+import { useLoadColors } from '../workout/useLoads'
 
 interface PartInfo {
   id: string
@@ -34,6 +37,7 @@ const TENDON_GLOW = 0.3
 const TENDON_REACH = 0.012
 const TOUCH_REACH = 0.022
 const ACTIVE_TENDON = new Color(COLORS.tendonPicked)
+const IDLE = new Color(LEVEL_COLORS.None)
 const BLACK = new Color('#000000')
 
 useGLTF.preload(MODEL_URL)
@@ -112,13 +116,17 @@ export function BodyModel() {
   }, [entries, layer, showTendons, invalidate])
 
   /** Colours to light, or null when nothing is chosen. */
+  const loadColors = useLoadColors()
+  const planning = useStore((s) => s.tab === 'workout')
+  const focusId = useWorkout((s) => s.focusId)
   const lit = useMemo(() => {
+    if (planning) return new Map(loadColors.map(([id, c]) => [id, new Color(c)]))
     const exercise = exerciseId && exerciseById.get(exerciseId)
     const colors = exercise ? highlightsFor(exercise, soloId) : selectedId ? { [selectedId]: activeColor(selectedId) } : null
     return colors && new Map(Object.entries(colors).map(([id, c]) => [id, new Color(c)]))
-  }, [exerciseId, soloId, selectedId])
+  }, [planning, loadColors, exerciseId, soloId, selectedId])
 
-  useEffect(() => invalidate(), [lit, hoveredId, invalidate])
+  useEffect(() => invalidate(), [lit, hoveredId, focusId, invalidate])
 
   // Ease colours toward their target, and only keep rendering while something is changing.
   useFrame(({ camera }, dt) => {
@@ -126,14 +134,20 @@ export function BodyModel() {
     let moving = false
     for (const { mesh, material, info, base, isTendon } of entries) {
       const chosen = lit?.get(info.id)
-      const isHovered = info.id === hoveredId
-      const active = chosen ?? (isTendon ? ACTIVE_TENDON : ACTIVE)
-      const color = chosen || isHovered ? active : lit && info.id !== 'context' ? tmp.copy(base).lerp(QUIET, exerciseId ? 0.8 : isTendon ? 0.3 : 0.45) : base
-      const glow = chosen ? 0.42 : isHovered ? 0.24 : isTendon && !lit ? TENDON_GLOW : 0
+      const isHovered = info.id === hoveredId || (planning && info.id === focusId)
+      const active = chosen ?? (planning ? IDLE : isTendon ? ACTIVE_TENDON : ACTIVE)
+      const color = planning && !chosen && info.id !== 'context' ? IDLE : chosen || isHovered ? active : lit && info.id !== 'context' ? tmp.copy(base).lerp(QUIET, exerciseId ? 0.8 : isTendon ? 0.3 : 0.45) : base
+      const glow = planning ? (isHovered ? 0.55 : chosen ? 0.16 : 0) : chosen ? 0.42 : isHovered ? 0.24 : isTendon && !lit ? TENDON_GLOW : 0
       // An exercise can work a muscle that lies under others. Draw it through them, from its own side.
       // Buried tendons always show through, or nobody would know they are there. Not through the whole chest, though.
       const buried = layer === 'surface' && deepOnly.has(info.id)
-      const through = buried && (isTendon ? (!exerciseId || !!chosen) && !isFarSide(info.side, camera.position) : !!exerciseId && !!chosen && camera.position.z < 0 === (sideOf(info.id) === 'back'))
+      const through = buried && (isTendon ? (planning || exerciseId ? !!chosen : true) && !isFarSide(info.side, camera.position) : (planning || !!exerciseId) && !!chosen && camera.position.z < 0 === (sideOf(info.id) === 'back'))
+      // Load colours have to match the legend, so they skip the film-like toning too.
+      const toned = !isTendon && !planning
+      if (material.toneMapped !== toned) {
+        material.toneMapped = toned
+        material.needsUpdate = true
+      }
       if (material.transparent !== through) {
         material.transparent = through
         material.depthTest = !through
@@ -142,7 +156,7 @@ export function BodyModel() {
         mesh.renderOrder = through ? 10 : 0
       }
       if (glow > 0) material.emissive.copy(chosen || isHovered ? active : base)
-      const gap = Math.abs(material.color.r - color.r) + Math.abs(material.color.g - color.g) + Math.abs(material.emissiveIntensity - glow)
+      const gap = Math.abs(material.color.r - color.r) + Math.abs(material.color.g - color.g) + Math.abs(material.color.b - color.b) + Math.abs(material.emissiveIntensity - glow)
       if (gap > 0.004) {
         material.color.lerp(color, k)
         material.emissiveIntensity += (glow - material.emissiveIntensity) * k
@@ -192,7 +206,9 @@ export function BodyModel() {
         // Ignore the release at the end of a drag.
         if (e.delta > 6) return
         const info = infoAt(e)
-        if (info) useStore.getState().select(info.id)
+        if (!info) return
+        if (planning) useWorkout.getState().focus(info.id)
+        else useStore.getState().select(info.id)
       }}
     />
   )

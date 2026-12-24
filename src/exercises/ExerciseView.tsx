@@ -1,5 +1,6 @@
 import { muscleById, type Exercise } from '../data'
 import { useStore } from '../state/store'
+import { useWorkout } from '../workout/store'
 import { ExerciseDetails } from './ExerciseDetails'
 import { Finding } from './Finding'
 import { gearText, showingGear } from './gear'
@@ -9,6 +10,9 @@ export function ExerciseView({ exercise }: { exercise: Exercise }) {
   const { selectedId, query, gearFilter, equipment, soloId, openExercise, setSolo, select } = useStore()
   const cameFrom = selectedId ? muscleById.get(selectedId)!.commonName : query.trim() || gearFilter ? 'Results' : 'All muscles'
   const solo = soloId && soloId !== selectedId ? muscleById.get(soloId) : undefined
+  const { days, dayId, toggleExercise } = useWorkout()
+  const day = days.find((d) => d.id === dayId)!
+  const planned = day.items.some((i) => i.exerciseId === exercise.id)
   const studied = exercise.targets.filter((t) => t.evidence)
 
   return (
@@ -20,6 +24,10 @@ export function ExerciseView({ exercise }: { exercise: Exercise }) {
       <p className="mt-1.5 mb-4 text-sm text-muted">{exercise.difficulty} · {gearText(exercise)}{exercise.compound && ' · Compound'}</p>
 
       <ExerciseDetails exercise={exercise} gear={showingGear(exercise, equipment, gearFilter)} soloId={soloId} onSolo={setSolo} />
+
+      <button aria-pressed={planned} className={`mt-4 min-h-11 w-full rounded-lg px-4 text-[15px] font-medium ${planned ? 'bg-raised text-muted hover:text-ink' : 'bg-ink text-ground hover:bg-ink/90'}`} onClick={() => toggleExercise(exercise.id)}>
+        {planned ? `In your workout, ${day.name.trim() || 'untitled day'}. Remove it` : `Add to workout, ${day.name.trim() || 'untitled day'}`}
+      </button>
 
       {solo && (
         <button className="mt-4 min-h-11 w-full rounded-lg bg-raised px-4 text-[15px] font-medium hover:bg-line" onClick={() => select(solo.id, true)}>

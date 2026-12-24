@@ -51,6 +51,10 @@ export interface Exercise {
   targets: Target[]
   /** Works two or more joints under load, such as a squat, row or clean. */
   compound?: boolean
+  /** Worked one side at a time, so a set takes both sides. */
+  perSide?: boolean
+  /** Held or carried for a time, and planned in seconds. */
+  timed?: boolean
   instructions: string[]
   breathing: string
   mistakes: string[]

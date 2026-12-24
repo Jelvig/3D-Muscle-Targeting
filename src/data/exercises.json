@@ -624,7 +624,8 @@
     "mistakes": [
       "Swinging your torso.",
       "Cutting the lowering half short."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "barbell_curl",
@@ -852,7 +853,8 @@
       "Pushing so lightly that your arms do no work.",
       "Rounding your back."
     ],
-    "setup": "Needs a towel."
+    "setup": "Needs a towel.",
+    "perSide": true
   },
   {
     "id": "wrist_curl",
@@ -939,7 +941,8 @@
     "mistakes": [
       "Leaning forward or to one side.",
       "Shrugging your shoulders up."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "dead_hang",
@@ -978,7 +981,8 @@
     "mistakes": [
       "Dropping off the bar suddenly.",
       "Hanging through shoulder pain."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "fingertip_push_up",
@@ -1743,7 +1747,8 @@
     "mistakes": [
       "Using too much weight. Start with 1 to 3 kg.",
       "Letting your elbow lift off your ribs."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "band_external_rotation",
@@ -1783,7 +1788,8 @@
       "Letting your elbow leave your side.",
       "Twisting your torso to get further."
     ],
-    "setup": "Needs a door anchor or post."
+    "setup": "Needs a door anchor or post.",
+    "perSide": true
   },
   {
     "id": "full_can_raise",
@@ -1877,7 +1883,8 @@
       "Starting too heavy. Use about half your normal press weight.",
       "Letting your wrist bend back."
     ],
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "scapular_push_up",
@@ -2149,7 +2156,8 @@
       "Shrugging instead of pulling back."
     ],
     "setup": "Needs a bench or chair for support.",
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "inverted_row",
@@ -2600,7 +2608,8 @@
     "mistakes": [
       "Letting your hips sag or pike up.",
       "Holding your breath."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "side_plank",
@@ -2649,7 +2658,8 @@
     "mistakes": [
       "Rolling forward or back.",
       "Letting your shoulder sink."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "barbell_rollout",
@@ -2770,7 +2780,8 @@
       "Letting your hips or shoulders turn.",
       "Standing so close that there is no tension."
     ],
-    "setup": "Needs a door anchor or post."
+    "setup": "Needs a door anchor or post.",
+    "perSide": true
   },
   {
     "id": "superman",
@@ -3039,7 +3050,8 @@
       "Opening your hip to the side.",
       "Rounding your back."
     ],
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "kettlebell_swing",
@@ -3306,7 +3318,8 @@
     "mistakes": [
       "Letting one hip drop.",
       "Arching your lower back."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "step_up",
@@ -3376,7 +3389,8 @@
       "Letting your knee cave in."
     ],
     "setup": "Needs a sturdy box or bench.",
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "bulgarian_split_squat",
@@ -3442,7 +3456,8 @@
       "Pushing off your back foot."
     ],
     "setup": "Needs a bench or chair.",
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "reverse_lunge",
@@ -3514,7 +3529,8 @@
       "Banging your back knee on the floor.",
       "Letting your front knee cave in."
     ],
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "back_squat",
@@ -3787,7 +3803,8 @@
       "Resting your hands on your thighs.",
       "Letting your knees go past your toes."
     ],
-    "setup": "Needs a wall."
+    "setup": "Needs a wall.",
+    "timed": true
   },
   {
     "id": "spanish_squat",
@@ -3882,7 +3899,8 @@
       "Starting here. Build up with two-leg squats first."
     ],
     "setup": "Needs a slanted board or firm wedge.",
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "sumo_squat",
@@ -3986,7 +4004,8 @@
       "Letting your hips sag.",
       "Starting with the long version. Begin at your knee."
     ],
-    "setup": "Needs a bench or chair."
+    "setup": "Needs a bench or chair.",
+    "perSide": true
   },
   {
     "id": "band_adduction",
@@ -4021,7 +4040,8 @@
       "Leaning to the side.",
       "Swinging your leg."
     ],
-    "setup": "Needs a low anchor."
+    "setup": "Needs a low anchor.",
+    "perSide": true
   },
   {
     "id": "lateral_lunge",
@@ -4077,7 +4097,8 @@
       "Lifting the heel of your bent leg.",
       "Rounding your back."
     ],
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "lying_leg_raise",
@@ -4162,7 +4183,8 @@
     "mistakes": [
       "Leaning back.",
       "Swinging your leg up."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "mountain_climber",
@@ -4211,7 +4233,8 @@
     "mistakes": [
       "Bouncing your hips up and down.",
       "Letting your shoulders drift behind your hands."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "heel_drop",
@@ -4256,7 +4279,8 @@
       "Dropping quickly.",
       "Bouncing at the bottom."
     ],
-    "setup": "Needs a step."
+    "setup": "Needs a step.",
+    "perSide": true
   },
   {
     "id": "standing_calf_raise",
@@ -4380,7 +4404,8 @@
     "mistakes": [
       "Letting the band slip off your foot.",
       "Moving only your toes and not your ankle."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "single_leg_hop",
@@ -4428,7 +4453,8 @@
     "mistakes": [
       "Starting here. Get strong with slow heel raises first.",
       "Landing hard on your heel."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "tibialis_raise",
@@ -4488,7 +4514,8 @@
       "Turning your foot inward.",
       "Letting the band snap your foot forward."
     ],
-    "setup": "Needs a low anchor."
+    "setup": "Needs a low anchor.",
+    "perSide": true
   },
   {
     "id": "kettlebell_toe_raise",
@@ -4521,7 +4548,8 @@
       "Swinging your leg.",
       "Starting too heavy. The weight can slip off."
     ],
-    "setup": "Needs a high seat. Wear shoes."
+    "setup": "Needs a high seat. Wear shoes.",
+    "perSide": true
   },
   {
     "id": "heel_walk",
@@ -4550,7 +4578,8 @@
     "mistakes": [
       "Letting your toes drop as you tire.",
       "Leaning back."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "cable_lat_pulldown",
@@ -4897,7 +4926,8 @@
       "Letting the weight yank your shoulder forward."
     ],
     "setup": "Needs a cable machine.",
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "cable_shrug",
@@ -5073,7 +5103,8 @@
       "Leaning away to swing the weight.",
       "Raising your hand higher than your elbow."
     ],
-    "setup": "Needs a cable machine."
+    "setup": "Needs a cable machine.",
+    "perSide": true
   },
   {
     "id": "cable_front_raise",
@@ -5199,7 +5230,8 @@
       "Using too much weight. Start with the lightest plate.",
       "Letting your elbow leave your side."
     ],
-    "setup": "Needs a cable machine."
+    "setup": "Needs a cable machine.",
+    "perSide": true
   },
   {
     "id": "cable_crossover",
@@ -5414,7 +5446,8 @@
       "Letting your elbow swing forward.",
       "Going so heavy that your shoulder rolls forward."
     ],
-    "setup": "Needs a cable machine."
+    "setup": "Needs a cable machine.",
+    "perSide": true
   },
   {
     "id": "cable_rope_hammer_curl",
@@ -5672,7 +5705,8 @@
       "Pulling with your arms only.",
       "Rounding your lower back."
     ],
-    "setup": "Needs a cable machine."
+    "setup": "Needs a cable machine.",
+    "perSide": true
   },
   {
     "id": "cable_pallof_press",
@@ -5707,7 +5741,8 @@
       "Letting your hips or shoulders turn.",
       "Standing too close to the machine."
     ],
-    "setup": "Needs a cable machine."
+    "setup": "Needs a cable machine.",
+    "perSide": true
   },
   {
     "id": "cable_pull_through",
@@ -5787,7 +5822,8 @@
       "Arching your lower back.",
       "Swinging your leg."
     ],
-    "setup": "Needs a cable machine with an ankle strap."
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
   },
   {
     "id": "cable_hip_abduction",
@@ -5817,7 +5853,8 @@
       "Leaning to the side.",
       "Turning your toes up."
     ],
-    "setup": "Needs a cable machine with an ankle strap."
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
   },
   {
     "id": "cable_hip_adduction",
@@ -5847,7 +5884,8 @@
       "Leaning to the side.",
       "Swinging your leg."
     ],
-    "setup": "Needs a cable machine with an ankle strap."
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
   },
   {
     "id": "cable_knee_drive",
@@ -5887,7 +5925,8 @@
       "Leaning back.",
       "Swinging your leg up."
     ],
-    "setup": "Needs a cable machine with an ankle strap."
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
   },
   {
     "id": "cable_leg_curl",
@@ -5922,7 +5961,8 @@
       "Letting your thigh swing forward.",
       "Arching your back."
     ],
-    "setup": "Needs a cable machine with an ankle strap."
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
   },
   {
     "id": "cable_squat",
@@ -6075,7 +6115,8 @@
       "Losing balance by moving too fast."
     ],
     "setup": "Needs a cable machine.",
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "cable_calf_raise",
@@ -6140,7 +6181,8 @@
       "Turning your foot inward.",
       "Letting the weight snap your foot forward."
     ],
-    "setup": "Needs a cable machine with a strap."
+    "setup": "Needs a cable machine with a strap.",
+    "perSide": true
   },
   {
     "id": "one_arm_push_up",
@@ -6190,7 +6232,8 @@
       "Rotating your hips to get up.",
       "Starting on the floor. Practise with your hand on a bench first."
     ],
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "weighted_dip",
@@ -6511,7 +6554,8 @@
     "mistakes": [
       "Bending your elbows.",
       "Letting your shoulders rise to your ears."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "dragon_flag",
@@ -6613,7 +6657,8 @@
     "mistakes": [
       "Bending the arm that holds the weight.",
       "Rounding your back instead of hinging."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "pistol_squat",
@@ -6677,7 +6722,8 @@
       "Letting your knee cave in.",
       "Lifting your heel. Hold a door frame while you learn."
     ],
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "overhead_squat",
@@ -7550,7 +7596,8 @@
       "Swinging it far out in front."
     ],
     "setup": "Learn the kettlebell swing first.",
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "kettlebell_clean_and_press",
@@ -7631,7 +7678,8 @@
       "Rushing the press before the bell is still.",
       "Bending your wrist back."
     ],
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "kettlebell_snatch",
@@ -7709,7 +7757,8 @@
       "Losing a flat back on the way down."
     ],
     "setup": "Be confident with one-arm swings and cleans first.",
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "dumbbell_snatch",
@@ -7791,7 +7840,8 @@
       "Rounding your back to reach the floor.",
       "Pressing it slowly overhead."
     ],
-    "compound": true
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "dumbbell_hang_clean",
