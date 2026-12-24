@@ -4,13 +4,17 @@ export const EQUIPMENT_IDS = [
   'kettlebells',
   'barbells',
   'resistance_bands',
+  'cables',
   'pull_up_bar',
   'dip_bar',
 ] as const
 
 export type EquipmentId = (typeof EQUIPMENT_IDS)[number]
 
-export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
+/** Easiest first. */
+export const DIFFICULTIES = ['Beginner', 'Intermediate', 'Expert'] as const
+
+export type Difficulty = (typeof DIFFICULTIES)[number]
 
 export interface Muscle {
   id: string
@@ -45,6 +49,12 @@ export interface Exercise {
   /** Key into the demo motion library. */
   demo: string
   targets: Target[]
+  /** Works two or more joints under load, such as a squat, row or clean. */
+  compound?: boolean
+  /** Worked one side at a time, so a set takes both sides. */
+  perSide?: boolean
+  /** Held or carried for a time, and planned in seconds. */
+  timed?: boolean
   instructions: string[]
   breathing: string
   mistakes: string[]
