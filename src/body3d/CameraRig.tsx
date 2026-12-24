@@ -20,6 +20,7 @@ const DIRECTIONS: Record<CameraView, [number, number]> = {
 export function CameraRig() {
   const controls = useRef<CameraControls>(null)
   const size = useThree((s) => s.size)
+  const invalidate = useThree((s) => s.invalidate)
   const camera = useStore((s) => s.camera)
   const first = useRef(true)
   const fov = 30
@@ -37,7 +38,9 @@ export function CameraRig() {
     const calm = first.current || matchMedia('(prefers-reduced-motion: reduce)').matches
     first.current = false
     void c.normalizeRotations().setLookAt(x * distance, CENTER[1] + 0.12, z * distance, ...CENTER, !calm)
-  }, [camera, size.width, size.height])
+    // A jump without a transition does not ask for a new frame by itself.
+    invalidate()
+  }, [camera, size.width, size.height, invalidate])
 
   return <CameraControls ref={controls} minDistance={0.5} maxDistance={7} smoothTime={0.28} draggingSmoothTime={0.08} makeDefault />
 }

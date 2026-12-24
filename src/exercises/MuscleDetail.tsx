@@ -32,7 +32,7 @@ export function MuscleDetail({ muscle }: { muscle: Muscle }) {
       <button className="-ml-2 min-h-9 rounded-md px-2 text-sm font-medium text-muted hover:text-ink" onClick={() => select(null)}>
         ← All muscles
       </button>
-      <h2 className={`wide mt-1 text-4xl leading-none font-bold ${isTendon ? 'text-tendon' : 'text-work'}`}>{muscle.commonName}</h2>
+      <h2 className={`wide mt-1 text-4xl leading-none font-bold ${isTendon ? 'text-tendon-picked' : 'text-work'}`}>{muscle.commonName}</h2>
       <p className="mt-2 text-sm text-muted italic">{muscle.anatomicalName}</p>
       <p className="mt-2 text-[15px] leading-normal">{muscle.description}</p>
 

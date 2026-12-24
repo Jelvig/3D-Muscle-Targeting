@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { Color, DoubleSide, Mesh, MeshStandardMaterial, type Object3D } from 'three'
+import { Color, DoubleSide, Mesh, MeshStandardMaterial, Vector3, type Object3D } from 'three'
 import { acceleratedRaycast, MeshBVH } from 'three-mesh-bvh'
 import modelMap from '../../public/model/model-map.json'
 import { exerciseById, muscleById, sideOf } from '../data'
@@ -23,12 +23,17 @@ const ALWAYS_VISIBLE = new Set(['context__head', 'context__hands', 'context__fee
 
 const MUSCLE = new Color('#a34d43')
 const MUSCLE_ALT = new Color('#8f443d')
-const TENDON = new Color('#d8d0bd')
 const CONTEXT = new Color('#6d6a68')
 const BONE = new Color('#b9b2a3')
 const QUIET = new Color('#4d4846')
 const ACTIVE = new Color(COLORS.primary)
-const ACTIVE_TENDON = new Color(COLORS.tendon)
+/** Tendons always stand out from the muscles, so people can see where to click. */
+const TENDON = new Color(COLORS.tendon)
+const TENDON_GLOW = 0.3
+/** Tendons are thin, so a pointer this close to one (in metres) counts as on it. Fingers get more room. */
+const TENDON_REACH = 0.012
+const TOUCH_REACH = 0.022
+const ACTIVE_TENDON = new Color(COLORS.tendonPicked)
 const BLACK = new Color('#000000')
 
 useGLTF.preload(MODEL_URL)
@@ -61,8 +66,8 @@ function prepare(scene: Object3D): Entry[] {
     const base =
       info.id === 'context'
         ? o.name === 'context__skeleton' ? BONE : CONTEXT
-        : isTendon ? TENDON : MUSCLE.clone().lerp(MUSCLE_ALT, shade)
-    const material = new MeshStandardMaterial({ color: base, roughness: 0.62, metalness: 0, side: DoubleSide })
+        : isTendon ? TENDON.clone() : MUSCLE.clone().lerp(MUSCLE_ALT, shade)
+    const material = new MeshStandardMaterial({ color: base, roughness: 0.62, metalness: 0, side: DoubleSide, toneMapped: !isTendon })
     o.material = material
     o.geometry.boundsTree = new MeshBVH(o.geometry)
     list.push({ mesh: o, info, material, base, isTendon })
@@ -123,10 +128,12 @@ export function BodyModel() {
       const chosen = lit?.get(info.id)
       const isHovered = info.id === hoveredId
       const active = chosen ?? (isTendon ? ACTIVE_TENDON : ACTIVE)
-      const color = chosen || isHovered ? active : lit && info.id !== 'context' ? tmp.copy(base).lerp(QUIET, exerciseId ? 0.8 : 0.45) : base
-      const glow = chosen ? 0.42 : isHovered ? 0.24 : 0
+      const color = chosen || isHovered ? active : lit && info.id !== 'context' ? tmp.copy(base).lerp(QUIET, exerciseId ? 0.8 : isTendon ? 0.3 : 0.45) : base
+      const glow = chosen ? 0.42 : isHovered ? 0.24 : isTendon && !lit ? TENDON_GLOW : 0
       // An exercise can work a muscle that lies under others. Draw it through them, from its own side.
-      const through = !!exerciseId && !!chosen && layer === 'surface' && deepOnly.has(info.id) && camera.position.z < 0 === (sideOf(info.id) === 'back')
+      // Buried tendons always show through, or nobody would know they are there. Not through the whole chest, though.
+      const buried = layer === 'surface' && deepOnly.has(info.id)
+      const through = buried && (isTendon ? (!exerciseId || !!chosen) && !isFarSide(info.side, camera.position) : !!exerciseId && !!chosen && camera.position.z < 0 === (sideOf(info.id) === 'back'))
       if (material.transparent !== through) {
         material.transparent = through
         material.depthTest = !through
@@ -134,7 +141,7 @@ export function BodyModel() {
         material.needsUpdate = true
         mesh.renderOrder = through ? 10 : 0
       }
-      if (glow > 0) material.emissive.copy(active)
+      if (glow > 0) material.emissive.copy(chosen || isHovered ? active : base)
       const gap = Math.abs(material.color.r - color.r) + Math.abs(material.color.g - color.g) + Math.abs(material.emissiveIntensity - glow)
       if (gap > 0.004) {
         material.color.lerp(color, k)
@@ -149,8 +156,24 @@ export function BodyModel() {
     if (moving) invalidate()
   })
 
+  /** The tendon under or right beside the pointer, counting those that show through a muscle. */
+  const tendonNear = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
+    const shown = entries.filter((t) => t.isTendon && t.mesh.visible)
+    const pierced = shown.find((t) => t.material.transparent && e.intersections.some((i) => i.object === t.mesh))
+    if (pierced) return pierced.info
+    let best: PartInfo | undefined
+    let reach = (e.nativeEvent as PointerEvent).pointerType === 'touch' ? TOUCH_REACH : TENDON_REACH
+    for (const { mesh, info } of shown) {
+      const hit = mesh.geometry.boundsTree!.closestPointToPoint(mesh.worldToLocal(near.copy(e.point)), found)
+      if (!hit) continue
+      const gap = mesh.localToWorld(hit.point).distanceTo(e.point)
+      if (gap < reach) [best, reach] = [info, gap]
+    }
+    return best
+  }
+
   const infoAt = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
-    const info = parts[e.object.name]
+    const info = tendonNear(e) ?? parts[e.object.name]
     return info && info.id !== 'context' ? info : null
   }
 
@@ -175,5 +198,9 @@ export function BodyModel() {
   )
 }
 
-const activeColor = (id: string) => (muscleById.get(id)?.type === 'tendon' ? COLORS.tendon : COLORS.primary)
+const activeColor = (id: string) => (muscleById.get(id)?.type === 'tendon' ? COLORS.tendonPicked : COLORS.primary)
+/** Seen from the side, the far shoulder is behind the body. The body's own left is +x. */
+const isFarSide = (side: string, camera: Vector3) => (side === 'left' ? camera.x : -camera.x) < -0.6 * Math.hypot(camera.x, camera.z)
 const tmp = new Color()
+const near = new Vector3()
+const found = { point: new Vector3(), distance: 0, faceIndex: 0 }

@@ -11,9 +11,13 @@ export const targetsFor = (e: Exercise, role: Role) => e.targets.filter((t) => r
 /** Colour for each muscle and tendon, keyed by id. Anything missing stays grey. */
 export type Highlights = Record<string, string>
 
-/** Everything an exercise works. `soloId` lights one muscle alone. */
-export function highlightsFor(exercise: Exercise, soloId?: string | null): Highlights {
+/** Everything an exercise works. `soloId` lights one muscle alone. A picked tendon turns yellow. */
+export function highlightsFor(exercise: Exercise, soloId?: string | null, pickedId = soloId): Highlights {
   const out: Highlights = {}
-  for (const t of exercise.targets) if (!soloId || t.muscleId === soloId) out[t.muscleId] = COLORS[roleOf(t)]
+  for (const t of exercise.targets) {
+    if (soloId && t.muscleId !== soloId) continue
+    const role = roleOf(t)
+    out[t.muscleId] = role === 'tendon' && t.muscleId === pickedId ? COLORS.tendonPicked : COLORS[role]
+  }
   return out
 }

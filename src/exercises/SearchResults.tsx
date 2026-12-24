@@ -55,7 +55,7 @@ export function SearchResults() {
             {muscles.map((m) => (
               <button
                 key={m.id}
-                className={`min-h-10 rounded-lg bg-surface px-3 text-[15px] font-medium hover:text-ground ${m.type === 'tendon' ? 'hover:bg-tendon' : 'hover:bg-work'}`}
+                className={`min-h-10 rounded-lg bg-surface px-3 text-[15px] font-medium hover:text-ground ${m.type === 'tendon' ? 'hover:bg-tendon-picked' : 'hover:bg-work'}`}
                 onClick={() => select(m.id, true)}
               >
                 {m.commonName}

@@ -19,7 +19,7 @@ export function ExerciseCard({ pick, rank, open, onToggle }: Props) {
   const { exercise, target, gear } = pick
   const openExercise = useStore((s) => s.openExercise)
   const [soloId, setSolo] = useState<string | null>(null)
-  const highlights = useMemo(() => highlightsFor(exercise), [exercise])
+  const highlights = useMemo(() => highlightsFor(exercise, null, target.muscleId), [exercise, target.muscleId])
   const isTendon = muscleById.get(target.muscleId)?.type === 'tendon'
   const bodyId = `exercise-${exercise.id}`
 
@@ -35,7 +35,7 @@ export function ExerciseCard({ pick, rank, open, onToggle }: Props) {
             </span>
             <span className="mt-2 flex items-center gap-2">
               <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-raised">
-                <span className={`block h-full rounded-full ${isTendon ? 'bg-tendon' : 'bg-work'}`} style={{ width: `${target.score}%` }} />
+                <span className={`block h-full rounded-full ${isTendon ? 'bg-tendon-picked' : 'bg-work'}`} style={{ width: `${target.score}%` }} />
               </span>
               <span className="w-24 shrink-0 text-right text-sm text-muted tabular-nums">
                 {target.score} {target.evidence ? 'studied' : 'estimate'}
