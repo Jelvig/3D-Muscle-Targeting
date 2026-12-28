@@ -2,7 +2,7 @@
 
 Pick a muscle or tendon on a 3D body and get the three best exercises for your level and the equipment you have. Or search for an exercise or a piece of equipment and see everything it works, lit up on the body. Each exercise has a 3D demo you can turn, and form cues.
 
-The Workout tab plans days with exercises, sets and reps, colors the body by where the load goes, and estimates how long each day takes.
+The Workout tab plans days with exercises, sets and reps, colors the body by where the load goes, and estimates how long each day takes. Exercises can be grouped into blocks done back to back, and a day or the whole plan can be saved as a PDF made for a phone screen.
 
 ## Run it
 
@@ -23,7 +23,7 @@ npm run build    # static site in dist/, works from any folder or host
 | `src/equipment` | Equipment filter |
 | `src/exercises` | Side panel: levels, search, exercise view, and the ranking logic (`recommend.ts`) |
 | `src/demos` | 3D demos. Movements are in `motions.ts`, posing in `rig.ts`, `body.ts` and `pose.ts`, gear in `props.ts`, drawing in `stage.ts` |
-| `src/workout` | Workout planner. `plan.ts` holds the load and time estimates, and `heat.ts` the load colors |
+| `src/workout` | Workout planner. `plan.ts` holds the load and time estimates, and `heat.ts` the load colors. `pdf.ts` draws the PDF |
 | `src/data` | Muscles, exercises and study sources as JSON, with their types, and `search.ts` |
 | `public/model` | Body models, mesh-to-muscle map and model credits |
 | `scripts` | `npm run check:contact` lists demos where the body goes through the floor or its gear. `npm run build:demo-body` makes the posable `demo-body.glb` from `body.glb` |
@@ -43,7 +43,7 @@ Each exercise is Beginner, Intermediate or Expert. A muscle's list starts at the
 Both are estimates in `src/workout/plan.ts`, not measurements.
 
 - **Load:** for each muscle, sets × the exercise's score for it. Ten reps, or 30 seconds, count as one full set. More reps add load, but less and less. Muscles that only help count for 70%. The hardest worked muscle sets the top of the scale, unless the plan is very short. The weight you lift is not part of it.
-- **Time:** a 5 minute warm-up, then for each exercise 45 seconds to set up, the reps at the pace of the demo (both sides where it applies) and the rest between sets.
+- **Time:** a 5 minute warm-up, then for each exercise 45 seconds to set up, the reps at the pace of the demo (both sides where it applies) and the rest between sets. In a block, one set of each exercise makes a round, with 10 seconds to change over and the rest only after each round.
 
 Plans are saved in the browser.
 

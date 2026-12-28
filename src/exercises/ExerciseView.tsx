@@ -1,5 +1,6 @@
 import { muscleById, type Exercise } from '../data'
 import { useStore } from '../state/store'
+import { dayName, itemsOf } from '../workout/plan'
 import { useWorkout } from '../workout/store'
 import { ExerciseDetails } from './ExerciseDetails'
 import { Finding } from './Finding'
@@ -12,7 +13,7 @@ export function ExerciseView({ exercise }: { exercise: Exercise }) {
   const solo = soloId && soloId !== selectedId ? muscleById.get(soloId) : undefined
   const { days, dayId, toggleExercise } = useWorkout()
   const day = days.find((d) => d.id === dayId)!
-  const planned = day.items.some((i) => i.exerciseId === exercise.id)
+  const planned = itemsOf(day).some((i) => i.exerciseId === exercise.id)
   const studied = exercise.targets.filter((t) => t.evidence)
 
   return (
@@ -26,7 +27,7 @@ export function ExerciseView({ exercise }: { exercise: Exercise }) {
       <ExerciseDetails exercise={exercise} gear={showingGear(exercise, equipment, gearFilter)} soloId={soloId} onSolo={setSolo} />
 
       <button aria-pressed={planned} className={`mt-4 min-h-11 w-full rounded-lg px-4 text-[15px] font-medium ${planned ? 'bg-raised text-muted hover:text-ink' : 'bg-ink text-ground hover:bg-ink/90'}`} onClick={() => toggleExercise(exercise.id)}>
-        {planned ? `In your workout, ${day.name.trim() || 'untitled day'}. Remove it` : `Add to workout, ${day.name.trim() || 'untitled day'}`}
+        {planned ? `In your workout, ${dayName(day)}. Remove it` : `Add to workout, ${dayName(day)}`}
       </button>
 
       {solo && (

@@ -20,7 +20,7 @@ interface Props {
 }
 
 /** Planar poses are clearest from the body's right, and free poses from the front. */
-function startAngle(demo: string, from: 'front' | 'back', gear: EquipmentId[]) {
+export function startAngle(demo: string, from: 'front' | 'back', gear: EquipmentId[]) {
   if (motions[demo]?.planar) return from === 'front' ? -52 : -128
   // Turn further with cables, so the upright stands beside the body and not in front of it.
   if (gear.includes('cables') && from === 'front') return -40

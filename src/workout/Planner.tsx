@@ -4,7 +4,8 @@ import { Credits } from '../exercises/Credits'
 import { useStore } from '../state/store'
 import { DayPlan } from './DayPlan'
 import { LoadList } from './LoadList'
-import { daySeconds, minutes } from './plan'
+import { ExportButton } from './ExportButton'
+import { dayName, daySeconds, itemsOf, minutes, setsIn } from './plan'
 import { Picker } from './Picker'
 import { useWorkout } from './store'
 
@@ -14,7 +15,7 @@ export function Planner() {
   const modelReady = useStore((s) => s.modelReady)
   const openTab = useRef<HTMLButtonElement>(null)
   const day = days.find((d) => d.id === dayId)!
-  const total = days.reduce((sum, d) => sum + daySeconds(d.items), 0)
+  const total = days.reduce((sum, d) => sum + daySeconds(d), 0)
 
   // Fetch the demo body once the main one is up, so the pictures appear at once.
   useEffect(() => {
@@ -35,8 +36,8 @@ export function Planner() {
             const on = !wholePlan && d.id === dayId
             return (
               <button key={d.id} ref={on ? openTab : undefined} aria-pressed={on} className={chip(on)} onClick={() => openDay(d.id)}>
-                {d.name.trim() || 'Untitled day'}
-                {d.items.length > 0 && <span className={`ml-2 text-sm font-normal ${on ? 'text-ground/70' : 'text-muted'}`}>{minutes(daySeconds(d.items))}</span>}
+                {dayName(d)}
+                {d.blocks.length > 0 && <span className={`ml-2 text-sm font-normal ${on ? 'text-ground/70' : 'text-muted'}`}>{minutes(daySeconds(d))}</span>}
               </button>
             )
           })}
@@ -66,7 +67,10 @@ function WholePlan({ total }: { total: number }) {
   const { days, openDay } = useWorkout()
   return (
     <div className="mt-4">
-      <h2 className="wide text-2xl leading-tight font-bold">All days together</h2>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <h2 className="wide text-2xl leading-tight font-bold">All days together</h2>
+        {total > 0 && <ExportButton days={days} label="Export all days as PDF" />}
+      </div>
       <p className="mt-1.5 text-[15px] leading-normal text-muted">
         {total ? `About ${minutes(total)} of training. The body shows the load from every day added up.` : 'Add exercises to a day and the body shows the load from all of them.'}
       </p>
@@ -75,10 +79,10 @@ function WholePlan({ total }: { total: number }) {
           <li key={d.id}>
             <button className="flex min-h-14 w-full items-center justify-between gap-4 py-2.5 text-left hover:text-ink" onClick={() => openDay(d.id)}>
               <span>
-                <span className="block font-semibold">{d.name.trim() || 'Untitled day'}</span>
-                <span className="text-sm text-muted">{d.items.length === 0 ? 'No exercises yet' : `${d.items.length} ${d.items.length === 1 ? 'exercise' : 'exercises'}, ${d.items.reduce((n, i) => n + i.sets, 0)} sets`}</span>
+                <span className="block font-semibold">{dayName(d)}</span>
+                <span className="text-sm text-muted">{d.blocks.length === 0 ? 'No exercises yet' : `${itemsOf(d).length} ${itemsOf(d).length === 1 ? 'exercise' : 'exercises'}, ${setsIn(d)} sets`}</span>
               </span>
-              {d.items.length > 0 && <span className="shrink-0 text-[15px]">{minutes(daySeconds(d.items))}</span>}
+              {d.blocks.length > 0 && <span className="shrink-0 text-[15px]">{minutes(daySeconds(d))}</span>}
             </button>
           </li>
         ))}

@@ -6,7 +6,7 @@ import { highlightsFor, targetsFor } from '../demos/highlights'
 import { gearText, showingGear } from '../exercises/gear'
 import { useStore } from '../state/store'
 import { CloseIcon } from './FocusCard'
-import type { Day } from './plan'
+import { blockNames, dayName, itemsOf, type Day } from './plan'
 import { useWorkout } from './store'
 
 const PAGE = 24
@@ -28,17 +28,21 @@ const suggested = (() => {
 
 /** Search the exercises and put them in the open day. */
 export function Picker({ day }: { day: Day }) {
-  const { find, setFind, toggleExercise, wholePlan } = useWorkout()
+  const { find, setFind, toggleExercise, wholePlan, intoBlock, setIntoBlock } = useWorkout()
   const [gear, setGear] = useState<EquipmentId | null>(null)
   const [shown, setShown] = useState(PAGE)
   useEffect(() => setShown(PAGE), [find, gear])
 
   const results = useMemo(() => (find.trim() || gear ? search(find, gear).exercises : suggested), [find, gear])
-  const added = new Set(day.items.map((i) => i.exerciseId))
+  const block = intoBlock ? blockNames(day).get(intoBlock) : undefined
+  const added = new Set(itemsOf(day).map((i) => i.exerciseId))
 
   return (
     <section id="add-exercises" aria-label="Add exercises" className="scroll-mt-4">
-      <h2 className="text-lg leading-tight font-semibold">Add to {day.name.trim() || 'this day'}</h2>
+      <div className="flex min-h-9 items-center justify-between gap-3">
+        <h2 className="text-lg leading-tight font-semibold">Add to {block ? `${block} of ${dayName(day)}` : dayName(day)}</h2>
+        {block && <button className="min-h-9 shrink-0 rounded-lg bg-ink px-3 text-sm font-semibold text-ground hover:bg-ink/90" onClick={() => setIntoBlock(null)}>Done</button>}
+      </div>
       <div className="mt-3 flex gap-2">
         <div className="relative min-w-0 flex-1">
           <input
