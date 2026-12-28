@@ -19,9 +19,10 @@ export function EquipmentBar() {
             key={id}
             aria-pressed={on}
             onClick={() => toggle(id)}
-            className={`flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors ${on ? 'bg-ink text-ground' : 'text-muted hover:bg-raised hover:text-ink'}`}
+            className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors ${on ? 'bg-ink text-ground' : 'text-muted hover:bg-raised hover:text-ink'}`}
           >
-            <EquipmentIcon id={id} />
+            {/* Narrower laptops fit one row without icons. */}
+            <EquipmentIcon id={id} className="size-5 xl:max-[1439px]:hidden" />
             {equipmentLabels[id]}
           </button>
         )

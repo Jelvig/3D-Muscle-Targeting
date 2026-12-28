@@ -9,8 +9,10 @@
   --color-line: #393e45;
   --color-ink: #f1efec;
   --color-muted: #a9aeb5;
-  --color-work: #ff5b3a;
-  --color-tendon: #7ee3d6;
+  --color-work: #ff4b2b;
+  --color-help: #ffb03a;
+  --color-tendon: #5fe0d0;
+  --color-tendon-picked: #ffee32;
 }
 
 html,
@@ -50,20 +52,3 @@ button,
 summary {
   cursor: pointer;
 }
-
-/* Exercise demo figure. Strokes use figure units, roughly metres. */
-.demo-skin { fill: #7d848c; stroke: #23272b; stroke-width: 0.008; }
-.demo-far { fill: #535960; stroke: #23272b; stroke-width: 0.008; }
-.demo-torso { stroke: #7d848c; stroke-width: 0.09; stroke-linejoin: round; }
-.demo-muscle { fill: var(--color-work); }
-.demo-tendon { fill: var(--color-tendon); }
-.demo-plate { fill: #d9d4c7; fill-opacity: 0.86; stroke: #23272b; stroke-width: 0.01; }
-.demo-plate-ring { fill: none; stroke: #a39d8e; stroke-width: 0.01; }
-.demo-metal { fill: #f1efec; }
-.demo-handle { fill: none; stroke: #d9d4c7; stroke-width: 0.022; }
-.demo-band { stroke: #f2c14e; stroke-width: 0.022; stroke-linecap: round; }
-.demo-bar { stroke: #f1efec; stroke-width: 0.03; stroke-linecap: round; }
-.demo-post { stroke: #4b5159; stroke-width: 0.035; }
-.demo-pad { stroke: #4b5159; stroke-width: 0.08; stroke-linecap: round; }
-.demo-furniture { fill: #4b5159; }
-.demo-floor { stroke: #4b5159; stroke-width: 0.012; }

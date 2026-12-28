@@ -3,6 +3,7 @@ import { useProgress } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { muscleById } from '../data'
 import { useStore } from '../state/store'
+import { useLoads } from '../workout/useLoads'
 import { BodyModel } from './BodyModel'
 import { CameraRig } from './CameraRig'
 
@@ -58,6 +59,8 @@ function HoverLabel({ box }: { box: React.RefObject<HTMLDivElement | null> }) {
   }, [box])
 
   const muscle = hovered && muscleById.get(hovered.id)
+  const load = useLoads().find((l) => l.id === hovered?.id)
+  const planning = useStore((s) => s.tab === 'workout')
   return (
     <div
       ref={label}
@@ -66,7 +69,7 @@ function HoverLabel({ box }: { box: React.RefObject<HTMLDivElement | null> }) {
       {muscle && (
         <>
           <div className="leading-tight font-semibold">{muscle.commonName}</div>
-          <div className="text-sm leading-snug text-ground/75">{hovered.part}</div>
+          <div className="text-sm leading-snug text-ground/75">{planning && load ? `${load.level === 'None' ? 'No' : load.level} load` : hovered.part}</div>
         </>
       )}
     </div>

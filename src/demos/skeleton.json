@@ -1,0 +1,20 @@
+{
+  "scale": 1.08,
+  "hipCentre": [0, 0.85, -0.015],
+  "waist": [0, 1.04, -0.02],
+  "neck": [0, 1.42, -0.03],
+  "shoulder": [0.17, 1.328, -0.033],
+  "elbow": [0.215, 1.06, -0.038],
+  "wrist": [0.262, 0.825, 0.008],
+  "knuckle": [0.283, 0.752, 0.036],
+  "finger": [0.293, 0.712, 0.049],
+  "hip": [0.085, 0.85, -0.015],
+  "knee": [0.082, 0.405, -0.02],
+  "ankle": [0.082, 0.065, -0.04],
+  "ball": [0.1, 0.012, 0.06],
+  "bones": [
+    "pelvis", "spine", "chest", "head",
+    "shoulderL", "armL", "elbowL", "foreL", "handL", "fingerL", "tipL", "hipL", "thighL", "kneeL", "shankL", "footL", "toesL",
+    "shoulderR", "armR", "elbowR", "foreR", "handR", "fingerR", "tipR", "hipR", "thighR", "kneeR", "shankR", "footR", "toesR"
+  ]
+}

@@ -1,33 +1,36 @@
 import { create } from 'zustand'
-import { EQUIPMENT_IDS, muscleById, type EquipmentId } from '../data'
+import { DIFFICULTIES, EQUIPMENT_IDS, exerciseById, muscleById, sideOf, topTarget, type Difficulty, type EquipmentId } from '../data'
+import { load, save } from '../lib/storage'
 
-export type CameraView = 'front' | 'back' | 'left' | 'right' | 'reset'
+/** `front` is square on. `full` is the opening view, turned a little. */
+export type CameraView = 'full' | 'front' | 'back' | 'upper' | 'lower' | 'arms'
+export type Tab = 'exercises' | 'workout'
 export type Layer = 'surface' | 'deep'
 
 const EQUIPMENT_KEY = 'muscle-atlas-equipment'
+const LEVEL_KEY = 'muscle-atlas-level'
 
 function loadEquipment(): Set<EquipmentId> {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(EQUIPMENT_KEY) ?? 'null')
-    if (Array.isArray(saved)) return new Set(EQUIPMENT_IDS.filter((id) => saved.includes(id)))
-  } catch {
-    // Storage can be blocked. The default still works.
-  }
-  return new Set(['bodyweight'])
+  const saved = load(EQUIPMENT_KEY)
+  return new Set(Array.isArray(saved) ? EQUIPMENT_IDS.filter((id) => saved.includes(id)) : ['bodyweight'])
 }
 
-function saveEquipment(owned: Set<EquipmentId>) {
-  try {
-    localStorage.setItem(EQUIPMENT_KEY, JSON.stringify([...owned]))
-  } catch {
-    // Not remembering the choice is fine.
-  }
-}
+const loadLevel = (): Difficulty => DIFFICULTIES.find((d) => d === load(LEVEL_KEY)) ?? 'Beginner'
 
-/** Links like #glutes open with that muscle selected. */
-function muscleFromHash(): string | null {
+/** Links like #glutes open a muscle, links like #ex-kettlebell-swing open an exercise, and #workout opens the planner. */
+function fromHash(): { tab: Tab; selectedId: string | null; exerciseId: string | null } {
   const id = location.hash.slice(1).replaceAll('-', '_')
-  return muscleById.has(id) ? id : null
+  const exercise = id.replace(/^ex_/, '')
+  return {
+    tab: id === 'workout' ? 'workout' : 'exercises',
+    selectedId: muscleById.has(id) ? id : null,
+    exerciseId: id !== exercise && exerciseById.has(exercise) ? exercise : null,
+  }
+}
+
+function setHash({ selectedId, exerciseId }: { selectedId: string | null; exerciseId: string | null }) {
+  const hash = exerciseId ? `#ex-${exerciseId}` : selectedId ? `#${selectedId}` : ''
+  history.replaceState(null, '', hash.replaceAll('_', '-') || location.pathname + location.search)
 }
 
 /** Muscles with no mesh on the surface, or none underneath. Filled in when the model loads. */
@@ -37,7 +40,15 @@ interface LayerInfo {
 }
 
 interface AppState {
+  tab: Tab
   selectedId: string | null
+  /** An open exercise lights everything it works. `selectedId` keeps the muscle to go back to. */
+  exerciseId: string | null
+  /** One muscle of the open exercise, lit alone. */
+  soloId: string | null
+  query: string
+  gearFilter: EquipmentId | null
+  level: Difficulty
   hovered: { id: string; part: string } | null
   equipment: Set<EquipmentId>
   layer: Layer
@@ -48,6 +59,12 @@ interface AppState {
   modelReady: boolean
   /** `fromList` also turns the body and switches layer so the muscle can be seen. */
   select: (id: string | null, fromList?: boolean) => void
+  openExercise: (id: string | null) => void
+  setTab: (tab: Tab) => void
+  setSolo: (id: string | null) => void
+  setQuery: (query: string) => void
+  setGearFilter: (id: EquipmentId | null) => void
+  setLevel: (level: Difficulty) => void
   hover: (hovered: AppState['hovered']) => void
   toggleEquipment: (id: EquipmentId) => void
   setLayer: (layer: Layer) => void
@@ -57,36 +74,72 @@ interface AppState {
   setLayerInfo: (info: LayerInfo) => void
 }
 
-const BACK = new Set([
-  'posterior_deltoid', 'triceps_brachii', 'trapezius', 'latissimus_dorsi', 'rhomboids', 'rotator_cuff',
-  'rotator_cuff_tendons', 'erector_spinae', 'glutes', 'hamstrings', 'calves', 'achilles_tendon',
-])
-
 function reveal(id: string, s: AppState): Partial<AppState> {
   const layer = s.layerInfo.deepOnly.has(id) ? 'deep' : s.layerInfo.surfaceOnly.has(id) ? 'surface' : s.layer
   return {
     layer,
     showTendons: s.showTendons || muscleById.get(id)?.type === 'tendon',
-    camera: { view: BACK.has(id) ? 'back' : 'front', request: s.camera.request + 1 },
+    camera: { view: sideOf(id), request: s.camera.request + 1 },
   }
 }
 
-const initial = muscleFromHash()
+/** Turn to the side of the exercise's top muscle and show everything it works. */
+function revealExercise(id: string, s: AppState): Partial<AppState> {
+  return {
+    layer: 'surface',
+    showTendons: true,
+    camera: { view: sideOf(topTarget(exerciseById.get(id)!)), request: s.camera.request + 1 },
+  }
+}
+
+const initial = fromHash()
 
 export const useStore = create<AppState>((set) => ({
-  selectedId: initial,
+  ...initial,
+  soloId: null,
+  query: '',
+  gearFilter: null,
+  level: loadLevel(),
   hovered: null,
   equipment: loadEquipment(),
   layer: 'surface',
   showTendons: true,
   panelOpen: true,
-  camera: { view: 'front', request: 0 },
+  camera: { view: 'full', request: 0 },
   layerInfo: { deepOnly: new Set(), surfaceOnly: new Set() },
   modelReady: false,
 
   select: (id, fromList = false) => {
-    history.replaceState(null, '', id ? `#${id.replaceAll('_', '-')}` : location.pathname + location.search)
-    set((s) => ({ selectedId: id, ...(id ? { panelOpen: true } : {}), ...(id && fromList ? reveal(id, s) : {}) }))
+    setHash({ selectedId: id, exerciseId: null })
+    set((s) => ({ tab: 'exercises', selectedId: id, exerciseId: null, soloId: null, ...(id ? { panelOpen: true, query: '', gearFilter: null } : {}), ...(id && fromList ? reveal(id, s) : {}) }))
+  },
+  openExercise: (id) =>
+    set((s) => {
+      setHash({ selectedId: s.selectedId, exerciseId: id })
+      const back = s.selectedId ? reveal(s.selectedId, s) : {}
+      return { tab: 'exercises', exerciseId: id, soloId: null, panelOpen: true, ...(id ? revealExercise(id, s) : back) }
+    }),
+  // Each tab keeps its place, and the body turns back to a view that suits it.
+  setTab: (tab) =>
+    set((s) => {
+      if (tab === s.tab) return s
+      if (tab === 'workout') {
+        history.replaceState(null, '', '#workout')
+        return { tab, hovered: null, layer: 'surface', showTendons: true, camera: { view: 'full', request: s.camera.request + 1 } }
+      }
+      setHash(s)
+      return { tab, hovered: null, ...(s.exerciseId ? revealExercise(s.exerciseId, s) : s.selectedId ? reveal(s.selectedId, s) : {}) }
+    }),
+  setSolo: (soloId) =>
+    set((s) => ({ soloId, ...(soloId ? { camera: { view: sideOf(soloId), request: s.camera.request + 1 } } : {}) })),
+  setQuery: (query) => {
+    setHash({ selectedId: null, exerciseId: null })
+    set({ query, selectedId: null, exerciseId: null, soloId: null })
+  },
+  setGearFilter: (gearFilter) => set({ gearFilter }),
+  setLevel: (level) => {
+    save(LEVEL_KEY, level)
+    set({ level })
   },
   hover: (hovered) =>
     set((s) => (s.hovered?.id === hovered?.id && s.hovered?.part === hovered?.part ? s : { hovered })),
@@ -94,19 +147,27 @@ export const useStore = create<AppState>((set) => ({
     set((s) => {
       const equipment = new Set(s.equipment)
       if (!equipment.delete(id)) equipment.add(id)
-      saveEquipment(equipment)
+      save(EQUIPMENT_KEY, [...equipment])
       return { equipment }
     }),
   setLayer: (layer) => set({ layer }),
   toggleTendons: () => set((s) => ({ showTendons: !s.showTendons })),
   setPanelOpen: (panelOpen) => set({ panelOpen }),
   look: (view) => set((s) => ({ camera: { view, request: s.camera.request + 1 } })),
-  // A muscle opened from a link is revealed once we know which layer it is on.
+  // Whatever a link opened is revealed once we know which layer each muscle is on.
   setLayerInfo: (layerInfo) =>
-    set((s) => ({ layerInfo, modelReady: true, ...(s.selectedId ? reveal(s.selectedId, { ...s, layerInfo }) : {}) })),
+    set((s) => ({
+      layerInfo,
+      modelReady: true,
+      ...(s.exerciseId ? revealExercise(s.exerciseId, s) : s.selectedId ? reveal(s.selectedId, { ...s, layerInfo }) : {}),
+    })),
 }))
 
 window.addEventListener('hashchange', () => {
-  const id = muscleFromHash()
-  if (id !== useStore.getState().selectedId) useStore.getState().select(id, true)
+  const { tab, selectedId, exerciseId } = fromHash()
+  const s = useStore.getState()
+  if (tab === 'workout') s.setTab(tab)
+  else if (exerciseId) {
+    if (exerciseId !== s.exerciseId || s.tab === 'workout') s.openExercise(exerciseId)
+  } else if (selectedId !== s.selectedId || s.exerciseId || s.tab === 'workout') s.select(selectedId, true)
 })

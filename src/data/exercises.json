@@ -47,7 +47,8 @@
       "Flaring your elbows straight out to the sides.",
       "Lifting without a spotter or safety pins."
     ],
-    "setup": "Needs a bench and rack."
+    "setup": "Needs a bench and rack.",
+    "compound": true
   },
   {
     "id": "dumbbell_bench_press",
@@ -92,7 +93,8 @@
       "Letting the dumbbells drift toward your face.",
       "Dropping quickly into the bottom position."
     ],
-    "setup": "Needs a bench. You can also do it on the floor."
+    "setup": "Needs a bench. You can also do it on the floor.",
+    "compound": true
   },
   {
     "id": "push_up",
@@ -145,7 +147,8 @@
     "mistakes": [
       "Letting your hips sag.",
       "Flaring your elbows straight out to the sides."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "decline_push_up",
@@ -190,7 +193,8 @@
       "Letting your lower back arch.",
       "Poking your chin forward to reach the floor."
     ],
-    "setup": "Needs a sturdy chair or step."
+    "setup": "Needs a sturdy chair or step.",
+    "compound": true
   },
   {
     "id": "chest_dip",
@@ -242,7 +246,8 @@
     "mistakes": [
       "Dropping deeper than your shoulders can comfortably go.",
       "Shrugging your shoulders toward your ears."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "band_chest_press",
@@ -287,7 +292,8 @@
       "Letting the band snap your hands back.",
       "Arching your lower back to finish the press."
     ],
-    "setup": "Needs a door anchor or post."
+    "setup": "Needs a door anchor or post.",
+    "compound": true
   },
   {
     "id": "band_chest_fly",
@@ -371,7 +377,8 @@
     "mistakes": [
       "Letting your wrists bend back.",
       "Bouncing your elbows off the floor."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "diamond_push_up",
@@ -382,7 +389,7 @@
       ]
     ],
     "difficulty": "Intermediate",
-    "demo": "push_up",
+    "demo": "diamond_push_up",
     "targets": [
       {
         "muscleId": "triceps_brachii",
@@ -419,7 +426,8 @@
     "mistakes": [
       "Letting your elbows flare wide.",
       "Letting your hips sag. Drop to your knees if you need to."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "triceps_kickback",
@@ -509,7 +517,7 @@
       ]
     ],
     "difficulty": "Intermediate",
-    "demo": "bench_press",
+    "demo": "close_bench_press",
     "targets": [
       {
         "muscleId": "triceps_brachii",
@@ -542,7 +550,8 @@
       "Gripping so narrow that your wrists hurt.",
       "Letting your elbows flare out."
     ],
-    "setup": "Needs a bench and rack."
+    "setup": "Needs a bench and rack.",
+    "compound": true
   },
   {
     "id": "band_pushdown",
@@ -615,7 +624,8 @@
     "mistakes": [
       "Swinging your torso.",
       "Cutting the lowering half short."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "barbell_curl",
@@ -668,7 +678,7 @@
       ]
     ],
     "difficulty": "Beginner",
-    "demo": "curl",
+    "demo": "hammer_curl",
     "targets": [
       {
         "muscleId": "biceps_brachii",
@@ -746,7 +756,7 @@
       ]
     ],
     "difficulty": "Intermediate",
-    "demo": "pull_up",
+    "demo": "chin_up",
     "targets": [
       {
         "muscleId": "latissimus_dorsi",
@@ -802,7 +812,8 @@
     "mistakes": [
       "Kicking or swinging.",
       "Stopping before your arms are straight."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "towel_curl",
@@ -842,7 +853,8 @@
       "Pushing so lightly that your arms do no work.",
       "Rounding your back."
     ],
-    "setup": "Needs a towel."
+    "setup": "Needs a towel.",
+    "perSide": true
   },
   {
     "id": "wrist_curl",
@@ -929,7 +941,8 @@
     "mistakes": [
       "Leaning forward or to one side.",
       "Shrugging your shoulders up."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "dead_hang",
@@ -968,7 +981,8 @@
     "mistakes": [
       "Dropping off the bar suddenly.",
       "Hanging through shoulder pain."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "fingertip_push_up",
@@ -978,7 +992,7 @@
         "bodyweight"
       ]
     ],
-    "difficulty": "Advanced",
+    "difficulty": "Expert",
     "demo": "push_up",
     "targets": [
       {
@@ -1012,7 +1026,8 @@
     "mistakes": [
       "Letting your finger joints collapse.",
       "Starting on your toes before your hands are ready."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "shoulder_press",
@@ -1077,7 +1092,8 @@
     "mistakes": [
       "Arching your lower back.",
       "Pressing the weights out in front of you."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "barbell_overhead_press",
@@ -1136,7 +1152,8 @@
     "mistakes": [
       "Leaning back to turn it into an incline press.",
       "Pushing the bar forward around your face."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "front_raise",
@@ -1223,7 +1240,8 @@
     "mistakes": [
       "Dropping your hips and turning it into a push-up.",
       "Flaring your elbows wide."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "band_shoulder_press",
@@ -1272,7 +1290,8 @@
     "mistakes": [
       "Arching your back.",
       "Letting the band pull your hands forward."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "incline_row",
@@ -1335,7 +1354,8 @@
       "Lifting your chest off the bench.",
       "Tucking your elbows, which moves the work to your lats."
     ],
-    "setup": "Needs an adjustable bench."
+    "setup": "Needs an adjustable bench.",
+    "compound": true
   },
   {
     "id": "lateral_raise",
@@ -1464,7 +1484,8 @@
     "mistakes": [
       "Pulling the weight up to your chin, which can pinch the shoulder.",
       "Using a very narrow grip on a bar."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "rear_lateral_raise",
@@ -1612,7 +1633,8 @@
       "Leaning back to pull.",
       "Letting your elbows drop."
     ],
-    "setup": "Needs a door anchor or post."
+    "setup": "Needs a door anchor or post.",
+    "compound": true
   },
   {
     "id": "prone_y_raise",
@@ -1725,7 +1747,8 @@
     "mistakes": [
       "Using too much weight. Start with 1 to 3 kg.",
       "Letting your elbow lift off your ribs."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "band_external_rotation",
@@ -1765,7 +1788,8 @@
       "Letting your elbow leave your side.",
       "Twisting your torso to get further."
     ],
-    "setup": "Needs a door anchor or post."
+    "setup": "Needs a door anchor or post.",
+    "perSide": true
   },
   {
     "id": "full_can_raise",
@@ -1819,7 +1843,7 @@
         "kettlebells"
       ]
     ],
-    "difficulty": "Advanced",
+    "difficulty": "Expert",
     "demo": "bottoms_up_press",
     "targets": [
       {
@@ -1858,7 +1882,9 @@
     "mistakes": [
       "Starting too heavy. Use about half your normal press weight.",
       "Letting your wrist bend back."
-    ]
+    ],
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "scapular_push_up",
@@ -1979,7 +2005,8 @@
     "mistakes": [
       "Swinging or kicking.",
       "Craning your neck to reach the bar."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "barbell_row",
@@ -2064,7 +2091,8 @@
     "mistakes": [
       "Rounding your back.",
       "Standing up a little on each rep."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "single_arm_row",
@@ -2127,7 +2155,9 @@
       "Twisting your torso to lift the weight.",
       "Shrugging instead of pulling back."
     ],
-    "setup": "Needs a bench or chair for support."
+    "setup": "Needs a bench or chair for support.",
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "inverted_row",
@@ -2204,7 +2234,8 @@
       "Using a table that can tip or slide. Test it first.",
       "Letting your hips sag."
     ],
-    "setup": "Needs a heavy, stable table."
+    "setup": "Needs a heavy, stable table.",
+    "compound": true
   },
   {
     "id": "band_lat_pulldown",
@@ -2249,7 +2280,8 @@
       "Leaning back to pull.",
       "Shrugging at the top."
     ],
-    "setup": "Needs a door anchor or bar above you."
+    "setup": "Needs a door anchor or bar above you.",
+    "compound": true
   },
   {
     "id": "band_seated_row",
@@ -2303,7 +2335,8 @@
     "mistakes": [
       "Rocking back and forth.",
       "Rounding your back as your arms go forward."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "shrug",
@@ -2575,7 +2608,8 @@
     "mistakes": [
       "Letting your hips sag or pike up.",
       "Holding your breath."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "side_plank",
@@ -2624,7 +2658,8 @@
     "mistakes": [
       "Rolling forward or back.",
       "Letting your shoulder sink."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "barbell_rollout",
@@ -2634,7 +2669,7 @@
         "barbells"
       ]
     ],
-    "difficulty": "Advanced",
+    "difficulty": "Expert",
     "demo": "rollout",
     "targets": [
       {
@@ -2745,7 +2780,8 @@
       "Letting your hips or shoulders turn.",
       "Standing so close that there is no tension."
     ],
-    "setup": "Needs a door anchor or post."
+    "setup": "Needs a door anchor or post.",
+    "perSide": true
   },
   {
     "id": "superman",
@@ -2901,7 +2937,8 @@
       "Rounding your lower back.",
       "Letting the bar drift away from your legs.",
       "Leaning back at the top."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "romanian_deadlift",
@@ -2956,7 +2993,8 @@
     "mistakes": [
       "Bending your knees more as you go down.",
       "Rounding your back to reach lower."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "single_leg_rdl",
@@ -3011,7 +3049,9 @@
     "mistakes": [
       "Opening your hip to the side.",
       "Rounding your back."
-    ]
+    ],
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "kettlebell_swing",
@@ -3065,7 +3105,8 @@
     "mistakes": [
       "Squatting instead of hinging.",
       "Lifting the bell with your arms."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "nordic_curl",
@@ -3075,7 +3116,7 @@
         "bodyweight"
       ]
     ],
-    "difficulty": "Advanced",
+    "difficulty": "Expert",
     "demo": "nordic",
     "targets": [
       {
@@ -3197,7 +3238,8 @@
       "Arching your lower back at the top.",
       "Pushing through your toes."
     ],
-    "setup": "Needs a bench and a pad for the bar."
+    "setup": "Needs a bench and a pad for the bar.",
+    "compound": true
   },
   {
     "id": "band_hip_thrust",
@@ -3236,7 +3278,8 @@
       "Arching your lower back.",
       "Letting your knees fall inward."
     ],
-    "setup": "Needs a bench or sofa and a way to hold the band down."
+    "setup": "Needs a bench or sofa and a way to hold the band down.",
+    "compound": true
   },
   {
     "id": "single_leg_glute_bridge",
@@ -3275,7 +3318,8 @@
     "mistakes": [
       "Letting one hip drop.",
       "Arching your lower back."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "step_up",
@@ -3344,7 +3388,9 @@
       "Pushing off your back foot.",
       "Letting your knee cave in."
     ],
-    "setup": "Needs a sturdy box or bench."
+    "setup": "Needs a sturdy box or bench.",
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "bulgarian_split_squat",
@@ -3409,7 +3455,9 @@
       "Standing too close to the bench.",
       "Pushing off your back foot."
     ],
-    "setup": "Needs a bench or chair."
+    "setup": "Needs a bench or chair.",
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "reverse_lunge",
@@ -3480,7 +3528,9 @@
     "mistakes": [
       "Banging your back knee on the floor.",
       "Letting your front knee cave in."
-    ]
+    ],
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "back_squat",
@@ -3545,7 +3595,8 @@
       "Lifting your heels.",
       "Squatting heavy without safety bars."
     ],
-    "setup": "Needs a rack."
+    "setup": "Needs a rack.",
+    "compound": true
   },
   {
     "id": "goblet_squat",
@@ -3607,7 +3658,8 @@
     "mistakes": [
       "Letting the weight pull you forward.",
       "Lifting your heels."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "band_squat",
@@ -3656,7 +3708,8 @@
     "mistakes": [
       "Letting your knees cave in.",
       "Losing tension at the bottom."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "bodyweight_squat",
@@ -3709,7 +3762,8 @@
     "mistakes": [
       "Letting your heels lift.",
       "Letting your knees cave in."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "wall_sit",
@@ -3749,7 +3803,8 @@
       "Resting your hands on your thighs.",
       "Letting your knees go past your toes."
     ],
-    "setup": "Needs a wall."
+    "setup": "Needs a wall.",
+    "timed": true
   },
   {
     "id": "spanish_squat",
@@ -3793,7 +3848,8 @@
       "Using a light band that cannot hold you.",
       "Leaning forward."
     ],
-    "setup": "Needs a strong band and a solid post."
+    "setup": "Needs a strong band and a solid post.",
+    "compound": true
   },
   {
     "id": "single_leg_decline_squat",
@@ -3803,7 +3859,7 @@
         "bodyweight"
       ]
     ],
-    "difficulty": "Advanced",
+    "difficulty": "Expert",
     "demo": "decline_squat",
     "targets": [
       {
@@ -3842,7 +3898,9 @@
       "Leaning forward, which takes load off the knee.",
       "Starting here. Build up with two-leg squats first."
     ],
-    "setup": "Needs a slanted board or firm wedge."
+    "setup": "Needs a slanted board or firm wedge.",
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "sumo_squat",
@@ -3901,7 +3959,8 @@
     "mistakes": [
       "Letting your knees cave in.",
       "Leaning too far forward."
-    ]
+    ],
+    "compound": true
   },
   {
     "id": "copenhagen_plank",
@@ -3911,7 +3970,7 @@
         "bodyweight"
       ]
     ],
-    "difficulty": "Advanced",
+    "difficulty": "Expert",
     "demo": "copenhagen",
     "targets": [
       {
@@ -3945,7 +4004,8 @@
       "Letting your hips sag.",
       "Starting with the long version. Begin at your knee."
     ],
-    "setup": "Needs a bench or chair."
+    "setup": "Needs a bench or chair.",
+    "perSide": true
   },
   {
     "id": "band_adduction",
@@ -3980,7 +4040,8 @@
       "Leaning to the side.",
       "Swinging your leg."
     ],
-    "setup": "Needs a low anchor."
+    "setup": "Needs a low anchor.",
+    "perSide": true
   },
   {
     "id": "lateral_lunge",
@@ -4035,7 +4096,9 @@
     "mistakes": [
       "Lifting the heel of your bent leg.",
       "Rounding your back."
-    ]
+    ],
+    "compound": true,
+    "perSide": true
   },
   {
     "id": "lying_leg_raise",
@@ -4120,7 +4183,8 @@
     "mistakes": [
       "Leaning back.",
       "Swinging your leg up."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "mountain_climber",
@@ -4169,7 +4233,8 @@
     "mistakes": [
       "Bouncing your hips up and down.",
       "Letting your shoulders drift behind your hands."
-    ]
+    ],
+    "timed": true
   },
   {
     "id": "heel_drop",
@@ -4214,7 +4279,8 @@
       "Dropping quickly.",
       "Bouncing at the bottom."
     ],
-    "setup": "Needs a step."
+    "setup": "Needs a step.",
+    "perSide": true
   },
   {
     "id": "standing_calf_raise",
@@ -4338,7 +4404,8 @@
     "mistakes": [
       "Letting the band slip off your foot.",
       "Moving only your toes and not your ankle."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "single_leg_hop",
@@ -4348,7 +4415,7 @@
         "bodyweight"
       ]
     ],
-    "difficulty": "Advanced",
+    "difficulty": "Expert",
     "demo": "pogo_hop",
     "targets": [
       {
@@ -4386,7 +4453,8 @@
     "mistakes": [
       "Starting here. Get strong with slow heel raises first.",
       "Landing hard on your heel."
-    ]
+    ],
+    "perSide": true
   },
   {
     "id": "tibialis_raise",
@@ -4446,7 +4514,8 @@
       "Turning your foot inward.",
       "Letting the band snap your foot forward."
     ],
-    "setup": "Needs a low anchor."
+    "setup": "Needs a low anchor.",
+    "perSide": true
   },
   {
     "id": "kettlebell_toe_raise",
@@ -4479,7 +4548,8 @@
       "Swinging your leg.",
       "Starting too heavy. The weight can slip off."
     ],
-    "setup": "Needs a high seat. Wear shoes."
+    "setup": "Needs a high seat. Wear shoes.",
+    "perSide": true
   },
   {
     "id": "heel_walk",
@@ -4508,6 +4578,3426 @@
     "mistakes": [
       "Letting your toes drop as you tire.",
       "Leaning back."
+    ],
+    "timed": true
+  },
+  {
+    "id": "cable_lat_pulldown",
+    "name": "Wide-Grip Lat Pulldown",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "pulldown",
+    "targets": [
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "primary",
+        "score": 80,
+        "evidence": {
+          "source": "ace_back",
+          "finding": "Performed well for the lats, behind pull-ups and chin-ups"
+        }
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 44
+      }
+    ],
+    "instructions": [
+      "Sit with your thighs under the pads and grip the bar wider than your shoulders.",
+      "Pull your shoulders down before you bend your arms.",
+      "Pull the bar to your upper chest, driving your elbows toward your ribs.",
+      "Let the bar rise slowly until your arms are straight."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Leaning far back to move the weight.",
+      "Pulling the bar behind your neck."
+    ],
+    "setup": "Needs a lat pulldown station or a high pulley and a seat.",
+    "compound": true
+  },
+  {
+    "id": "cable_underhand_pulldown",
+    "name": "Close-Grip Underhand Pulldown",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "close_pulldown",
+    "targets": [
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "primary",
+        "score": 77
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 66
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Sit down and hold the bar with your palms facing you, hands at shoulder width.",
+      "Sit tall with a slight lean back.",
+      "Pull the bar to your upper chest with your elbows in front of you.",
+      "Return slowly to straight arms."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Curling the bar with your arms only.",
+      "Rounding forward at the bottom."
+    ],
+    "setup": "Needs a lat pulldown station or a high pulley and a seat.",
+    "compound": true
+  },
+  {
+    "id": "cable_straight_arm_pulldown",
+    "name": "Straight-Arm Pulldown",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "straight_arm_pulldown",
+    "targets": [
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "primary",
+        "score": 75
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 42
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 38
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Stand facing a high pulley and hold the bar with straight arms.",
+      "Hinge forward slightly and brace.",
+      "Sweep the bar down to your thighs in an arc, keeping your elbows almost straight.",
+      "Let it rise slowly to head height."
+    ],
+    "breathing": "Breathe out as you pull down.",
+    "mistakes": [
+      "Bending your elbows and turning it into a pushdown.",
+      "Swinging your torso."
+    ],
+    "setup": "Needs a cable machine."
+  },
+  {
+    "id": "seated_cable_row",
+    "name": "Seated Cable Row",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "cable_row",
+    "targets": [
+      {
+        "muscleId": "rhomboids",
+        "role": "primary",
+        "score": 90
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 82,
+        "evidence": {
+          "source": "ace_back",
+          "finding": "Among the four best for the middle traps"
+        }
+      },
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "secondary",
+        "score": 73,
+        "evidence": {
+          "source": "ace_back",
+          "finding": "Performed well for the lats, behind pull-ups and chin-ups"
+        }
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Sit with your feet on the plate, knees soft and arms straight.",
+      "Sit tall and pull your shoulders back.",
+      "Row the handle to your lower ribs and squeeze your shoulder blades.",
+      "Let your arms straighten slowly without rounding your back."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Rocking back and forth to move the weight.",
+      "Shrugging as you pull."
+    ],
+    "setup": "Needs a seated row station or a low pulley.",
+    "compound": true
+  },
+  {
+    "id": "wide_grip_cable_row",
+    "name": "Wide-Grip Seated Cable Row",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "wide_cable_row",
+    "targets": [
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "secondary",
+        "score": 55
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Sit at the row station with a long bar and grip it wider than your shoulders.",
+      "Keep your chest up.",
+      "Row to your upper belly with your elbows out wide.",
+      "Pause, then return slowly."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Dropping your elbows to your sides.",
+      "Leaning back to finish the rep."
+    ],
+    "setup": "Needs a seated row station or a low pulley.",
+    "compound": true
+  },
+  {
+    "id": "single_arm_cable_row",
+    "name": "Standing Single-Arm Cable Row",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "standing_cable_row",
+    "targets": [
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "primary",
+        "score": 76
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Set the pulley at belly height and stand in a split stance.",
+      "Reach forward with one arm and let your shoulder blade slide.",
+      "Row your elbow past your ribs without twisting your hips.",
+      "Return slowly and finish all reps before switching sides."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Spinning your whole body.",
+      "Letting the weight yank your shoulder forward."
+    ],
+    "setup": "Needs a cable machine.",
+    "compound": true,
+    "perSide": true
+  },
+  {
+    "id": "cable_shrug",
+    "name": "Cable Shrug",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "shrug",
+    "targets": [
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 83
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 48
+      }
+    ],
+    "instructions": [
+      "Stand facing a low pulley and hold the bar with straight arms.",
+      "Lift your shoulders straight up toward your ears.",
+      "Pause for one second.",
+      "Lower slowly."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Rolling your shoulders.",
+      "Bending your elbows."
+    ],
+    "setup": "Needs a cable machine."
+  },
+  {
+    "id": "cable_face_pull",
+    "name": "Cable Face Pull",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "face_pull",
+    "targets": [
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "primary",
+        "score": 89
+      },
+      {
+        "muscleId": "rotator_cuff",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 70
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "secondary",
+        "score": 74
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 74
+      }
+    ],
+    "instructions": [
+      "Set a rope at head height and hold the ends with your thumbs toward you.",
+      "Step back until your arms are straight.",
+      "Pull the rope toward your forehead with your elbows high.",
+      "Finish with your knuckles pointing up, then return slowly."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Leaning back to pull.",
+      "Letting your elbows drop."
+    ],
+    "setup": "Needs a cable machine with a rope.",
+    "compound": true
+  },
+  {
+    "id": "cable_reverse_fly",
+    "name": "Cable Reverse Fly",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "cable_reverse_fly",
+    "targets": [
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "primary",
+        "score": 92
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "secondary",
+        "score": 64
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 60
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 42
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 46
+      }
+    ],
+    "instructions": [
+      "Set two pulleys at shoulder height and hold the left cable in your right hand and the right cable in your left.",
+      "Stand tall with your arms crossed in front of you.",
+      "Open your arms wide with a slight bend in your elbows.",
+      "Return slowly until your hands cross."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Shrugging your shoulders.",
+      "Bending your elbows and rowing the weight."
+    ],
+    "setup": "Needs a two-sided cable machine."
+  },
+  {
+    "id": "cable_lateral_raise",
+    "name": "Single-Arm Cable Lateral Raise",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "cable_lateral_raise",
+    "targets": [
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "primary",
+        "score": 90
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 40
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 48
+      }
+    ],
+    "instructions": [
+      "Stand side-on to a low pulley and hold the handle in your far hand, across your body.",
+      "Stand tall with a slight bend in your elbow.",
+      "Raise your arm out to the side to shoulder height.",
+      "Lower for two to three seconds."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Leaning away to swing the weight.",
+      "Raising your hand higher than your elbow."
+    ],
+    "setup": "Needs a cable machine.",
+    "perSide": true
+  },
+  {
+    "id": "cable_front_raise",
+    "name": "Cable Front Raise",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "front_raise",
+    "targets": [
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "pectoralis_major",
+        "role": "secondary",
+        "score": 32
+      }
+    ],
+    "instructions": [
+      "Stand facing away from a low pulley with the cable between your legs.",
+      "Hold the bar with straight arms.",
+      "Raise it in front of you to shoulder height.",
+      "Lower slowly."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Arching your back.",
+      "Swinging the weight up."
+    ],
+    "setup": "Needs a cable machine."
+  },
+  {
+    "id": "cable_upright_row",
+    "name": "Cable Upright Row",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "upright_row",
+    "targets": [
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "primary",
+        "score": 75
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 76
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 38
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 35
+      }
+    ],
+    "instructions": [
+      "Stand facing a low pulley and hold a bar a little wider than your shoulders.",
+      "Lead with your elbows and pull up along your body.",
+      "Stop when your elbows reach shoulder height.",
+      "Lower slowly."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Pulling up to your chin, which can pinch the shoulder.",
+      "Using a very narrow grip."
+    ],
+    "setup": "Needs a cable machine.",
+    "compound": true
+  },
+  {
+    "id": "cable_external_rotation",
+    "name": "Cable External Rotation",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "band_er",
+    "targets": [
+      {
+        "muscleId": "rotator_cuff",
+        "role": "primary",
+        "score": 88
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 90
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 36
+      }
+    ],
+    "instructions": [
+      "Set the pulley at elbow height and stand side-on to it.",
+      "Hold the handle with your far hand, elbow bent to 90 degrees at your side.",
+      "Rotate your forearm outward.",
+      "Return slowly."
+    ],
+    "breathing": "Breathe out as you rotate outward.",
+    "mistakes": [
+      "Using too much weight. Start with the lightest plate.",
+      "Letting your elbow leave your side."
+    ],
+    "setup": "Needs a cable machine.",
+    "perSide": true
+  },
+  {
+    "id": "cable_crossover",
+    "name": "Bent-Forward Cable Crossover",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "cable_crossover",
+    "targets": [
+      {
+        "muscleId": "pectoralis_major",
+        "role": "primary",
+        "score": 95,
+        "evidence": {
+          "source": "ace_chest",
+          "finding": "93% of the bench press activation, not significantly lower"
+        }
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 36
+      }
+    ],
+    "instructions": [
+      "Set both pulleys high, hold a handle in each hand and step forward.",
+      "Lean forward with a flat back and a slight bend in your elbows.",
+      "Bring your hands down and together in front of your hips.",
+      "Open your arms slowly until you feel a stretch."
+    ],
+    "breathing": "Breathe out as your hands come together.",
+    "mistakes": [
+      "Bending your elbows and pressing the weight.",
+      "Letting the cables pull your shoulders back hard."
+    ],
+    "setup": "Needs a two-sided cable machine."
+  },
+  {
+    "id": "low_to_high_cable_fly",
+    "name": "Low-to-High Cable Fly",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "low_cable_fly",
+    "targets": [
+      {
+        "muscleId": "pectoralis_major",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 66
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 38
+      }
+    ],
+    "instructions": [
+      "Set both pulleys low and hold a handle in each hand with your palms forward.",
+      "Step forward into a split stance.",
+      "Sweep your hands up and together to chin height.",
+      "Lower slowly along the same path."
+    ],
+    "breathing": "Breathe out as you lift.",
+    "mistakes": [
+      "Leaning back.",
+      "Using your biceps to curl the weight."
+    ],
+    "setup": "Needs a two-sided cable machine."
+  },
+  {
+    "id": "cable_chest_press",
+    "name": "Standing Cable Chest Press",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "band_press",
+    "targets": [
+      {
+        "muscleId": "pectoralis_major",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 38
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 35
+      }
+    ],
+    "instructions": [
+      "Set the pulleys at chest height behind you and hold both handles.",
+      "Step forward into a split stance and brace.",
+      "Press forward until your arms are straight.",
+      "Return slowly until your hands are beside your chest."
+    ],
+    "breathing": "Breathe in as you lower and out as you press.",
+    "mistakes": [
+      "Arching your lower back.",
+      "Letting your elbows drop behind your body too fast."
+    ],
+    "setup": "Needs a cable machine.",
+    "compound": true
+  },
+  {
+    "id": "cable_curl",
+    "name": "Cable Curl",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "curl",
+    "targets": [
+      {
+        "muscleId": "biceps_brachii",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 82
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 50
+      }
+    ],
+    "instructions": [
+      "Stand facing a low pulley and hold the bar with your palms up.",
+      "Pin your elbows to your sides.",
+      "Curl the bar to your chest.",
+      "Lower for three seconds and keep tension on the cable."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Leaning back.",
+      "Letting the weight stack rest between reps."
+    ],
+    "setup": "Needs a cable machine."
+  },
+  {
+    "id": "cable_behind_curl",
+    "name": "Behind-the-Body Cable Curl",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "behind_curl",
+    "targets": [
+      {
+        "muscleId": "biceps_brachii",
+        "role": "primary",
+        "score": 90
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 84
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Stand facing away from a low pulley with the handle in one hand.",
+      "Step forward so your arm is pulled slightly behind you.",
+      "Curl your hand to your shoulder without moving your elbow forward.",
+      "Lower slowly until your arm is straight."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Letting your elbow swing forward.",
+      "Going so heavy that your shoulder rolls forward."
+    ],
+    "setup": "Needs a cable machine.",
+    "perSide": true
+  },
+  {
+    "id": "cable_rope_hammer_curl",
+    "name": "Cable Rope Hammer Curl",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "hammer_curl",
+    "targets": [
+      {
+        "muscleId": "forearms",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "primary",
+        "score": 75
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 72
+      }
+    ],
+    "instructions": [
+      "Attach a rope to a low pulley and hold it with your palms facing each other.",
+      "Keep your elbows at your sides.",
+      "Curl the rope to your chest.",
+      "Lower slowly."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Rocking your body.",
+      "Letting your elbows drift forward."
+    ],
+    "setup": "Needs a cable machine with a rope."
+  },
+  {
+    "id": "cable_rope_pushdown",
+    "name": "Rope Pushdown",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "rope_pushdown",
+    "targets": [
+      {
+        "muscleId": "triceps_brachii",
+        "role": "primary",
+        "score": 80,
+        "evidence": {
+          "source": "ace_triceps",
+          "finding": "74% of the triangle push-up activation"
+        }
+      }
+    ],
+    "instructions": [
+      "Attach a rope to a high pulley and hold the ends.",
+      "Pin your elbows to your sides.",
+      "Push down until your arms are straight and spread the rope at the bottom.",
+      "Let your hands rise to chest height."
+    ],
+    "breathing": "Breathe out as you push down.",
+    "mistakes": [
+      "Letting your elbows drift forward.",
+      "Leaning your weight onto the rope."
+    ],
+    "setup": "Needs a cable machine with a rope."
+  },
+  {
+    "id": "cable_bar_pushdown",
+    "name": "Bar Pushdown",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "pushdown",
+    "targets": [
+      {
+        "muscleId": "triceps_brachii",
+        "role": "primary",
+        "score": 72,
+        "evidence": {
+          "source": "ace_triceps",
+          "finding": "67% of the triangle push-up activation"
+        }
+      }
+    ],
+    "instructions": [
+      "Attach a bar to a high pulley and grip it with your palms down.",
+      "Pin your elbows to your sides.",
+      "Push down until your arms are straight.",
+      "Let the bar rise to chest height."
+    ],
+    "breathing": "Breathe out as you push down.",
+    "mistakes": [
+      "Flaring your elbows.",
+      "Bending your wrists back."
+    ],
+    "setup": "Needs a cable machine."
+  },
+  {
+    "id": "cable_overhead_extension",
+    "name": "Overhead Cable Triceps Extension",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "cable_overhead_extension",
+    "targets": [
+      {
+        "muscleId": "triceps_brachii",
+        "role": "primary",
+        "score": 84
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 32
+      }
+    ],
+    "instructions": [
+      "Face away from a high pulley with a rope behind your head.",
+      "Step forward into a split stance and lean forward slightly.",
+      "Straighten your elbows and reach forward and up.",
+      "Bend your elbows slowly until you feel a stretch."
+    ],
+    "breathing": "Breathe in as you lower and out as you press.",
+    "mistakes": [
+      "Arching your lower back.",
+      "Moving your upper arms."
+    ],
+    "setup": "Needs a cable machine with a rope."
+  },
+  {
+    "id": "cable_wrist_curl",
+    "name": "Cable Wrist Curl",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "wrist_curl",
+    "targets": [
+      {
+        "muscleId": "forearms",
+        "role": "primary",
+        "score": 86
+      }
+    ],
+    "instructions": [
+      "Sit facing a low pulley with your forearms on your thighs and your palms up.",
+      "Let the bar pull your wrists down.",
+      "Curl your knuckles toward you.",
+      "Lower slowly."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Lifting your forearms off your thighs.",
+      "Rushing the lowering half."
+    ],
+    "setup": "Needs a cable machine and a bench."
+  },
+  {
+    "id": "cable_crunch",
+    "name": "Kneeling Cable Crunch",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "cable_crunch",
+    "targets": [
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "primary",
+        "score": 88
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "hip_flexors",
+        "role": "secondary",
+        "score": 36
+      }
+    ],
+    "instructions": [
+      "Kneel facing a high pulley and hold a rope beside your head.",
+      "Keep your hips still.",
+      "Curl your ribs toward your hips.",
+      "Uncurl slowly until your back is straight."
+    ],
+    "breathing": "Breathe out as you curl down.",
+    "mistakes": [
+      "Sitting back onto your heels.",
+      "Pulling with your arms."
+    ],
+    "setup": "Needs a cable machine with a rope."
+  },
+  {
+    "id": "cable_woodchop",
+    "name": "High-to-Low Cable Woodchop",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "woodchop",
+    "targets": [
+      {
+        "muscleId": "obliques",
+        "role": "primary",
+        "score": 90
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 36
+      },
+      {
+        "muscleId": "glutes",
+        "role": "secondary",
+        "score": 36
+      }
+    ],
+    "instructions": [
+      "Stand side-on to a high pulley and hold the handle with both hands.",
+      "Keep your arms almost straight.",
+      "Turn your torso and pull the handle down across your body to the opposite hip.",
+      "Return slowly with control."
+    ],
+    "breathing": "Breathe out as you chop.",
+    "mistakes": [
+      "Pulling with your arms only.",
+      "Rounding your lower back."
+    ],
+    "setup": "Needs a cable machine.",
+    "perSide": true
+  },
+  {
+    "id": "cable_pallof_press",
+    "name": "Cable Pallof Press",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "pallof_press",
+    "targets": [
+      {
+        "muscleId": "obliques",
+        "role": "primary",
+        "score": 79
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 58
+      }
+    ],
+    "instructions": [
+      "Set the pulley at chest height and stand side-on to it.",
+      "Hold the handle at your chest with both hands.",
+      "Press straight out and resist being twisted.",
+      "Pause for two seconds, then return."
+    ],
+    "breathing": "Breathe out as you press.",
+    "mistakes": [
+      "Letting your hips or shoulders turn.",
+      "Standing too close to the machine."
+    ],
+    "setup": "Needs a cable machine.",
+    "perSide": true
+  },
+  {
+    "id": "cable_pull_through",
+    "name": "Cable Pull-Through",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "pull_through",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Face away from a low pulley and hold a rope between your legs.",
+      "Walk forward until the cable is tight.",
+      "Push your hips back with a flat back.",
+      "Drive your hips forward and squeeze your glutes."
+    ],
+    "breathing": "Take a breath and brace before you lower. Breathe out as you stand.",
+    "mistakes": [
+      "Squatting instead of hinging.",
+      "Pulling with your arms."
+    ],
+    "setup": "Needs a cable machine with a rope."
+  },
+  {
+    "id": "cable_glute_kickback",
+    "name": "Cable Glute Kickback",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "cable_kickback",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 79
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "secondary",
+        "score": 48
+      }
+    ],
+    "instructions": [
+      "Attach an ankle strap to a low pulley and face the machine.",
+      "Hold on and lean forward slightly.",
+      "Push your leg back until you feel your glute squeeze.",
+      "Return slowly."
+    ],
+    "breathing": "Breathe out as you kick back.",
+    "mistakes": [
+      "Arching your lower back.",
+      "Swinging your leg."
+    ],
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
+  },
+  {
+    "id": "cable_hip_abduction",
+    "name": "Cable Hip Abduction",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "hip_abduction",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 72
+      }
+    ],
+    "instructions": [
+      "Attach an ankle strap to a low pulley and stand side-on with the strap on your far leg.",
+      "Hold on for balance and stand tall.",
+      "Lift your leg out to the side.",
+      "Lower slowly. This works the upper, outer glutes."
+    ],
+    "breathing": "Breathe out as you lift.",
+    "mistakes": [
+      "Leaning to the side.",
+      "Turning your toes up."
+    ],
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
+  },
+  {
+    "id": "cable_hip_adduction",
+    "name": "Cable Hip Adduction",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "band_adduction",
+    "targets": [
+      {
+        "muscleId": "adductors",
+        "role": "primary",
+        "score": 86
+      }
+    ],
+    "instructions": [
+      "Attach an ankle strap to a low pulley and stand side-on with the strap on your near leg.",
+      "Stand tall on your other leg and hold on.",
+      "Pull your leg in and slightly across your body.",
+      "Return slowly."
+    ],
+    "breathing": "Breathe out as you pull your leg in.",
+    "mistakes": [
+      "Leaning to the side.",
+      "Swinging your leg."
+    ],
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
+  },
+  {
+    "id": "cable_knee_drive",
+    "name": "Cable Knee Drive",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "knee_drive",
+    "targets": [
+      {
+        "muscleId": "hip_flexors",
+        "role": "primary",
+        "score": 89
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 36
+      },
+      {
+        "muscleId": "tibialis_anterior",
+        "role": "secondary",
+        "score": 36
+      }
+    ],
+    "instructions": [
+      "Attach an ankle strap to a low pulley and face away from the machine.",
+      "Stand tall on one leg.",
+      "Drive your knee up to just above hip height.",
+      "Lower slowly."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Leaning back.",
+      "Swinging your leg up."
+    ],
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
+  },
+  {
+    "id": "cable_leg_curl",
+    "name": "Standing Cable Leg Curl",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "standing_leg_curl",
+    "targets": [
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 38
+      }
+    ],
+    "instructions": [
+      "Attach an ankle strap to a low pulley and face the machine.",
+      "Hold on and stand on your other leg.",
+      "Curl your heel toward your glutes.",
+      "Lower for three seconds."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Letting your thigh swing forward.",
+      "Arching your back."
+    ],
+    "setup": "Needs a cable machine with an ankle strap.",
+    "perSide": true
+  },
+  {
+    "id": "cable_squat",
+    "name": "Cable Goblet Squat",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "goblet_squat",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 76
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 62
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 68
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 32
+      }
+    ],
+    "instructions": [
+      "Face a low pulley and hold the handle at your chest.",
+      "Step back until the cable is tight.",
+      "Sit down between your knees with your chest up.",
+      "Drive through your whole foot to stand."
+    ],
+    "breathing": "Take a breath and brace before you lower. Breathe out as you stand.",
+    "mistakes": [
+      "Letting the cable pull you forward.",
+      "Lifting your heels."
+    ],
+    "setup": "Needs a cable machine.",
+    "compound": true
+  },
+  {
+    "id": "cable_romanian_deadlift",
+    "name": "Cable Romanian Deadlift",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "rdl",
+    "targets": [
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 79
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 71
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 60
+      },
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Face a low pulley and hold the bar with straight arms.",
+      "Step back until the cable is tight.",
+      "Push your hips back with a flat back until you feel your hamstrings stretch.",
+      "Drive your hips forward to stand."
+    ],
+    "breathing": "Take a breath and brace before you lower. Breathe out as you stand.",
+    "mistakes": [
+      "Rounding your back.",
+      "Bending your knees too much."
+    ],
+    "setup": "Needs a cable machine.",
+    "compound": true
+  },
+  {
+    "id": "cable_single_leg_rdl",
+    "name": "Single-Leg Cable Deadlift",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "single_leg_rdl",
+    "targets": [
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 82
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 42
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Face a low pulley, hold the handle and stand on one leg.",
+      "Hinge forward as your other leg reaches behind you.",
+      "Keep your hips level and your back flat.",
+      "Squeeze your glute to stand tall."
+    ],
+    "breathing": "Take a breath and brace before you lower. Breathe out as you stand.",
+    "mistakes": [
+      "Opening your hip to the side.",
+      "Losing balance by moving too fast."
+    ],
+    "setup": "Needs a cable machine.",
+    "compound": true,
+    "perSide": true
+  },
+  {
+    "id": "cable_calf_raise",
+    "name": "Cable Calf Raise",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "calf_raise",
+    "targets": [
+      {
+        "muscleId": "calves",
+        "role": "primary",
+        "score": 82
+      },
+      {
+        "muscleId": "achilles_tendon",
+        "role": "primary",
+        "score": 78
+      }
+    ],
+    "instructions": [
+      "Face a low pulley, hold the bar at arm’s length and stand with the balls of your feet on a plate.",
+      "Keep your knees straight.",
+      "Rise as high as you can.",
+      "Lower for three seconds until your heels drop below the plate."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Bouncing.",
+      "Bending your knees."
+    ],
+    "setup": "Needs a cable machine and a plate or low step."
+  },
+  {
+    "id": "cable_toe_pull",
+    "name": "Cable Toe Pull",
+    "equipment": [
+      [
+        "cables"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "band_dorsiflexion",
+    "targets": [
+      {
+        "muscleId": "tibialis_anterior",
+        "role": "primary",
+        "score": 91
+      }
+    ],
+    "instructions": [
+      "Sit on the floor facing a low pulley with the strap over the top of your foot.",
+      "Move back until the cable is tight.",
+      "Pull your toes toward your shin.",
+      "Return for three seconds."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Turning your foot inward.",
+      "Letting the weight snap your foot forward."
+    ],
+    "setup": "Needs a cable machine with a strap.",
+    "perSide": true
+  },
+  {
+    "id": "one_arm_push_up",
+    "name": "One-Arm Push-Up",
+    "equipment": [
+      [
+        "bodyweight"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "one_arm_push_up",
+    "targets": [
+      {
+        "muscleId": "pectoralis_major",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 52
+      }
+    ],
+    "instructions": [
+      "Start in a push-up position with your feet wide and one hand under your chest.",
+      "Put your other hand behind your back.",
+      "Lower slowly while keeping your hips and shoulders level.",
+      "Press up without twisting."
+    ],
+    "breathing": "Breathe in as you lower and out as you press.",
+    "mistakes": [
+      "Rotating your hips to get up.",
+      "Starting on the floor. Practise with your hand on a bench first."
+    ],
+    "compound": true,
+    "perSide": true
+  },
+  {
+    "id": "weighted_dip",
+    "name": "Weighted Dip",
+    "equipment": [
+      [
+        "dip_bar",
+        "dumbbells"
+      ],
+      [
+        "dip_bar",
+        "kettlebells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "dip",
+    "targets": [
+      {
+        "muscleId": "triceps_brachii",
+        "role": "primary",
+        "score": 91
+      },
+      {
+        "muscleId": "pectoralis_major",
+        "role": "primary",
+        "score": 82
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 62
+      }
+    ],
+    "instructions": [
+      "Hang a weight from a belt, or hold a dumbbell between your feet.",
+      "Start with straight arms on the bars.",
+      "Lower until your upper arms are parallel to the floor.",
+      "Press up without swinging the weight."
+    ],
+    "breathing": "Breathe in as you lower and out as you press.",
+    "mistakes": [
+      "Adding weight before you can do 12 clean dips.",
+      "Bouncing at the bottom."
+    ],
+    "setup": "Needs a dip belt, or a dumbbell held between your feet.",
+    "compound": true
+  },
+  {
+    "id": "weighted_pull_up",
+    "name": "Weighted Pull-Up",
+    "equipment": [
+      [
+        "pull_up_bar",
+        "dumbbells"
+      ],
+      [
+        "pull_up_bar",
+        "kettlebells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "pull_up",
+    "targets": [
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "primary",
+        "score": 99
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "secondary",
+        "score": 76
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 66
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 68
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 68
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "rotator_cuff",
+        "role": "secondary",
+        "score": 64
+      }
+    ],
+    "instructions": [
+      "Hang a weight from a belt, or hold a dumbbell between your feet.",
+      "Start from a full hang with your shoulders pulled down.",
+      "Pull until your chin clears the bar.",
+      "Lower for three seconds."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Kicking your legs.",
+      "Adding weight before you can do 10 clean pull-ups."
+    ],
+    "setup": "Needs a dip belt, or a dumbbell held between your feet.",
+    "compound": true
+  },
+  {
+    "id": "archer_pull_up",
+    "name": "Archer Pull-Up",
+    "equipment": [
+      [
+        "pull_up_bar"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "archer_pull_up",
+    "targets": [
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "primary",
+        "score": 97
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 70
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "secondary",
+        "score": 74
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 70
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 68
+      }
+    ],
+    "instructions": [
+      "Hang with a very wide grip.",
+      "Pull toward one hand while your other arm straightens.",
+      "Bring your chin over that hand.",
+      "Lower slowly and switch sides."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Dropping out of the top.",
+      "Bending the straight arm to help."
+    ],
+    "compound": true
+  },
+  {
+    "id": "handstand_push_up",
+    "name": "Wall Handstand Push-Up",
+    "equipment": [
+      [
+        "bodyweight"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "handstand_push_up",
+    "targets": [
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 90
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 60
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 36
+      }
+    ],
+    "instructions": [
+      "Kick up into a handstand with your heels on a wall.",
+      "Brace so your ribs and hips stay stacked.",
+      "Lower your head gently toward a pad on the floor.",
+      "Press back to straight arms."
+    ],
+    "breathing": "Breathe in as you lower and out as you press.",
+    "mistakes": [
+      "Arching your back.",
+      "Dropping onto your head. Build up with pike push-ups first."
+    ],
+    "setup": "Needs a wall and a pad.",
+    "compound": true
+  },
+  {
+    "id": "hanging_leg_raise",
+    "name": "Hanging Straight-Leg Raise",
+    "equipment": [
+      [
+        "pull_up_bar"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "hanging_leg_raise",
+    "targets": [
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "primary",
+        "score": 93
+      },
+      {
+        "muscleId": "hip_flexors",
+        "role": "primary",
+        "score": 92
+      },
+      {
+        "muscleId": "obliques",
+        "role": "primary",
+        "score": 82
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 56
+      }
+    ],
+    "instructions": [
+      "Hang from the bar with your shoulders pulled down.",
+      "Keep your legs straight and together.",
+      "Raise your feet to at least hip height and curl your pelvis up.",
+      "Lower slowly without swinging."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Swinging to get your legs up.",
+      "Bending your knees as you tire."
     ]
+  },
+  {
+    "id": "l_sit",
+    "name": "L-Sit Hold",
+    "equipment": [
+      [
+        "dip_bar"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "l_sit",
+    "targets": [
+      {
+        "muscleId": "hip_flexors",
+        "role": "primary",
+        "score": 90
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "primary",
+        "score": 85
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 50
+      }
+    ],
+    "instructions": [
+      "Support yourself on the bars with straight arms and your shoulders down.",
+      "Lift your straight legs until they are level.",
+      "Point your toes and squeeze your quads.",
+      "Hold for 10 to 30 seconds."
+    ],
+    "breathing": "Breathe slowly and steadily. Do not hold your breath.",
+    "mistakes": [
+      "Bending your elbows.",
+      "Letting your shoulders rise to your ears."
+    ],
+    "timed": true
+  },
+  {
+    "id": "dragon_flag",
+    "name": "Dragon Flag",
+    "equipment": [
+      [
+        "bodyweight"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "dragon_flag",
+    "targets": [
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "primary",
+        "score": 97
+      },
+      {
+        "muscleId": "obliques",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "hip_flexors",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Lie on a bench and hold it behind your head.",
+      "Lift your body until only your upper back touches the bench.",
+      "Lower slowly in one straight line.",
+      "Stop just above the bench and lift again."
+    ],
+    "breathing": "Breathe in as you lower and out as you lift.",
+    "mistakes": [
+      "Bending at your hips.",
+      "Letting your lower back arch."
+    ],
+    "setup": "Needs a sturdy bench."
+  },
+  {
+    "id": "kettlebell_windmill",
+    "name": "Kettlebell Windmill",
+    "equipment": [
+      [
+        "kettlebells"
+      ],
+      [
+        "dumbbells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "windmill",
+    "targets": [
+      {
+        "muscleId": "obliques",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "glutes",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "rotator_cuff",
+        "role": "secondary",
+        "score": 64
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 64
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 44
+      }
+    ],
+    "instructions": [
+      "Press the weight overhead and turn both feet slightly away from it.",
+      "Push your hip out under the weight.",
+      "Lean to the side and slide your other hand down your leg, watching the weight.",
+      "Stand up by driving your hip back under you."
+    ],
+    "breathing": "Take a breath and brace before you lower. Breathe out as you stand.",
+    "mistakes": [
+      "Bending the arm that holds the weight.",
+      "Rounding your back instead of hinging."
+    ],
+    "perSide": true
+  },
+  {
+    "id": "pistol_squat",
+    "name": "Pistol Squat",
+    "equipment": [
+      [
+        "bodyweight"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "pistol_squat",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 92
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 77
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 82,
+        "evidence": {
+          "source": "silva_patellar",
+          "finding": "Load index 0.58 for a full one-leg squat (moderate)"
+        }
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 84
+      },
+      {
+        "muscleId": "hip_flexors",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Stand on one leg with your other leg straight in front of you.",
+      "Reach your arms forward for balance.",
+      "Sit down as low as you can with your heel on the floor.",
+      "Drive up without touching your other foot down."
+    ],
+    "breathing": "Take a breath and brace before you lower. Breathe out as you stand.",
+    "mistakes": [
+      "Letting your knee cave in.",
+      "Lifting your heel. Hold a door frame while you learn."
+    ],
+    "compound": true,
+    "perSide": true
+  },
+  {
+    "id": "overhead_squat",
+    "name": "Barbell Overhead Squat",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "overhead_squat",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 84
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "primary",
+        "score": 70
+      },
+      {
+        "muscleId": "glutes",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 76
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 66
+      }
+    ],
+    "instructions": [
+      "Hold the bar overhead with a wide grip and straight arms.",
+      "Stand with your feet shoulder-width apart and brace.",
+      "Sit straight down while keeping the bar over the middle of your feet.",
+      "Drive up without letting the bar drift."
+    ],
+    "breathing": "Take a breath and brace before you lower. Breathe out as you stand.",
+    "mistakes": [
+      "Letting the bar drift forward.",
+      "Adding weight before you can do it with an empty bar."
+    ],
+    "setup": "Needs a rack or a way to get the bar overhead.",
+    "compound": true
+  },
+  {
+    "id": "barbell_power_clean",
+    "name": "Barbell Power Clean",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "power_clean",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 72
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 70
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 55
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 55
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 45
+      }
+    ],
+    "instructions": [
+      "Stand with the bar over your mid-foot, grip it just outside your legs and flatten your back.",
+      "Push the floor away and keep the bar close as it passes your knees.",
+      "Once it reaches mid-thigh, jump up hard and shrug.",
+      "Drop under the bar into a quarter squat and whip your elbows forward to catch it on your shoulders.",
+      "Stand up tall, then lower the bar under control."
+    ],
+    "breathing": "Take a big breath before the pull and breathe out once you have stood up.",
+    "mistakes": [
+      "Pulling with your arms before your hips have driven up.",
+      "Letting the bar swing out away from your body.",
+      "Catching it with your elbows pointing at the floor."
+    ],
+    "setup": "Learn it with an empty bar first. Bumper plates and floor space help.",
+    "compound": true
+  },
+  {
+    "id": "barbell_hang_clean",
+    "name": "Barbell Hang Clean",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "hang_clean",
+    "targets": [
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 76
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 70
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 52
+      }
+    ],
+    "instructions": [
+      "Stand holding the bar at your thighs, hands just outside your legs.",
+      "Push your hips back until the bar is just above your knees.",
+      "Drive your hips forward hard and shrug.",
+      "Dip your knees, bring your elbows forward and catch the bar on your shoulders.",
+      "Stand tall, then lower the bar to your thighs."
+    ],
+    "breathing": "Breathe in as you hinge and out as you stand with the bar.",
+    "mistakes": [
+      "Turning it into a reverse curl.",
+      "Rounding your back in the hinge.",
+      "Landing with your feet far wider than they started."
+    ],
+    "setup": "Start light. The speed matters more than the weight.",
+    "compound": true
+  },
+  {
+    "id": "barbell_squat_clean",
+    "name": "Barbell Squat Clean",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "squat_clean",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 84
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 82
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 66
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 72
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 45
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 72
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 70
+      }
+    ],
+    "instructions": [
+      "Set up as for a deadlift, with your hips a little lower.",
+      "Push through the floor and keep the bar close.",
+      "Extend your hips, knees and ankles fully, then shrug.",
+      "Pull yourself down into a full front squat and catch the bar on your shoulders.",
+      "Drive up out of the squat with your elbows high."
+    ],
+    "breathing": "Hold your breath from the floor to the catch, then breathe out as you stand.",
+    "mistakes": [
+      "Dropping under before your hips are fully extended.",
+      "Letting your elbows fall in the squat.",
+      "Rounding your upper back in the catch."
+    ],
+    "setup": "Be comfortable with a front squat and a power clean first.",
+    "compound": true
+  },
+  {
+    "id": "barbell_clean_and_jerk",
+    "name": "Barbell Clean and Jerk",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "clean_and_jerk",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "secondary",
+        "score": 64
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 66
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 70
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 45
+      }
+    ],
+    "instructions": [
+      "Clean the bar from the floor to your shoulders and stand up.",
+      "Set your feet under your hips and take a breath.",
+      "Dip straight down a few centimetres, then drive up hard with your legs.",
+      "Punch the bar overhead as you split one foot forward and one back.",
+      "Bring your feet back together with the bar locked out overhead."
+    ],
+    "breathing": "Breathe and brace again at your shoulders before the jerk.",
+    "mistakes": [
+      "Pressing the bar up with your arms and not driving with your legs.",
+      "Dipping forward onto your toes.",
+      "Letting your back arch when the bar is overhead."
+    ],
+    "setup": "Learn the clean and the push press separately first. Use bumper plates.",
+    "compound": true
+  },
+  {
+    "id": "barbell_power_snatch",
+    "name": "Barbell Power Snatch",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "power_snatch",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 82
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 72
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "rotator_cuff",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 55
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 48
+      }
+    ],
+    "instructions": [
+      "Take a wide grip, set your back flat and stand over the bar.",
+      "Push the floor away and keep the bar close to your legs.",
+      "When it reaches your hips, jump up hard and shrug.",
+      "Pull yourself under and punch the bar straight overhead into a quarter squat.",
+      "Stand up with your arms locked, then lower it with control."
+    ],
+    "breathing": "Take a big breath before the pull and breathe out once you are standing.",
+    "mistakes": [
+      "Swinging the bar around in a big arc.",
+      "Pressing it out with bent arms at the top.",
+      "Starting with more weight than you can hold steady overhead."
+    ],
+    "setup": "Needs good shoulder mobility. Practise with an empty bar.",
+    "compound": true
+  },
+  {
+    "id": "barbell_push_press",
+    "name": "Barbell Push Press",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "push_press",
+    "targets": [
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "primary",
+        "score": 72
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 60
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "glutes",
+        "role": "secondary",
+        "score": 45
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 42
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 48
+      }
+    ],
+    "instructions": [
+      "Rest the bar on the front of your shoulders with your elbows just ahead of it.",
+      "Dip straight down a few centimetres by bending your knees.",
+      "Drive up fast and use that push to send the bar overhead.",
+      "Lock out over your mid-foot, then lower it to your shoulders."
+    ],
+    "breathing": "Breathe in and brace at the bottom, and out as the bar goes up.",
+    "mistakes": [
+      "Leaning back as you press.",
+      "Dipping too deep or too slowly.",
+      "Pressing before your legs have finished."
+    ],
+    "setup": "Start from a rack if you have one.",
+    "compound": true
+  },
+  {
+    "id": "barbell_thruster",
+    "name": "Barbell Thruster",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "thruster",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 82
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 76
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 64
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 66
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 62
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Hold the bar on the front of your shoulders with your elbows up.",
+      "Squat until your thighs are about level with the floor.",
+      "Drive up hard and let that speed carry the bar overhead.",
+      "Lock out, then bring the bar to your shoulders as you start the next squat."
+    ],
+    "breathing": "Breathe in on the way down and out as you press.",
+    "mistakes": [
+      "Pausing at the top so the squat no longer helps the press.",
+      "Letting your heels lift.",
+      "Dropping your elbows in the squat."
+    ],
+    "compound": true
+  },
+  {
+    "id": "barbell_front_squat",
+    "name": "Barbell Front Squat",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "front_squat",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 92
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 72
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 42
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 78
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 74
+      }
+    ],
+    "instructions": [
+      "Rest the bar on the front of your shoulders with your elbows high.",
+      "Brace and sit straight down between your hips.",
+      "Go as low as you can with your chest up and heels down.",
+      "Push through your whole foot and keep your elbows high as you stand."
+    ],
+    "breathing": "Breathe in and brace before you go down, and out near the top.",
+    "mistakes": [
+      "Letting your elbows drop so the bar rolls forward.",
+      "Tipping your chest forward.",
+      "Lifting your heels."
+    ],
+    "setup": "Needs a rack.",
+    "compound": true
+  },
+  {
+    "id": "barbell_sumo_deadlift",
+    "name": "Barbell Sumo Deadlift",
+    "equipment": [
+      [
+        "barbells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "sumo_deadlift",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "adductors",
+        "role": "primary",
+        "score": 76
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 66
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "secondary",
+        "score": 64
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 64
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Stand wide with your toes turned out and the bar over your mid-foot.",
+      "Grip the bar inside your knees with straight arms.",
+      "Drop your hips, lift your chest and push your knees out.",
+      "Push the floor apart and stand up with the bar close.",
+      "Lower it the same way."
+    ],
+    "breathing": "Breathe in and brace before each lift, and out at the top.",
+    "mistakes": [
+      "Letting your knees cave in.",
+      "Your hips shooting up before the bar moves.",
+      "Rounding your lower back."
+    ],
+    "compound": true
+  },
+  {
+    "id": "kettlebell_deadlift",
+    "name": "Kettlebell Deadlift",
+    "equipment": [
+      [
+        "kettlebells"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "kb_deadlift",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 70
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 45
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Stand with the kettlebell between your feet.",
+      "Push your hips back and grip the handle with both hands.",
+      "Flatten your back and pull your shoulders down.",
+      "Push the floor away and stand tall.",
+      "Hinge back down and tap the bell on the floor."
+    ],
+    "breathing": "Breathe in on the way down and out as you stand.",
+    "mistakes": [
+      "Squatting it up and not hinging at your hips.",
+      "Rounding your back to reach the handle.",
+      "Leaning back at the top."
+    ],
+    "compound": true
+  },
+  {
+    "id": "kettlebell_clean",
+    "name": "Kettlebell Clean",
+    "equipment": [
+      [
+        "kettlebells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "kb_clean",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 72
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 60
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 60
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 45
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 45
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Stand with the kettlebell just in front of your feet and grip it with one hand.",
+      "Hike it back between your legs.",
+      "Snap your hips forward and keep your elbow close to your side.",
+      "Guide your hand around the bell so it rolls softly onto your forearm at shoulder height.",
+      "Swing it back down and repeat, then change hands."
+    ],
+    "breathing": "Breathe in as the bell swings back and out as it reaches your shoulder.",
+    "mistakes": [
+      "Letting the bell flip over and bang your forearm.",
+      "Curling it up with your arm.",
+      "Swinging it far out in front."
+    ],
+    "setup": "Learn the kettlebell swing first.",
+    "compound": true,
+    "perSide": true
+  },
+  {
+    "id": "kettlebell_clean_and_press",
+    "name": "Kettlebell Clean and Press",
+    "equipment": [
+      [
+        "kettlebells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "kb_clean_press",
+    "targets": [
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 62
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 66
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "rotator_cuff",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 46
+      }
+    ],
+    "instructions": [
+      "Clean the kettlebell to your shoulder.",
+      "Pause with your forearm upright and your ribs down.",
+      "Squeeze your glutes and press the bell overhead.",
+      "Lower it to your shoulder, then swing it down for the next rep."
+    ],
+    "breathing": "Breathe out as you press and in as the bell comes down.",
+    "mistakes": [
+      "Leaning sideways to get the bell up.",
+      "Rushing the press before the bell is still.",
+      "Bending your wrist back."
+    ],
+    "compound": true,
+    "perSide": true
+  },
+  {
+    "id": "kettlebell_snatch",
+    "name": "Kettlebell Snatch",
+    "equipment": [
+      [
+        "kettlebells"
+      ]
+    ],
+    "difficulty": "Expert",
+    "demo": "kb_snatch",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 82
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 68
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 64
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 66
+      },
+      {
+        "muscleId": "rotator_cuff",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 46
+      }
+    ],
+    "instructions": [
+      "Grip the kettlebell with one hand and hike it back between your legs.",
+      "Snap your hips forward to send the bell up.",
+      "Keep it close, with your elbow high and bent.",
+      "As it floats past your head, punch your hand up through the handle.",
+      "Lock out overhead, then let it fall back into the swing."
+    ],
+    "breathing": "Breathe in as the bell drops and out sharply as your hips snap.",
+    "mistakes": [
+      "Letting the bell crash onto your forearm.",
+      "Swinging it up with a straight arm.",
+      "Losing a flat back on the way down."
+    ],
+    "setup": "Be confident with one-arm swings and cleans first.",
+    "compound": true,
+    "perSide": true
+  },
+  {
+    "id": "dumbbell_snatch",
+    "name": "Dumbbell Snatch",
+    "equipment": [
+      [
+        "dumbbells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "dumbbell_snatch",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 72
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 64
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "rotator_cuff",
+        "role": "secondary",
+        "score": 46
+      }
+    ],
+    "instructions": [
+      "Stand over one dumbbell and grip it with a flat back.",
+      "Push through the floor and keep the dumbbell close to your body.",
+      "Extend your hips hard and pull your elbow high.",
+      "Turn your hand over and punch the dumbbell overhead as you dip your knees.",
+      "Stand tall, lower it with control and change arms."
+    ],
+    "breathing": "Breathe in before the pull and out as you lock out.",
+    "mistakes": [
+      "Pulling only with your arm.",
+      "Rounding your back to reach the floor.",
+      "Pressing it slowly overhead."
+    ],
+    "compound": true,
+    "perSide": true
+  },
+  {
+    "id": "dumbbell_hang_clean",
+    "name": "Dumbbell Hang Clean",
+    "equipment": [
+      [
+        "dumbbells"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "dumbbell_hang_clean",
+    "targets": [
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 64
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 60
+      },
+      {
+        "muscleId": "quadriceps",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 42
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 44
+      }
+    ],
+    "instructions": [
+      "Stand holding dumbbells at your sides, palms facing in.",
+      "Push your hips back until the dumbbells reach your knees.",
+      "Drive your hips forward and shrug hard.",
+      "Bring your elbows under and catch the dumbbells at your shoulders with soft knees.",
+      "Stand tall, then lower them to your sides."
+    ],
+    "breathing": "Breathe in as you hinge and out as you catch.",
+    "mistakes": [
+      "Curling the dumbbells up.",
+      "Letting them swing away from you.",
+      "Landing on stiff legs."
+    ],
+    "compound": true
+  },
+  {
+    "id": "dumbbell_thruster",
+    "name": "Dumbbell Thruster",
+    "equipment": [
+      [
+        "dumbbells"
+      ],
+      [
+        "kettlebells"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "dumbbell_thruster",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 72
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 68
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 70
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Hold the weights at your shoulders with your palms facing each other.",
+      "Squat until your thighs are about level with the floor.",
+      "Stand up fast and press the weights overhead in one move.",
+      "Lower them to your shoulders as you go into the next squat."
+    ],
+    "breathing": "Breathe in on the way down and out as you press.",
+    "mistakes": [
+      "Stopping between the squat and the press.",
+      "Letting your heels lift.",
+      "Arching your lower back overhead."
+    ],
+    "setup": "Start light. It gets tiring quickly.",
+    "compound": true
   }
 ]
