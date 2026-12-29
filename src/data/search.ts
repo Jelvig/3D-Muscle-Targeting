@@ -6,6 +6,7 @@ const EQUIPMENT_WORDS: Partial<Record<EquipmentId, string>> = {
   bodyweight: 'body weight no equipment calisthenics',
   resistance_bands: 'resistance elastic',
   cables: 'cable machine pulley',
+  machines: 'gym machine plate loaded selectorized',
   pull_up_bar: 'pullup chin',
 }
 const MUSCLE_WORDS: Record<string, string> = {

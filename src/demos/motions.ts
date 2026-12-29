@@ -20,6 +20,23 @@ export type Prop =
   | { kind: 'overheadBar' }
   | { kind: 'dipBars' }
   | { kind: 'table'; x: number; y: number }
+  // Parts of gym machines. The ones without a position stay with the body.
+  /** A sloped pad or plate. */
+  | { kind: 'slab'; from: Pt; to: Pt; wide?: number }
+  /** The frame and its weight plates. */
+  | { kind: 'stack'; x: number; high?: number }
+  /** Pads that hold the back, the chest, the shoulders or the knees. */
+  | { kind: 'pad'; at: 'back' | 'chest' | 'shoulders' | 'kneesOut' | 'kneesIn' | 'underKnees' }
+  /** A round pad on the shins or behind the ankles, on an arm that turns at the knee. */
+  | { kind: 'roller'; at: 'shins' | 'heels'; loose?: boolean }
+  /** A round pad that stays put. */
+  | { kind: 'bolster'; at: Pt }
+  /** Handles on arms that turn around a fixed point. `swing` arms hang the handles from above. */
+  | { kind: 'levers'; from: P3; swing?: boolean }
+  /** The plate the feet push, sliding on rails. */
+  | { kind: 'sled' }
+  /** A bar on upright rails. */
+  | { kind: 'smith' }
 
 interface Shared {
   /** `pingpong` goes there and back, `cycle` runs round in a loop, `hold` barely moves. */
@@ -28,6 +45,8 @@ interface Shared {
   seconds?: number
   style?: Style
   props?: Prop[]
+  /** The side to show first, when the machine hides the body from the other one. */
+  view?: 'front' | 'back'
   /** When each frame is reached, from 0 to 1. For lifts with more than two stages. */
   times?: number[]
   /** Changes for one kind of gear, such as a barbell on the back in place of weights at the sides. */
@@ -479,6 +498,110 @@ export const motions: Record<string, Motion> = {
     [{}, { lift: 0.06, hand: [0.3, 0.96, 0.12] }],
     [each, line([0, 0.1, 0.6], 'hands', { bar: 0.32, only: ['cables'] })],
     { style: { palm: 90, hold: 'bar' }, withGear: { barbells: { style: PALMS_DOWN }, cables: { style: PALMS_DOWN } } },
+  ),
+
+  // ----- Gym machines
+  machine_chest_press: free(
+    { ...seatFree, lean: [-8, -8], hand: [0.36, 0.98, 0.14], elbow: [0.8, -0.5, -0.6] },
+    [{}, { hand: [0.25, 1.02, 0.44] }],
+    [freeSeat, { kind: 'pad', at: 'back' }, { kind: 'stack', x: -0.62 }, { kind: 'levers', from: [0.46, 1.6, -0.2] }],
+    { style: { palm: 175, hold: 'bar' } },
+  ),
+  pec_deck: free(
+    { ...seatFree, lean: [-6, -6], hand: [0.68, 0.98, 0.12], elbow: [0.4, -0.7, -0.8] },
+    [{}, { hand: [0.08, 1.0, 0.46] }],
+    [freeSeat, { kind: 'pad', at: 'back' }, { kind: 'stack', x: -0.62 }, { kind: 'levers', from: [0.16, 1.55, -0.3], swing: true }],
+    { style: { palm: 90 } },
+  ),
+  machine_rear_fly: free(
+    { ...seatFree, lean: [4, 4], hand: [0.1, 1.02, 0.52], elbow: [0.8, -0.4, 0] },
+    [{}, { hand: [0.7, 1.02, 0.02] }],
+    [freeSeat, { kind: 'pad', at: 'chest' }, { kind: 'stack', x: 0.85 }, { kind: 'levers', from: [0.12, 1.55, 0.3], swing: true }],
+    { style: { palm: 90 } },
+  ),
+  machine_shoulder_press: free(
+    { ...seatFree, lean: [-6, -6], hand: [0.38, 1.12, 0.04], elbow: [0.7, -1, 0.1] },
+    [{}, { hand: [0.26, 1.54, 0.0] }],
+    [freeSeat, { kind: 'pad', at: 'back' }, { kind: 'stack', x: -0.7 }, { kind: 'levers', from: [0.46, 0.95, -0.62] }],
+    { style: { palm: 160, hold: 'bar' } },
+  ),
+  machine_row: free(
+    { ...seatFree, lean: [2, 2], hand: [0.2, 0.94, 0.46], elbow: [0.3, -0.5, -1] },
+    [{}, { hand: [0.26, 0.86, 0.06] }],
+    [freeSeat, { kind: 'pad', at: 'chest' }, { kind: 'stack', x: 0.85 }, { kind: 'levers', from: [0.34, 0.3, 0.62] }],
+    { style: { palm: 90 } },
+  ),
+  assisted_pull_up: free(
+    { ...hangFree, leg: [6, -84], toe: -40, hand: [0.32, 2.05, 0.03], elbow: [1, -0.8, 0.1] },
+    [{}, { hip: [0, 1.36, -0.04], lean: [-6, -10] }],
+    [{ kind: 'overheadBar' }, { kind: 'pad', at: 'underKnees' }, { kind: 'stack', x: 0.62 }],
+    { style: onBar(175) },
+  ),
+  machine_crunch: planar(
+    { hip: [-0.2, 0.52], t: [-4, -4], foot: [0.24, 0.075], handChest: [0.16, 0.06], pole: [0.8, -1], toe: 0 },
+    [{}, { t: [10, 50] }],
+    [seat, { kind: 'stack', x: -0.72 }, { kind: 'levers', from: [0.44, 0.95, -0.52] }, { kind: 'bolster', at: [0.34, 0.26] }],
+    { style: { palm: 90, width: 0.24, flare: 0.3 } },
+  ),
+  back_extension: planar(
+    { hip: [0.1, 0.95], t: [45, 45], foot: [-0.5, 0.35], toe: -45, handChest: [0.16, -0.1], pole: [0.6, -1] },
+    [{}, { t: [92, 108] }],
+    [{ kind: 'slab', from: [-0.09, 0.56], to: [0.14, 0.8], wide: 0.36 }, { kind: 'slab', from: [-0.675, 0.385], to: [-0.455, 0.165], wide: 0.4 }, { kind: 'roller', at: 'heels', loose: true }],
+    { style: { palm: 90, width: 0.08, grip: 0.3, flare: 0.8 } },
+  ),
+  leg_press: planar(
+    { hip: [-0.3, 0.34], t: [-50, -50], foot: [0.28, 0.92], toe: 135, handHip: [0.02, -0.02] },
+    [{}, { foot: [0.03, 0.67] }],
+    [{ kind: 'pad', at: 'back' }, { kind: 'slab', from: [-0.36, 0.2], to: [0.02, 0.26], wide: 0.4 }, { kind: 'sled' }],
+    { style: { palm: 90, width: 0.27 } },
+  ),
+  hack_squat: planar(
+    { hip: [-0.1, 1.0], t: [-24, -24], foot: [0.26, 0.2], toe: 14, handChest: [0.17, 0.02], pole: [0.8, -1] },
+    [{}, { hip: [0.1, 0.55] }],
+    [{ kind: 'pad', at: 'back' }, { kind: 'pad', at: 'shoulders' }, { kind: 'slab', from: [0.1, 0.065], to: [0.52, 0.17], wide: 0.6 }],
+    { style: { palm: 90, width: 0.24 } },
+  ),
+  leg_extension: planar(
+    { hip: [-0.2, 0.57], t: [-12, -12], leg: [88, -8], toe: 0, hand: [-0.2, 0.46] },
+    [{}, { leg: [88, 80] }],
+    [{ kind: 'bench', x: -0.42, y: 0.45, w: 0.54, wide: 0.4 }, { kind: 'pad', at: 'back' }, { kind: 'roller', at: 'shins' }, { kind: 'stack', x: -0.8 }],
+    { style: { palm: 90, width: 0.27 } },
+  ),
+  seated_leg_curl: planar(
+    { hip: [-0.2, 0.57], t: [-12, -12], leg: [88, 74], toe: 0, hand: [-0.2, 0.46] },
+    [{}, { leg: [88, -28] }],
+    [{ kind: 'bench', x: -0.42, y: 0.45, w: 0.46, wide: 0.4 }, { kind: 'pad', at: 'back' }, { kind: 'roller', at: 'heels' }, { kind: 'bolster', at: [0.12, 0.725] }, { kind: 'stack', x: -0.8 }],
+    { style: { palm: 90, width: 0.27 } },
+  ),
+  lying_leg_curl: planar(
+    { hip: [0.0, 0.782], t: [90, 88], leg: [-92, -92], toe: 0, hand: [0.66, 0.5], pole: [-0.2, -1] },
+    [{}, { leg: [-92, -200] }],
+    [{ kind: 'bench', x: -0.38, y: 0.63, w: 0.92, wide: 0.36 }, { kind: 'roller', at: 'heels' }, { kind: 'stack', x: 0.95 }],
+    { style: { palm: 175, width: 0.22 } },
+  ),
+  machine_abduction: free(
+    { ...seatFree, lean: [-10, -10], hand: [0.27, 0.5, -0.1], foot: [0.13, 0.16, 0.3], knee: [0, 1, 0.6], turnout: 6 },
+    [{}, { foot: [0.44, 0.16, 0.2], turnout: 40 }],
+    [freeSeat, { kind: 'pad', at: 'back' }, { kind: 'pad', at: 'kneesOut' }, { kind: 'stack', x: -0.68 }],
+    { view: 'front', style: { palm: 90 } },
+  ),
+  machine_adduction: free(
+    { ...seatFree, lean: [-10, -10], hand: [0.27, 0.5, -0.1], foot: [0.44, 0.16, 0.2], knee: [0, 1, 0.6], turnout: 40 },
+    [{}, { foot: [0.15, 0.16, 0.3], turnout: 6 }],
+    [freeSeat, { kind: 'pad', at: 'back' }, { kind: 'pad', at: 'kneesIn' }, { kind: 'stack', x: -0.68 }],
+    { style: { palm: 90 } },
+  ),
+  machine_calf_raise: planar(
+    { hip: [0, 1.055], t: [0, 0], foot: [0, 0.218], toe: 16, handChest: [0.24, -0.02], pole: [0.3, -1] },
+    [{}, { hip: [0, 1.14], foot: [0.01, 0.296], toe: -28 }],
+    [{ kind: 'box', x: 0.1, y: 0.18, w: 0.3 }, { kind: 'pad', at: 'shoulders' }, { kind: 'stack', x: 0.72, high: 1.85 }],
+    { seconds: 4, style: { palm: 90, width: 0.16 } },
+  ),
+  smith_squat: planar(
+    { ...stand, foot: [0.08, 0.075], handChest: [-0.096, 0.1] },
+    [{}, { hip: [-0.235, 0.47], t: [22, 22] }],
+    [{ kind: 'smith' }],
+    { style: onBar(175, { width: 0.36, flare: 0.5, bend: { elbow: -1 } }) },
   ),
 
   // ----- Core

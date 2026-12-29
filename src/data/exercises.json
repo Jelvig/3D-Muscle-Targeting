@@ -7999,5 +7999,792 @@
     ],
     "setup": "Start light. It gets tiring quickly.",
     "compound": true
+  },
+  {
+    "id": "machine_leg_press",
+    "name": "Leg Press",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "leg_press",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 88
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 64
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "secondary",
+        "score": 36
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 26
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 74
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 66
+      }
+    ],
+    "instructions": [
+      "Sit with your back and hips flat on the pads and your feet hip-width on the plate.",
+      "Push the plate up a little and release the safety handles.",
+      "Lower it until your knees are bent to about a right angle and your hips stay down.",
+      "Push through your whole foot until your legs are almost straight."
+    ],
+    "breathing": "Breathe in as you lower and out as you push.",
+    "mistakes": [
+      "Letting your lower back curl off the pad.",
+      "Locking your knees hard at the top."
+    ],
+    "setup": "Needs a leg press machine.",
+    "compound": true
+  },
+  {
+    "id": "machine_hack_squat",
+    "name": "Hack Squat",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Intermediate",
+    "demo": "hack_squat",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 91
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 62
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "secondary",
+        "score": 32
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 24
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 80
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 72
+      }
+    ],
+    "instructions": [
+      "Stand with your back on the pad, shoulders under the shoulder pads and feet a little ahead of you.",
+      "Release the safety handles.",
+      "Bend your knees and slide down until your thighs are about level with the plate.",
+      "Push the plate away to stand without snapping your knees straight."
+    ],
+    "breathing": "Breathe in as you lower and out as you push.",
+    "mistakes": [
+      "Letting your heels lift.",
+      "Letting your knees fall inward."
+    ],
+    "setup": "Needs a hack squat machine.",
+    "compound": true
+  },
+  {
+    "id": "machine_leg_extension",
+    "name": "Leg Extension",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "leg_extension",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 85
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 70
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 68
+      },
+      {
+        "muscleId": "hip_flexors",
+        "role": "secondary",
+        "score": 24
+      }
+    ],
+    "instructions": [
+      "Line your knees up with the turning point of the machine and rest the pad on your lower shins.",
+      "Hold the handles and sit back against the pad.",
+      "Straighten your knees until your legs are almost level.",
+      "Lower slowly until your knees are bent again."
+    ],
+    "breathing": "Breathe out as you lift and in as you lower.",
+    "mistakes": [
+      "Swinging the weight up.",
+      "Letting the weight drop on the way down."
+    ],
+    "setup": "Needs a leg extension machine."
+  },
+  {
+    "id": "machine_seated_leg_curl",
+    "name": "Seated Leg Curl",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "seated_leg_curl",
+    "targets": [
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 36
+      }
+    ],
+    "instructions": [
+      "Line your knees up with the turning point of the machine, with the pad behind your ankles.",
+      "Lower the thigh pad so your legs stay put.",
+      "Pull your heels down and back as far as you can.",
+      "Let your legs rise slowly until they are almost straight."
+    ],
+    "breathing": "Breathe out as you pull and in as you return.",
+    "mistakes": [
+      "Letting your hips slide forward.",
+      "Letting the weight pull your legs up fast."
+    ],
+    "setup": "Needs a seated leg curl machine."
+  },
+  {
+    "id": "machine_lying_leg_curl",
+    "name": "Lying Leg Curl",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "lying_leg_curl",
+    "targets": [
+      {
+        "muscleId": "hamstrings",
+        "role": "primary",
+        "score": 84
+      },
+      {
+        "muscleId": "calves",
+        "role": "secondary",
+        "score": 38
+      },
+      {
+        "muscleId": "glutes",
+        "role": "secondary",
+        "score": 24
+      }
+    ],
+    "instructions": [
+      "Lie face down with your knees just past the edge of the pad and the roller behind your ankles.",
+      "Hold the handles and press your hips into the pad.",
+      "Curl your heels toward your backside.",
+      "Lower slowly until your legs are almost straight."
+    ],
+    "breathing": "Breathe out as you pull and in as you return.",
+    "mistakes": [
+      "Lifting your hips off the pad.",
+      "Dropping the weight."
+    ],
+    "setup": "Needs a lying leg curl machine."
+  },
+  {
+    "id": "machine_hip_abduction",
+    "name": "Hip Abduction Machine",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "machine_abduction",
+    "targets": [
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 66
+      }
+    ],
+    "instructions": [
+      "Sit tall with the pads on the outside of your knees.",
+      "Hold the handles and keep your back on the pad.",
+      "Push your knees apart as far as is comfortable.",
+      "Bring them back together slowly."
+    ],
+    "breathing": "Breathe out as you push and in as you return.",
+    "mistakes": [
+      "Rocking your body to move the weight.",
+      "Letting the pads slam back."
+    ],
+    "setup": "Needs a hip abduction machine."
+  },
+  {
+    "id": "machine_hip_adduction",
+    "name": "Hip Adduction Machine",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "machine_adduction",
+    "targets": [
+      {
+        "muscleId": "adductors",
+        "role": "primary",
+        "score": 86
+      }
+    ],
+    "instructions": [
+      "Set the start width so you feel a mild stretch and no pain.",
+      "Sit tall with the pads on the inside of your knees.",
+      "Squeeze your knees together.",
+      "Open slowly back to the start."
+    ],
+    "breathing": "Breathe out as you squeeze and in as you open.",
+    "mistakes": [
+      "Starting wider than your hips allow.",
+      "Letting the pads pull your legs open fast."
+    ],
+    "setup": "Needs a hip adduction machine."
+  },
+  {
+    "id": "machine_calf_raise",
+    "name": "Standing Calf Raise Machine",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "machine_calf_raise",
+    "targets": [
+      {
+        "muscleId": "calves",
+        "role": "primary",
+        "score": 88
+      },
+      {
+        "muscleId": "achilles_tendon",
+        "role": "secondary",
+        "score": 82
+      }
+    ],
+    "instructions": [
+      "Stand with the balls of your feet on the step and your shoulders under the pads.",
+      "Keep your knees straight but not locked.",
+      "Lower your heels until you feel a stretch.",
+      "Rise as high as you can, pause, then lower slowly."
+    ],
+    "breathing": "Breathe out as you rise and in as you lower.",
+    "mistakes": [
+      "Bouncing at the bottom.",
+      "Bending your knees to help."
+    ],
+    "setup": "Needs a standing calf raise machine."
+  },
+  {
+    "id": "smith_machine_squat",
+    "name": "Smith Machine Squat",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "smith_squat",
+    "targets": [
+      {
+        "muscleId": "quadriceps",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 62
+      },
+      {
+        "muscleId": "adductors",
+        "role": "secondary",
+        "score": 46
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "secondary",
+        "score": 32
+      },
+      {
+        "muscleId": "erector_spinae",
+        "role": "secondary",
+        "score": 30
+      },
+      {
+        "muscleId": "quadriceps_tendon",
+        "role": "secondary",
+        "score": 74
+      },
+      {
+        "muscleId": "patellar_tendon",
+        "role": "secondary",
+        "score": 66
+      }
+    ],
+    "instructions": [
+      "Set the bar at upper chest height and the safety stops just below your lowest position.",
+      "Rest the bar on your upper back and stand with your feet slightly ahead of it.",
+      "Turn the bar to unhook it, then sit down until your thighs are about level.",
+      "Push the floor away to stand, and hook the bar when you finish."
+    ],
+    "breathing": "Take a breath and brace before you lower. Breathe out as you stand.",
+    "mistakes": [
+      "Resting the bar on your neck.",
+      "Leaving the safety stops unset."
+    ],
+    "setup": "Needs a Smith machine.",
+    "compound": true
+  },
+  {
+    "id": "machine_chest_press",
+    "name": "Chest Press Machine",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "machine_chest_press",
+    "targets": [
+      {
+        "muscleId": "pectoralis_major",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 52
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 36
+      }
+    ],
+    "instructions": [
+      "Set the seat so the handles are level with the middle of your chest.",
+      "Sit with your back on the pad and your shoulder blades pulled together.",
+      "Press the handles forward until your arms are almost straight.",
+      "Return slowly until you feel a stretch across your chest."
+    ],
+    "breathing": "Breathe out as you push and in as you return.",
+    "mistakes": [
+      "Setting the seat so low that you press upward.",
+      "Letting your shoulders roll forward."
+    ],
+    "setup": "Needs a chest press machine.",
+    "compound": true
+  },
+  {
+    "id": "machine_pec_deck",
+    "name": "Pec Deck Fly",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "pec_deck",
+    "targets": [
+      {
+        "muscleId": "pectoralis_major",
+        "role": "primary",
+        "score": 88
+      },
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 34
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 32
+      }
+    ],
+    "instructions": [
+      "Set the seat so your hands are level with your chest.",
+      "Hold the handles with your elbows slightly bent.",
+      "Bring the handles together in front of your chest.",
+      "Open slowly until you feel a mild stretch."
+    ],
+    "breathing": "Breathe out as you squeeze and in as you open.",
+    "mistakes": [
+      "Opening so far that your shoulders hurt.",
+      "Bending and straightening your elbows to help."
+    ],
+    "setup": "Needs a pec deck or fly machine."
+  },
+  {
+    "id": "machine_rear_delt_fly",
+    "name": "Reverse Pec Deck",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "machine_rear_fly",
+    "targets": [
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "secondary",
+        "score": 58
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "rotator_cuff",
+        "role": "secondary",
+        "score": 44
+      }
+    ],
+    "instructions": [
+      "Sit facing the pad with your chest against it.",
+      "Hold the handles at shoulder height with your elbows slightly bent.",
+      "Open your arms out and back until they are in line with your shoulders.",
+      "Return slowly without letting the weight rest."
+    ],
+    "breathing": "Breathe out as you open and in as you return.",
+    "mistakes": [
+      "Shrugging your shoulders.",
+      "Leaning back off the pad."
+    ],
+    "setup": "Needs a pec deck that also works in reverse."
+  },
+  {
+    "id": "machine_shoulder_press",
+    "name": "Shoulder Press Machine",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "machine_shoulder_press",
+    "targets": [
+      {
+        "muscleId": "anterior_deltoid",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "lateral_deltoid",
+        "role": "primary",
+        "score": 60
+      },
+      {
+        "muscleId": "triceps_brachii",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 40
+      },
+      {
+        "muscleId": "rotator_cuff_tendons",
+        "role": "secondary",
+        "score": 42
+      }
+    ],
+    "instructions": [
+      "Set the seat so the handles start at about shoulder height.",
+      "Sit with your back on the pad and your feet flat.",
+      "Press the handles up until your arms are almost straight.",
+      "Lower slowly back to shoulder height."
+    ],
+    "breathing": "Breathe out as you push and in as you return.",
+    "mistakes": [
+      "Arching your lower back off the pad.",
+      "Lowering further than your shoulders allow."
+    ],
+    "setup": "Needs a shoulder press machine.",
+    "compound": true
+  },
+  {
+    "id": "machine_row",
+    "name": "Chest-Supported Row Machine",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "machine_row",
+    "targets": [
+      {
+        "muscleId": "rhomboids",
+        "role": "primary",
+        "score": 86
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "primary",
+        "score": 72
+      },
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "primary",
+        "score": 72
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 48
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 40
+      }
+    ],
+    "instructions": [
+      "Set the seat so the handles are level with your lower chest.",
+      "Rest your chest on the pad and reach for the handles.",
+      "Pull your elbows back and squeeze your shoulder blades together.",
+      "Let your arms straighten slowly."
+    ],
+    "breathing": "Breathe out as you pull and in as you return.",
+    "mistakes": [
+      "Lifting your chest off the pad.",
+      "Shrugging as you pull."
+    ],
+    "setup": "Needs a seated row machine with a chest pad.",
+    "compound": true
+  },
+  {
+    "id": "machine_assisted_pull_up",
+    "name": "Assisted Pull-Up Machine",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "assisted_pull_up",
+    "targets": [
+      {
+        "muscleId": "latissimus_dorsi",
+        "role": "primary",
+        "score": 78
+      },
+      {
+        "muscleId": "biceps_brachii",
+        "role": "secondary",
+        "score": 54
+      },
+      {
+        "muscleId": "rhomboids",
+        "role": "secondary",
+        "score": 56
+      },
+      {
+        "muscleId": "trapezius",
+        "role": "secondary",
+        "score": 50
+      },
+      {
+        "muscleId": "forearms",
+        "role": "secondary",
+        "score": 42
+      },
+      {
+        "muscleId": "posterior_deltoid",
+        "role": "secondary",
+        "score": 42
+      },
+      {
+        "muscleId": "biceps_tendon",
+        "role": "secondary",
+        "score": 46
+      }
+    ],
+    "instructions": [
+      "Choose how much help you want. More weight on the stack makes it easier.",
+      "Hold the bar wider than your shoulders and kneel on the pad.",
+      "Pull your chest toward the bar, driving your elbows down.",
+      "Lower slowly until your arms are straight."
+    ],
+    "breathing": "Breathe out as you pull and in as you lower.",
+    "mistakes": [
+      "Dropping quickly at the bottom.",
+      "Stepping off the pad before it is all the way up."
+    ],
+    "setup": "Needs an assisted pull-up machine.",
+    "compound": true
+  },
+  {
+    "id": "machine_back_extension",
+    "name": "45-Degree Back Extension",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "back_extension",
+    "targets": [
+      {
+        "muscleId": "erector_spinae",
+        "role": "primary",
+        "score": 80
+      },
+      {
+        "muscleId": "glutes",
+        "role": "primary",
+        "score": 58
+      },
+      {
+        "muscleId": "hamstrings",
+        "role": "secondary",
+        "score": 56
+      }
+    ],
+    "instructions": [
+      "Set the pad just below your hips so you can bend freely.",
+      "Hook your heels under the roller and cross your arms on your chest.",
+      "Bend at your hips and lower your chest with a flat back.",
+      "Squeeze your glutes to rise until your body is straight."
+    ],
+    "breathing": "Breathe in as you lower and out as you rise.",
+    "mistakes": [
+      "Leaning back past straight at the top.",
+      "Swinging up fast."
+    ],
+    "setup": "Needs a back extension bench."
+  },
+  {
+    "id": "machine_ab_crunch",
+    "name": "Ab Crunch Machine",
+    "equipment": [
+      [
+        "machines"
+      ]
+    ],
+    "difficulty": "Beginner",
+    "demo": "machine_crunch",
+    "targets": [
+      {
+        "muscleId": "rectus_abdominis",
+        "role": "primary",
+        "score": 74
+      },
+      {
+        "muscleId": "obliques",
+        "role": "secondary",
+        "score": 44
+      },
+      {
+        "muscleId": "hip_flexors",
+        "role": "secondary",
+        "score": 30
+      }
+    ],
+    "instructions": [
+      "Sit back with your feet behind the roller and hold the handles by your shoulders.",
+      "Brace your middle.",
+      "Curl your ribs down toward your hips.",
+      "Rise slowly until you are sitting tall."
+    ],
+    "breathing": "Breathe out as you curl and in as you rise.",
+    "mistakes": [
+      "Pulling with your arms.",
+      "Folding at the hips with a straight back."
+    ],
+    "setup": "Needs an ab crunch machine."
   }
 ]

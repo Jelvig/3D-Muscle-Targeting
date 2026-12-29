@@ -5,6 +5,7 @@ export const EQUIPMENT_IDS = [
   'barbells',
   'resistance_bands',
   'cables',
+  'machines',
   'pull_up_bar',
   'dip_bar',
 ] as const

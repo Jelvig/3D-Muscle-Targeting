@@ -49,7 +49,7 @@ Plans are saved in the browser. Going down to fewer days keeps the extra ones as
 
 ## Add an exercise
 
-Add an entry to `src/data/exercises.json`. `equipment` lists alternatives: `[["dumbbells"], ["kettlebells"]]` means either one works, and `[["dip_bar", "dumbbells"]]` needs both. `demo` names a motion in `src/demos/motions.ts`. Set `timed` for holds and carries, which are planned in seconds, and `perSide` for one side at a time. `npm test` checks that everything lines up.
+Add an entry to `src/data/exercises.json`. `equipment` lists alternatives: `[["dumbbells"], ["kettlebells"]]` means either one works, and `[["dip_bar", "dumbbells"]]` needs both. `demo` names a motion in `src/demos/motions.ts`. Machine demos are built from parts such as `pad`, `roller`, `levers` and `stack` (see `Prop` in the same file). Set `timed` for holds and carries, which are planned in seconds, and `perSide` for one side at a time. `npm test` checks that everything lines up.
 
 ## Links
 
