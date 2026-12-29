@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf'
-import { exerciseById, muscleById, sideOf, topTarget, type EquipmentId, type Exercise } from '../data'
+import { exerciseById, sideOf, topTarget, type EquipmentId, type Exercise } from '../data'
 import { startAngle } from '../demos/DemoView'
 import { highlightsFor } from '../demos/highlights'
 import { motions } from '../demos/motions'
@@ -7,7 +7,8 @@ import { bodyAt } from '../demos/pose'
 import { loadStage, type DemoStage } from '../demos/stage'
 import { setText, showingGear } from '../exercises/gear'
 import { useStore } from '../state/store'
-import { blockNames, blockSeconds, dayName, daySeconds, itemsOf, loadsFor, minutes, restText, setsIn, WARM_UP, type Block, type Day, type Step } from './plan'
+import { amountText, goals, weightText, type Goal } from './goals'
+import { blockNames, blockSeconds, dayName, daySeconds, itemsOf, minutes, mostlyWorks, restOf, restText, setsIn, WARM_UP, type Block, type Day, type Step } from './plan'
 
 /** As wide as a phone, so it reads without zooming. Each day is one page, as tall as it needs to be. */
 const WIDTH = 390
@@ -20,50 +21,50 @@ const LINE = '#d5d8dc'
 const PANEL = '#f1f2f4'
 
 export const pdfName = (days: Day[]) => {
-  const name = days.length === 1 ? dayName(days[0]!) : 'Workout plan'
-  return `${name.replace(/[\\/:*?"<>|\p{Cc}]+/gu, ' ').replace(/^[\s.]+|\s+$/g, '') || 'Workout'}.pdf`
+  const name = days.length === 1 ? dayName(days[0]!) : 'My week'
+  return `${name.replace(/[\\/:*?"<>|\p{Cc}]+/gu, ' ').replace(/^[\s.]+|\s+$/g, '') || 'My week'}.pdf`
 }
 
-export async function planPdf(days: Day[]): Promise<Blob> {
+export async function planPdf(days: Day[], goal: Goal): Promise<Blob> {
   // Without 3D there are no pictures, and the plan is still worth having.
   const stage = await loadStage().catch(() => null)
   const full = days.filter((d) => d.blocks.length)
-  const heights = full.map((d) => drawDay(new jsPDF({ unit: 'pt', format: [WIDTH, 2000] }), d, null))
+  const heights = full.map((d) => drawDay(new jsPDF({ unit: 'pt', format: [WIDTH, 2000] }), d, goal, null))
   // jsPDF turns a page on its side unless the orientation agrees with its size.
   const page = (height: number) => ({ format: [WIDTH, height], orientation: WIDTH > height ? ('l' as const) : ('p' as const) })
   const doc = new jsPDF({ unit: 'pt', compress: true, ...page(heights[0]!) })
-  doc.setProperties({ title: full.length === 1 ? dayName(full[0]!) : 'Workout plan' })
+  doc.setProperties({ title: full.length === 1 ? dayName(full[0]!) : 'My week' })
   full.forEach((day, i) => {
     const { format, orientation } = page(heights[i]!)
     if (i) doc.addPage(format, orientation)
-    drawDay(doc, day, stage)
+    drawDay(doc, day, goal, stage)
   })
   return doc.output('blob')
 }
 
 /** Draws a day and returns how tall it came out. */
-function drawDay(doc: jsPDF, day: Day, stage: DemoStage | null): number {
+function drawDay(doc: jsPDF, day: Day, goal: Goal, stage: DemoStage | null): number {
   const names = blockNames(day)
   const right = WIDTH - EDGE
   let y = 40
 
   y = heading(doc, dayName(day), y)
   const sets = setsIn(day)
-  y = text(doc, `About ${minutes(daySeconds(day))}, ${sets} ${sets === 1 ? 'set' : 'sets'}`, EDGE, y + 4, { size: 14, width: right - EDGE })
-  const top = loadsFor(itemsOf(day)).filter((l) => l.load > 0 && muscleById.get(l.id)!.type === 'muscle').slice(0, 4)
-  y = text(doc, `Works mostly: ${top.map((l) => muscleById.get(l.id)!.commonName.toLowerCase()).join(', ')}`, EDGE, y + 2, { size: 12, color: SOFT, width: right - EDGE })
+  y = text(doc, `About ${minutes(daySeconds(day, goal))}, ${sets} ${sets === 1 ? 'set' : 'sets'}`, EDGE, y + 4, { size: 14, width: right - EDGE })
+  y = text(doc, `Works mostly: ${mostlyWorks(itemsOf(day), 4)}`, EDGE, y + 2, { size: 12, color: SOFT, width: right - EDGE })
+  y = text(doc, `Goal: ${goals[goal].label.toLowerCase()}. ${goals[goal].weight}`, EDGE, y + 2, { size: 12, color: SOFT, width: right - EDGE })
   y = text(doc, `Start with a ${WARM_UP / 60} minute warm-up.`, EDGE, y + 2, { size: 12, color: SOFT, width: right - EDGE })
   y += 14
 
   for (const block of day.blocks) {
     const name = names.get(block.id)
     if (name) {
-      const height = drawBlock(null, doc, block, name, y, stage)
+      const height = drawBlock(null, doc, block, goal, name, y, stage)
       doc.setFillColor(PANEL).roundedRect(EDGE - 8, y, WIDTH - 2 * EDGE + 16, height, 10, 10, 'F')
-      drawBlock(doc, doc, block, name, y, stage)
+      drawBlock(doc, doc, block, goal, name, y, stage)
       y += height + 14
     } else {
-      y = drawStep(doc, doc, block.steps[0]!, y, stage, single(block)) + 8
+      y = drawStep(doc, doc, block.steps[0]!, goal, y, stage, single(block, goal)) + 8
       doc.setDrawColor(LINE).setLineWidth(0.75).line(EDGE, y, right, y)
       y += 8
     }
@@ -74,36 +75,43 @@ function drawDay(doc: jsPDF, day: Day, stage: DemoStage | null): number {
   return y + 24
 }
 
-const single = ({ sets, rest }: Block) => ({ sets, note: sets > 1 && rest ? `Rest ${restText(rest)} between sets` : '' })
+const single = (block: Block, goal: Goal) => {
+  const rest = restOf(block, goal)
+  return { sets: block.sets, note: block.sets > 1 && rest ? `Rest ${restText(rest)} between sets` : '' }
+}
 
 /** With no `out` it only measures, so the panel behind can be drawn first. */
-function drawBlock(out: jsPDF | null, doc: jsPDF, block: Block, name: string, top: number, stage: DemoStage | null): number {
+function drawBlock(out: jsPDF | null, doc: jsPDF, block: Block, goal: Goal, name: string, top: number, stage: DemoStage | null): number {
   let y = top + PAD
   const width = WIDTH - 2 * EDGE
   y = text(doc, `${name}: ${block.sets} ${block.sets === 1 ? 'round' : 'rounds'}`, EDGE, y, { size: 17, bold: true, width, hidden: !out })
-  const rest = block.sets === 1 ? 'Do these back to back.' : `Do one set of each, back to back. ${block.rest ? `Rest ${restText(block.rest)}, then go again.` : 'Then go again with no rest.'}`
-  y = text(doc, `${rest} About ${minutes(blockSeconds(block))}.`, EDGE, y + 2, { size: 12, color: SOFT, width, hidden: !out }) + 8
+  const pause = restOf(block, goal)
+  const rest = block.sets === 1 ? 'Do these back to back.' : `Do one set of each, back to back. ${pause ? `Rest ${restText(pause)}, then go again.` : 'Then go again with no rest.'}`
+  y = text(doc, `${rest} About ${minutes(blockSeconds(block, goal))}.`, EDGE, y + 2, { size: 12, color: SOFT, width, hidden: !out }) + 8
   block.steps.forEach((step, i) => {
     if (i) {
       if (out) out.setDrawColor(LINE).setLineWidth(0.75).line(EDGE, y + 4, WIDTH - EDGE, y + 4)
       y += 8
     }
-    y = drawStep(out, doc, step, y, stage) + 4
+    y = drawStep(out, doc, step, goal, y, stage) + 4
   })
   return y + PAD - 6 - top
 }
 
-function drawStep(out: jsPDF | null, doc: jsPDF, step: Step, top: number, stage: DemoStage | null, alone?: { sets: number; note: string }): number {
+function drawStep(out: jsPDF | null, doc: jsPDF, step: Step, goal: Goal, top: number, stage: DemoStage | null, alone?: { sets: number; note: string }): number {
   const e = exerciseById.get(step.exerciseId)!
   const { equipment } = useStore.getState()
   const gear = showingGear(e, equipment, null)
   const left = WIDTH - EDGE - 2 * PICTURE - 4
   const width = left - EDGE - 10
   const hidden = !out
-  const amount = `${step.reps} ${e.timed ? 'seconds' : step.reps === 1 ? 'rep' : 'reps'}${e.perSide ? ' per side' : ''}`
+  const amount = amountText(e, goal)
+  // Only where it differs from the advice at the top of the page.
+  const tip = weightText(e, goal)
   let y = text(doc, e.name, EDGE, top + 2, { size: 14, bold: true, width, hidden })
   y = text(doc, alone ? `${alone.sets} ${alone.sets === 1 ? 'set' : 'sets'} of ${amount}` : amount, EDGE, y + 1, { size: 15, width, hidden })
   y = text(doc, setText(gear), EDGE, y + 1, { size: 11, color: SOFT, width, hidden })
+  if (tip !== goals[goal].weight) y = text(doc, tip, EDGE, y + 1, { size: 11, color: SOFT, width, hidden })
   if (alone?.note) y = text(doc, alone.note, EDGE, y + 1, { size: 11, color: SOFT, width, hidden })
   if (out && stage) {
     const paper = alone ? '#ffffff' : PANEL

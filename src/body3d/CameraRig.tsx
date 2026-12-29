@@ -33,7 +33,7 @@ export function CameraRig() {
   const size = useThree((s) => s.size)
   const invalidate = useThree((s) => s.invalidate)
   const camera = useStore((s) => s.camera)
-  const planning = useStore((s) => s.tab === 'workout')
+  const planning = useStore((s) => s.tab === 'week')
   const first = useRef(true)
   const fov = 30
 

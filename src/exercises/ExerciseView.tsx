@@ -27,7 +27,7 @@ export function ExerciseView({ exercise }: { exercise: Exercise }) {
       <ExerciseDetails exercise={exercise} gear={showingGear(exercise, equipment, gearFilter)} soloId={soloId} onSolo={setSolo} />
 
       <button aria-pressed={planned} className={`mt-4 min-h-11 w-full rounded-lg px-4 text-[15px] font-medium ${planned ? 'bg-raised text-muted hover:text-ink' : 'bg-ink text-ground hover:bg-ink/90'}`} onClick={() => toggleExercise(exercise.id)}>
-        {planned ? `In your workout, ${dayName(day)}. Remove it` : `Add to workout, ${dayName(day)}`}
+        {planned ? `In your week, ${dayName(day)}. Remove it` : `Add to my week, ${dayName(day)}`}
       </button>
 
       {solo && (

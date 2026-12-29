@@ -1,15 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { exerciseById } from '../data'
 import { useStore } from '../state/store'
+import { amountText } from './goals'
 import { ExportButton } from './ExportButton'
 import { CloseIcon } from './FocusCard'
-import { blockNames, blockSeconds, daySeconds, LIMITS, minutes, RESTS, restText, setsIn, WARM_UP, type Block, type Day, type Step } from './plan'
-import { useWorkout } from './store'
+import { blockNames, blockSeconds, dayName, daySeconds, minutes, restOf, RESTS, restText, SETS, setsIn, WARM_UP, type Block, type Day, type Step } from './plan'
+import { Stepper } from './Stepper'
+import { copyTarget, useWorkout } from './store'
 
 const quiet = 'min-h-10 rounded-lg px-3 text-sm font-medium text-muted hover:bg-surface hover:text-ink'
 
 export function DayPlan({ day }: { day: Day }) {
-  const { days, renameDay, copyDay, removeDay, joinNext } = useWorkout()
+  const { days, goal, renameDay, copyDay, removeDay, joinNext, evaluate } = useWorkout()
+  const copyTo = copyTarget({ days, dayId: day.id })
   const [sure, setSure] = useState(false)
   const sets = setsIn(day)
   const names = blockNames(day)
@@ -24,8 +27,7 @@ export function DayPlan({ day }: { day: Day }) {
           maxLength={40}
           className="wide -ml-2 min-h-11 min-w-0 flex-1 rounded-lg bg-transparent px-2 text-2xl font-bold hover:bg-surface focus:bg-surface max-sm:basis-full"
         />
-        {!empty && <ExportButton days={[day]} label="Export PDF" />}
-        {!empty && <button className={quiet} onClick={copyDay}>Copy to a new day</button>}
+        {!empty && copyTo && <button className={quiet} onClick={copyDay}>Copy to {copyTo === 'new' ? 'a new day' : dayName(copyTo)}</button>}
         {(days.length > 1 || !empty) && (
           <button className={quiet} onBlur={() => setSure(false)} onClick={() => (sure || empty ? removeDay() : setSure(true))}>
             {sure ? `Yes, ${days.length > 1 ? 'delete' : 'clear'} it` : days.length > 1 ? 'Delete day' : 'Clear day'}
@@ -35,14 +37,18 @@ export function DayPlan({ day }: { day: Day }) {
 
       {empty ? (
         <p className="mt-2 max-w-prose text-[15px] leading-normal text-muted">
-          Pick exercises from the list and set how many sets and reps you’ll do. The body changes color to show where the load goes.
+          Pick a body part, flip through its exercises and add the ones you like. They show up here.
         </p>
       ) : (
         <>
           <p className="mt-1 text-[15px] leading-normal" role="status">
-            <span className="font-semibold">About {minutes(daySeconds(day))}</span>
+            <span className="font-semibold">About {minutes(daySeconds(day, goal))}</span>
             <span className="text-muted"> for {sets} {sets === 1 ? 'set' : 'sets'}, with a {WARM_UP / 60} min warm-up, rest and moving between exercises.</span>
           </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button className="min-h-10 rounded-lg bg-ink px-3.5 text-sm font-semibold text-ground hover:bg-ink/90" onClick={() => evaluate(true)}>Evaluation</button>
+            <ExportButton days={[day]} label="Export PDF" />
+          </div>
           <ol className="mt-3">
             {day.blocks.map((block, i) => (
               <li key={block.id}>
@@ -71,16 +77,16 @@ export function DayPlan({ day }: { day: Day }) {
 const title = (b: Block, names: Map<string, string>) => names.get(b.id) ?? exerciseById.get(b.steps[0]!.exerciseId)!.name
 
 function BlockView({ block, name, first, last }: { block: Block; name?: string; first: boolean; last: boolean }) {
-  const { changeBlock, moveBlock, splitBlock, intoBlock, setIntoBlock } = useWorkout()
+  const { goal, changeBlock, moveBlock, splitBlock, intoBlock, setIntoBlock } = useWorkout()
   const adding = intoBlock === block.id
   const label = name ?? exerciseById.get(block.steps[0]!.exerciseId)!.name
   const order = <MoveButtons label={label} first={first} last={last} onMove={(by) => moveBlock(block.id, by)} />
   const sets = (
-    <Stepper label={name ? 'Rounds' : 'Sets'} name={`${name ? 'Rounds' : 'Sets'} of ${label}`} value={block.sets} min={LIMITS.sets[0]} max={LIMITS.sets[1]} onChange={(n) => changeBlock(block.id, { sets: n })} />
+    <Stepper label={name ? 'Rounds' : 'Sets'} name={`${name ? 'Rounds' : 'Sets'} of ${label}`} value={block.sets} min={SETS[0]} max={SETS[1]} onChange={(n) => changeBlock(block.id, { sets: n })} />
   )
-  const rest = <Rest label={name ? 'Rest after a round' : 'Rest'} name={label} value={block.rest} onChange={(n) => changeBlock(block.id, { rest: n })} />
+  const rest = <Rest label={name ? 'Rest after a round' : 'Rest'} name={label} value={restOf(block, goal)} onChange={(n) => changeBlock(block.id, { rest: n })} />
 
-  if (!name) return <StepRow step={block.steps[0]!} time={blockSeconds(block)} order={order} sets={sets} rest={rest} />
+  if (!name) return <StepRow step={block.steps[0]!} time={blockSeconds(block, goal)} order={order} sets={sets} rest={rest} />
 
   const pick = () => {
     setIntoBlock(adding ? null : block.id)
@@ -91,7 +97,7 @@ function BlockView({ block, name, first, last }: { block: Block; name?: string; 
       <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
         <div className="min-w-32 flex-1">
           <h3 className="text-lg leading-tight font-bold">{name}</h3>
-          <p className="mt-0.5 text-sm leading-snug text-muted">One set of each, then rest. About {minutes(blockSeconds(block))}</p>
+          <p className="mt-0.5 text-sm leading-snug text-muted">One set of each, then rest. About {minutes(blockSeconds(block, goal))}</p>
         </div>
         <div className="flex items-end gap-x-4">
           {sets}
@@ -134,35 +140,24 @@ interface StepRowProps {
 
 /** One exercise. In a block the sets and the rest sit on the block instead. */
 function StepRow({ step, time, order, sets, rest }: StepRowProps) {
-  const { setReps, toggleExercise } = useWorkout()
+  const { goal, toggleExercise } = useWorkout()
   const openExercise = useStore((s) => s.openExercise)
   const e = exerciseById.get(step.exerciseId)!
-  const [min, max] = e.timed ? LIMITS.seconds : LIMITS.reps
-  const unit = e.timed ? 'Seconds' : 'Reps'
-  // With only the reps to set, everything fits on one line on wider screens.
-  const wide = sets ? 'xl' : 'sm'
-  const columns = wide === 'xl' ? 'xl:grid-cols-[minmax(0,1fr)_auto_auto]' : 'sm:grid-cols-[minmax(0,1fr)_auto_auto]'
-  const controls = wide === 'xl' ? 'max-xl:col-span-2 max-xl:row-start-2' : 'max-sm:col-span-2 max-sm:row-start-2'
-  const tools = wide === 'xl' ? 'max-xl:col-start-2 max-xl:row-start-1' : 'max-sm:col-start-2 max-sm:row-start-1'
   return (
-    <div className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-2.5 ${columns}`}>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-2.5">
       <div>
         <button className="text-left leading-snug font-semibold hover:underline" title="See how to do it" onClick={() => openExercise(e.id)}>
           {e.name}
         </button>
-        {time !== undefined && <p className="text-sm text-muted">About {minutes(time)}</p>}
+        <p className="text-sm text-muted">{amountText(e, goal)}{time !== undefined && `, about ${minutes(time)}`}</p>
       </div>
-      <div className={`flex flex-wrap items-end gap-x-4 gap-y-2 ${controls}`}>
-        {sets}
-        <Stepper label={`${unit}${e.perSide ? ' per side' : ''}`} name={`${unit} of ${e.name}`} value={step.reps} min={min} max={max} step={e.timed ? 5 : 1} onChange={(reps) => setReps(e.id, reps)} />
-        {rest}
-      </div>
-      <div className={`flex items-center ${tools}`}>
+      <div className="flex items-center self-start">
         {order}
         <button aria-label={`Remove ${e.name}`} className="grid size-10 place-items-center rounded-lg text-muted hover:bg-raised hover:text-ink" onClick={() => toggleExercise(e.id)}>
           <CloseIcon />
         </button>
       </div>
+      {sets && <div className="col-span-2 flex flex-wrap items-end gap-x-4 gap-y-2">{sets}{rest}</div>}
     </div>
   )
 }
@@ -191,44 +186,5 @@ function Rest({ label, name, value, onChange }: { label: string; name: string; v
         {[...new Set([...RESTS, value])].sort((a, b) => a - b).map((s) => <option key={s} value={s}>{restText(s)}</option>)}
       </select>
     </label>
-  )
-}
-
-interface StepperProps {
-  label: string
-  name: string
-  value: number
-  min: number
-  max: number
-  step?: number
-  onChange: (value: number) => void
-}
-
-function Stepper({ label, name, value, min, max, step = 1, onChange }: StepperProps) {
-  // Typing goes through half-finished numbers, so the plan only changes when the text is a usable one.
-  const [text, setText] = useState(String(value))
-  useEffect(() => setText(String(value)), [value])
-  const button = 'grid w-9 place-items-center text-lg text-muted hover:text-ink disabled:opacity-30'
-  return (
-    <div role="group" aria-label={name} className="text-[13px] text-muted">
-      {label}
-      <div className="mt-1 flex h-10 rounded-lg bg-surface">
-        <button className={button} aria-label="Fewer" disabled={value <= min} onClick={() => onChange(Math.max(min, value - step))}>−</button>
-        <input
-          inputMode="numeric"
-          value={text}
-          aria-label={name}
-          className="w-9 bg-transparent text-center text-[15px] font-semibold text-ink tabular-nums"
-          onFocus={(e) => e.target.select()}
-          onChange={(e) => {
-            const next = e.target.value.replace(/\D/g, '')
-            setText(next)
-            if (Number(next) >= min && Number(next) <= max) onChange(Number(next))
-          }}
-          onBlur={() => setText(String(value))}
-        />
-        <button className={button} aria-label="More" disabled={value >= max} onClick={() => onChange(Math.min(max, value + step))}>+</button>
-      </div>
-    </div>
   )
 }

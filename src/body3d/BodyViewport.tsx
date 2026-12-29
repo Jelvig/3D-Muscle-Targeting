@@ -60,7 +60,7 @@ function HoverLabel({ box }: { box: React.RefObject<HTMLDivElement | null> }) {
 
   const muscle = hovered && muscleById.get(hovered.id)
   const load = useLoads().find((l) => l.id === hovered?.id)
-  const planning = useStore((s) => s.tab === 'workout')
+  const planning = useStore((s) => s.tab === 'week')
   return (
     <div
       ref={label}
