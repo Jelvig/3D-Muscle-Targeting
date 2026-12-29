@@ -17,8 +17,8 @@ const button = 'min-h-9 rounded-md px-3 text-sm font-medium transition-colors ma
 
 export function ViewControls() {
   const { layer, showTendons, camera, look, setLayer, toggleTendons } = useStore()
-  // In the workout tab tendons take the load colours.
-  const dot = useStore((s) => s.tab === 'workout') ? 'border-ink' : 'border-tendon'
+  // In the evaluation tendons take the load colours.
+  const dot = useStore((s) => s.tab === 'week') ? 'border-ink' : 'border-tendon'
   const dotOn = dot === 'border-ink' ? 'bg-ink' : 'bg-tendon'
   return (
     <div className="pointer-events-auto flex max-w-full gap-2 scroll-row max-lg:rounded-lg">

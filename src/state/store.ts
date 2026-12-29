@@ -4,7 +4,7 @@ import { load, save } from '../lib/storage'
 
 /** `front` is square on. `full` is the opening view, turned a little. */
 export type CameraView = 'full' | 'front' | 'back' | 'upper' | 'lower' | 'arms'
-export type Tab = 'exercises' | 'workout'
+export type Tab = 'exercises' | 'week' | 'calories'
 export type Layer = 'surface' | 'deep'
 
 const EQUIPMENT_KEY = 'muscle-atlas-equipment'
@@ -17,12 +17,13 @@ function loadEquipment(): Set<EquipmentId> {
 
 const loadLevel = (): Difficulty => DIFFICULTIES.find((d) => d === load(LEVEL_KEY)) ?? 'Beginner'
 
-/** Links like #glutes open a muscle, links like #ex-kettlebell-swing open an exercise, and #workout opens the planner. */
+/** Links like #glutes open a muscle, links like #ex-kettlebell-swing open an exercise, and #my-week and #calories open those tabs. */
 function fromHash(): { tab: Tab; selectedId: string | null; exerciseId: string | null } {
   const id = location.hash.slice(1).replaceAll('-', '_')
   const exercise = id.replace(/^ex_/, '')
   return {
-    tab: id === 'workout' ? 'workout' : 'exercises',
+    // #workout is the address from before the tab was renamed.
+    tab: id === 'my_week' || id === 'workout' ? 'week' : id === 'calories' ? 'calories' : 'exercises',
     selectedId: muscleById.has(id) ? id : null,
     exerciseId: id !== exercise && exerciseById.has(exercise) ? exercise : null,
   }
@@ -67,6 +68,8 @@ interface AppState {
   setLevel: (level: Difficulty) => void
   hover: (hovered: AppState['hovered']) => void
   toggleEquipment: (id: EquipmentId) => void
+  /** Everything we have, or back to what was picked before. */
+  toggleFullGym: () => void
   setLayer: (layer: Layer) => void
   toggleTendons: () => void
   setPanelOpen: (open: boolean) => void
@@ -91,6 +94,9 @@ function revealExercise(id: string, s: AppState): Partial<AppState> {
     camera: { view: sideOf(topTarget(exerciseById.get(id)!)), request: s.camera.request + 1 },
   }
 }
+
+export const isFullGym = (equipment: ReadonlySet<EquipmentId>) => EQUIPMENT_IDS.every((id) => equipment.has(id))
+let beforeFullGym = new Set<EquipmentId>(['bodyweight'])
 
 const initial = fromHash()
 
@@ -123,9 +129,13 @@ export const useStore = create<AppState>((set) => ({
   setTab: (tab) =>
     set((s) => {
       if (tab === s.tab) return s
-      if (tab === 'workout') {
-        history.replaceState(null, '', '#workout')
+      if (tab === 'week') {
+        history.replaceState(null, '', '#my-week')
         return { tab, hovered: null, layer: 'surface', showTendons: true, camera: { view: 'full', request: s.camera.request + 1 } }
+      }
+      if (tab === 'calories') {
+        history.replaceState(null, '', '#calories')
+        return { tab, hovered: null }
       }
       setHash(s)
       return { tab, hovered: null, ...(s.exerciseId ? revealExercise(s.exerciseId, s) : s.selectedId ? reveal(s.selectedId, s) : {}) }
@@ -150,6 +160,14 @@ export const useStore = create<AppState>((set) => ({
       save(EQUIPMENT_KEY, [...equipment])
       return { equipment }
     }),
+  toggleFullGym: () =>
+    set((s) => {
+      const full = isFullGym(s.equipment)
+      const equipment: Set<EquipmentId> = full ? beforeFullGym : new Set(EQUIPMENT_IDS)
+      if (!full) beforeFullGym = s.equipment
+      save(EQUIPMENT_KEY, [...equipment])
+      return { equipment }
+    }),
   setLayer: (layer) => set({ layer }),
   toggleTendons: () => set((s) => ({ showTendons: !s.showTendons })),
   setPanelOpen: (panelOpen) => set({ panelOpen }),
@@ -159,15 +177,15 @@ export const useStore = create<AppState>((set) => ({
     set((s) => ({
       layerInfo,
       modelReady: true,
-      ...(s.exerciseId ? revealExercise(s.exerciseId, s) : s.selectedId ? reveal(s.selectedId, { ...s, layerInfo }) : {}),
+      ...(s.tab !== 'exercises' ? {} : s.exerciseId ? revealExercise(s.exerciseId, s) : s.selectedId ? reveal(s.selectedId, { ...s, layerInfo }) : {}),
     })),
 }))
 
 window.addEventListener('hashchange', () => {
   const { tab, selectedId, exerciseId } = fromHash()
   const s = useStore.getState()
-  if (tab === 'workout') s.setTab(tab)
+  if (tab !== 'exercises') s.setTab(tab)
   else if (exerciseId) {
-    if (exerciseId !== s.exerciseId || s.tab === 'workout') s.openExercise(exerciseId)
-  } else if (selectedId !== s.selectedId || s.exerciseId || s.tab === 'workout') s.select(selectedId, true)
+    if (exerciseId !== s.exerciseId || s.tab !== 'exercises') s.openExercise(exerciseId)
+  } else if (selectedId !== s.selectedId || s.exerciseId || s.tab !== 'exercises') s.select(selectedId, true)
 })

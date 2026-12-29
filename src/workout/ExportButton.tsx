@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { saveFile } from '../lib/saveFile'
 import type { Day } from './plan'
+import { useWorkout } from './store'
 
 /** Saves days as a PDF made for a phone screen. */
 export function ExportButton({ days, label }: { days: Day[]; label: string }) {
@@ -10,7 +11,7 @@ export function ExportButton({ days, label }: { days: Day[]; label: string }) {
     try {
       // The PDF code is large, so it loads when someone first exports.
       const { planPdf, pdfName } = await import('./pdf')
-      setState((await saveFile(await planPdf(days), pdfName(days))) === 'failed' ? 'failed' : 'idle')
+      setState((await saveFile(await planPdf(days, useWorkout.getState().goal), pdfName(days))) === 'failed' ? 'failed' : 'idle')
     } catch (error) {
       console.error(error)
       setState('failed')

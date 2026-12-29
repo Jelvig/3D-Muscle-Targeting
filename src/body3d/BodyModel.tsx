@@ -117,7 +117,7 @@ export function BodyModel() {
 
   /** Colours to light, or null when nothing is chosen. */
   const loadColors = useLoadColors()
-  const planning = useStore((s) => s.tab === 'workout')
+  const planning = useStore((s) => s.tab === 'week')
   const focusId = useWorkout((s) => s.focusId)
   const lit = useMemo(() => {
     if (planning) return new Map(loadColors.map(([id, c]) => [id, new Color(c)]))

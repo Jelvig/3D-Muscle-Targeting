@@ -31,6 +31,7 @@ export const equipmentLabels: Record<EquipmentId, string> = {
   barbells: 'Barbells',
   resistance_bands: 'Bands',
   cables: 'Cables',
+  machines: 'Machines',
   pull_up_bar: 'Pull-up bar',
   dip_bar: 'Dip bar',
 }

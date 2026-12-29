@@ -5,6 +5,7 @@ import {
 import type { EquipmentId } from '../data/types'
 import type { BodyState, P3, Side } from './body'
 import type { Motion, Prop, Spot } from './motions'
+import { bodyAt } from './pose'
 import type { Pt } from './rig'
 
 const steel = new MeshStandardMaterial({ color: '#d9dde2', roughness: 0.35, metalness: 0.5 })
@@ -304,6 +305,152 @@ export function buildProps(motion: Motion, gear: EquipmentId[]): PropSet {
           bars[i]!(g.clone().add(new Vector3(0, 0, -0.34)), g.clone().add(new Vector3(0, 0, 0.3)))
           posts[i]!(g.clone().add(new Vector3(0, 0, -0.3)), new Vector3(g.x, 0, g.z - 0.3))
         }))
+        break
+      }
+      case 'slab': {
+        const [a, b] = [place(p.from), place(p.to)]
+        const m = middle(a, b)
+        const plate = box(0, m.y, m.z, p.wide ?? 0.3, 0.05, a.distanceTo(b), iron)
+        plate.rotation.x = -Math.atan2(b.y - a.y, b.z - a.z)
+        const foot = Math.max(0.04, m.y - 0.06)
+        box(0, foot / 2, m.z, 0.06, foot, 0.06)
+        points.push(a, b, new Vector3(0, 0, m.z))
+        break
+      }
+      case 'stack': {
+        const high = p.high ?? 1.5
+        for (const x of [-0.19, 0.19]) box(x, high / 2, p.x, 0.04, high, 0.06)
+        box(0, high - 0.02, p.x, 0.42, 0.04, 0.06)
+        box(0, 0.02, p.x, 0.46, 0.04, 0.3)
+        for (let i = 0; i < 8; i++) box(0, 0.09 + i * 0.062, p.x, 0.32, 0.052, 0.12, iron)
+        points.push(new Vector3(0, 0, p.x), new Vector3(0, 1.4, p.x))
+        break
+      }
+      case 'pad': {
+        if (p.at === 'back' || p.at === 'chest') {
+          const back = p.at === 'back'
+          const pad = box(0, 0, 0, back ? 0.32 : 0.24, back ? 0.62 : 0.3, 0.06, iron)
+          const post = rod(0.025, frame)
+          updates.push((s) => {
+            const out = new Vector3(0, 0, back ? -1 : 1).applyQuaternion(s.chestQ)
+            const spine = s.neck.clone().sub(s.pelvis)
+            pad.position.copy(s.pelvis).addScaledVector(spine, back ? 0.55 : 0.72).addScaledVector(out, back ? 0.165 : 0.2)
+            pad.quaternion.copy(s.chestQ)
+            const from = pad.position.clone().addScaledVector(out, 0.04)
+            post(from, new Vector3(0, 0.03, from.z + out.z * 0.16))
+          })
+          break
+        }
+        if (p.at === 'shoulders') {
+          const ahead = motion.props!.find((q) => q.kind === 'stack')
+          const pads = [-1, 1].map((side) => ({ side, block: box(0, 0, 0, 0.1, 0.06, 0.22, iron), arm: ahead ? rod(0.018, frame) : null }))
+          updates.push((s) => pads.forEach(({ side, block, arm }) => {
+            const { shoulder } = side > 0 ? s.left : s.right
+            block.position.copy(shoulder).add(new Vector3(-side * 0.055, 0.095, 0).applyQuaternion(s.chestQ))
+            block.quaternion.copy(s.chestQ)
+            if (ahead?.kind === 'stack') arm?.(block.position.clone().add(new Vector3(side * 0.03, 0.02, 0)), new Vector3(side * 0.19, block.position.y, ahead.x))
+          }))
+          break
+        }
+        if (p.at === 'underKnees') {
+          const pad = box(0, 0, 0, 0.42, 0.06, 0.42, iron)
+          const arm = rod(0.025, frame)
+          updates.push((s) => {
+            pad.position.copy(middle(s.left.knee, s.right.knee)).add(new Vector3(0, -0.1, -0.12))
+            arm(pad.position.clone().add(new Vector3(0, 0, 0.2)), pad.position.clone().add(new Vector3(0, 0, 0.72)))
+          })
+          break
+        }
+        const pads = [-1, 1].map((side) => ({ side, block: box(0, 0, 0, 0.05, 0.16, 0.2, iron), arm: rod(0.018, frame), rest: box(0, 0, 0, 0.12, 0.02, 0.24) }))
+        const away = p.at === 'kneesOut' ? 0.09 : -0.09
+        updates.push((s) => pads.forEach(({ side, block, arm, rest }) => {
+          const { hip, knee, ankle, toe } = side > 0 ? s.left : s.right
+          const run = knee.clone().sub(hip).setY(0).normalize()
+          const out = new Vector3(run.z, 0, -run.x).multiplyScalar(side)
+          block.position.copy(knee).addScaledVector(run, -0.06).addScaledVector(out, away)
+          block.quaternion.setFromUnitVectors(new Vector3(0, 0, 1), run)
+          arm(block.position, new Vector3(side * 0.1, 0.36, 0.02))
+          const foot = toe.clone().sub(ankle).setY(0).normalize()
+          rest.position.copy(ankle).addScaledVector(foot, 0.06).setY(ankle.y - 0.085)
+          rest.quaternion.setFromUnitVectors(new Vector3(0, 0, 1), foot)
+        }))
+        break
+      }
+      case 'roller': {
+        const pad = rod(0.05, iron)
+        const arms = p.loose ? [] : [rod(0.016, frame), rod(0.016, frame)]
+        updates.push((s) => {
+          const knee = middle(s.left.knee, s.right.knee)
+          const ankle = middle(s.left.ankle, s.right.ankle)
+          const shin = ankle.clone().sub(knee).normalize()
+          const front = new Vector3(0, shin.z, -shin.y).multiplyScalar(p.at === 'shins' ? 1 : -1)
+          const at = ankle.clone().addScaledVector(shin, p.at === 'shins' ? -0.06 : -0.05).addScaledVector(front, p.at === 'shins' ? 0.092 : 0.1)
+          pad(at.clone().setX(-0.23), at.clone().setX(0.23))
+          arms.forEach((arm, i) => arm(at.clone().setX(i ? 0.25 : -0.25), knee.clone().setX(i ? 0.25 : -0.25)))
+        })
+        break
+      }
+      case 'bolster': {
+        const at = place(p.at)
+        rod(0.05, iron)(at.clone().setX(-0.23), at.clone().setX(0.23))
+        for (const x of [-0.25, 0.25]) rod(0.016, frame)(new Vector3(x, at.y, at.z), new Vector3(x, Math.min(0.4, at.y / 2), at.z - 0.12))
+        break
+      }
+      case 'levers': {
+        const parts = [-1, 1].map((side) => ({ side, handle: rod(0.014, steel), arm: rod(0.018, frame), drop: p.swing ? rod(0.018, frame) : null }))
+        const [x, y, z] = p.from
+        const post = rod(0.03, frame)
+        post(new Vector3(-x, y, z), new Vector3(x, y, z))
+        const stack = motion.props!.find((q) => q.kind === 'stack')
+        if (stack?.kind === 'stack') for (const side of [-1, 1]) rod(0.02, frame)(new Vector3(side * Math.min(x, 0.19), y, z), new Vector3(side * 0.19, Math.min(1.4, y), stack.x))
+        points.push(new Vector3(0, y, z))
+        updates.push((s) => parts.forEach(({ side, handle, arm, drop }) => {
+          const { grip, gripAxis } = side > 0 ? s.left : s.right
+          handle(grip.clone().addScaledVector(gripAxis, -0.09), grip.clone().addScaledVector(gripAxis, 0.09))
+          const pivot = new Vector3(side * x, y, z)
+          if (drop) {
+            const top = grip.clone().setY(y)
+            arm(pivot, top)
+            return drop(top, grip.clone().add(new Vector3(0, 0.07, 0)))
+          }
+          // Joins the outer end of a handle that runs across, and the nearer end of any other, clear of the hand.
+          const end = Math.abs(gripAxis.x) > 0.5 ? gripAxis.x * side : gripAxis.dot(pivot.clone().sub(grip))
+          const out = gripAxis.clone().multiplyScalar(end < 0 ? -0.1 : 0.1)
+          arm(pivot, grip.clone().add(out))
+        }))
+        break
+      }
+      case 'sled': {
+        const plate = box(0, 0, 0, 0.56, 0.04, 0.42, iron)
+        const discs = [-1, 1].map((side) => ({ side, draw: rod(0.17, iron) }))
+        const start = middle(bodyAt(motion, 0, gear).right.ankle, bodyAt(motion, 0.5, gear).right.ankle)
+        const away = bodyAt(motion, 0, gear).right.ankle.clone().sub(start).setX(0).normalize()
+        for (const side of [-0.34, 0.34]) {
+          const at = start.clone().setX(side).add(new Vector3(0, -0.12, 0.12))
+          const low = at.clone().addScaledVector(away, -at.y / away.y + 0.03)
+          const high = at.clone().addScaledVector(away, 0.5)
+          rod(0.024, frame)(low, high)
+          rod(0.02, frame)(high, high.clone().setY(0))
+          points.push(high)
+        }
+        updates.push((s) => {
+          const at = middle(s.left.ankle, s.right.ankle).addScaledVector(away, 0.105)
+          plate.position.copy(at)
+          plate.quaternion.setFromUnitVectors(Y, away)
+          for (const { side, draw } of discs) draw(at.clone().addScaledVector(away, 0.08).setX(side * 0.36), at.clone().addScaledVector(away, 0.08).setX(side * 0.4))
+        })
+        break
+      }
+      case 'smith': {
+        const draw = barbell()
+        const z = middle(bodyAt(motion, 0, gear).right.grip, bodyAt(motion, 0.5, gear).right.grip).z
+        for (const x of [-0.5, 0.5]) {
+          rod(0.02, frame)(new Vector3(x, 0, z - 0.04), new Vector3(x, 2.05, z - 0.04))
+          box(x, 0.02, z - 0.04, 0.08, 0.04, 0.7)
+        }
+        rod(0.02, frame)(new Vector3(-0.5, 2.05, z - 0.04), new Vector3(0.5, 2.05, z - 0.04))
+        points.push(new Vector3(-0.7, 1.4, z), new Vector3(0.7, 1.4, z), new Vector3(0, 2.05, z))
+        updates.push((s) => draw(middle(s.left.grip, s.right.grip), X))
         break
       }
       case 'table':
