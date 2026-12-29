@@ -1,5 +1,6 @@
 import { BodyViewport } from './body3d/BodyViewport'
 import { ViewControls } from './body3d/ViewControls'
+import { Calories } from './calories/Calories'
 import { EquipmentBar } from './equipment/EquipmentBar'
 import { SidePanel } from './exercises/SidePanel'
 import { useStore, type Tab } from './state/store'
@@ -8,6 +9,7 @@ import { Planner } from './workout/Planner'
 const tabs: [Tab, string][] = [
   ['exercises', 'Exercises'],
   ['week', 'My week'],
+  ['calories', 'Calories'],
 ]
 
 export function App() {
@@ -21,7 +23,7 @@ export function App() {
             <button
               key={id}
               aria-current={tab === id ? 'page' : undefined}
-              className={`-mb-px min-h-12 border-b-2 px-4 text-[15px] font-semibold max-sm:flex-1 ${tab === id ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}
+              className={`-mb-px min-h-12 border-b-2 px-4 text-[15px] font-semibold max-sm:flex-1 max-sm:px-2 ${tab === id ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}
               onClick={() => setTab(id)}
             >
               {label}
@@ -29,7 +31,7 @@ export function App() {
           ))}
         </nav>
       </header>
-      {tab === 'week' ? <Planner /> : <Exercises />}
+      {tab === 'week' ? <Planner /> : tab === 'calories' ? <Calories /> : <Exercises />}
     </div>
   )
 }

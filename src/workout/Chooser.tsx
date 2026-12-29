@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { exerciseById, muscleById, sideOf, topTarget, type Exercise } from '../data'
 import { search } from '../data/search'
 import { DemoView } from '../demos/DemoView'
@@ -81,10 +81,7 @@ export function Chooser({ day }: { day: Day }) {
   return (
     <section id="add-exercises" aria-label="Choose exercises" className="min-w-0 scroll-mt-3 p-4 lg:min-h-0 lg:overflow-y-auto lg:p-5">
       {exercise ? (
-        <>
-          <Card key={exercise.id} exercise={exercise} day={day} place={`${searching ? 'Results' : part.label}, ${at + 1} of ${list.length}`} onGo={list.length > 1 ? go : undefined} />
-          {list.length > 1 && <Strip list={list} openId={exercise.id} day={day} onOpen={setOpenId} />}
-        </>
+        <Card key={exercise.id} exercise={exercise} day={day} place={`${searching ? 'Results' : part.label}, ${at + 1} of ${list.length}`} onGo={list.length > 1 ? go : undefined} />
       ) : (
         <div role="status" className="grid min-h-60 place-items-center rounded-xl bg-surface p-6 text-center text-[15px] leading-normal text-muted">
           <div>
@@ -167,35 +164,4 @@ function Arrow({ label, side, d, onClick }: { label: string; side: string; d: st
       <svg viewBox="0 0 12 12" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
     </button>
   )
-}
-
-/** Every exercise in the list, to jump straight to one. */
-function Strip({ list, openId, day, onOpen }: { list: Exercise[]; openId: string; day: Day; onOpen: (id: string) => void }) {
-  const equipment = useStore((s) => s.equipment)
-  const row = useRef<HTMLUListElement>(null)
-  const added = new Set(itemsOf(day).map((i) => i.exerciseId))
-  // Moves the row alone. scrollIntoView would drag the page along on a phone.
-  useEffect(() => {
-    const ul = row.current
-    const on = ul?.querySelector<HTMLElement>('[aria-current]')?.parentElement
-    if (ul && on) ul.scrollLeft = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2
-  }, [openId, list])
-  return (
-    <ul ref={row} aria-label="All of these exercises" className="relative -mx-4 mt-5 flex gap-2 scroll-row px-4 pb-1 lg:-mx-5 lg:px-5">
-      {list.map((e) => (
-        <li key={e.id} className="w-28 shrink-0">
-          <button aria-current={e.id === openId || undefined} className={`h-full w-full rounded-xl border p-1.5 text-left ${e.id === openId ? 'border-ink bg-raised' : 'border-transparent bg-surface hover:bg-raised'}`} onClick={() => onOpen(e.id)}>
-            <Still exercise={e} equipment={equipment} />
-            <span className="mt-1 block text-[13px] leading-tight font-medium">{e.name}</span>
-            {added.has(e.id) && <span className="block text-[13px] text-muted">Added</span>}
-          </button>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-function Still({ exercise, equipment }: { exercise: Exercise; equipment: Parameters<typeof showingGear>[1] }) {
-  const highlights = useMemo(() => highlightsFor(exercise), [exercise])
-  return <DemoView demo={exercise.demo} gear={showingGear(exercise, equipment, null)} highlights={highlights} from={sideOf(topTarget(exercise))} playing={false} label="" className="h-20 w-full" />
 }
